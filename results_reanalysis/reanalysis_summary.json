@@ -1,0 +1,134 @@
+{
+ "R1": {
+  "weights_std": {
+   "accuracy": 0.0,
+   "precision": 0.0763,
+   "sensitivity": 0.0795,
+   "fmeasure": 0.077,
+   "specificity": 0.0,
+   "gmean": 0.0558,
+   "dsc": 0.077,
+   "fpr": 0.6345
+  },
+  "tau_std": 0.9487179487179485,
+  "tau_shift": 0.6153846153846153,
+  "rank_std": {
+   "U-Net": 1,
+   "ResUNet": 2,
+   "Dense UNet": 6,
+   "DUNet": 11,
+   "Attention U-Net": 4,
+   "UNet++": 9,
+   "MultiResUNet": 3,
+   "RAUNet": 5,
+   "Inception U-Net": 7,
+   "U-Net GAN": 8,
+   "V-Net": 10,
+   "W-Net": 12,
+   "DeepLabV3+": 13
+  },
+  "rank_shift": {
+   "U-Net": 3,
+   "ResUNet": 7,
+   "Dense UNet": 4,
+   "DUNet": 11,
+   "Attention U-Net": 1,
+   "UNet++": 8,
+   "MultiResUNet": 6,
+   "RAUNet": 2,
+   "Inception U-Net": 5,
+   "U-Net GAN": 10,
+   "V-Net": 9,
+   "W-Net": 12,
+   "DeepLabV3+": 13
+  },
+  "our_rank1": "U-Net"
+ },
+ "R2|TOPSIS": {
+  "published_rank1_stays_rank1": 0.0094
+ },
+ "R2|VIKOR": {
+  "published_rank1_stays_rank1": 0.0011
+ },
+ "R2|PROMETHEE II": {
+  "published_rank1_stays_rank1": 0.0019
+ },
+ "R3|sd0.005": {
+  "published_rank1_stays_rank1": 0.0042,
+  "mean_tau": 0.28206923076923074,
+  "modal_rank1": "RAUNet"
+ },
+ "R3|sd0.01": {
+  "published_rank1_stays_rank1": 0.0013,
+  "mean_tau": 0.19768205128205127,
+  "modal_rank1": "RAUNet"
+ },
+ "R3|sd0.02": {
+  "published_rank1_stays_rank1": 0.0025,
+  "mean_tau": 0.14674102564102565,
+  "modal_rank1": "RAUNet"
+ },
+ "R3|published_se": {
+  "published_rank1_stays_rank1": 0.2848,
+  "mean_tau": 0.9578923076923075,
+  "modal_rank1": "U-Net"
+ },
+ "R4|TOPSIS": {
+  "merged": "fmeasure into dsc",
+  "published_rank1_stays_rank1": 0.0177,
+  "rank1_acceptability": {
+   "U-Net": 0.4043,
+   "ResUNet": 0.0177,
+   "Dense UNet": 0.0279,
+   "DUNet": 0.0,
+   "Attention U-Net": 0.0587,
+   "UNet++": 0.0,
+   "MultiResUNet": 0.0,
+   "RAUNet": 0.4914,
+   "Inception U-Net": 0.0,
+   "U-Net GAN": 0.0,
+   "V-Net": 0.0,
+   "W-Net": 0.0,
+   "DeepLabV3+": 0.0
+  }
+ },
+ "R4|VIKOR": {
+  "merged": "fmeasure into dsc",
+  "published_rank1_stays_rank1": 0.0048,
+  "rank1_acceptability": {
+   "U-Net": 0.267,
+   "ResUNet": 0.0048,
+   "Dense UNet": 0.0703,
+   "DUNet": 0.0,
+   "Attention U-Net": 0.013,
+   "UNet++": 0.0,
+   "MultiResUNet": 0.0,
+   "RAUNet": 0.6449,
+   "Inception U-Net": 0.0,
+   "U-Net GAN": 0.0,
+   "V-Net": 0.0,
+   "W-Net": 0.0,
+   "DeepLabV3+": 0.0
+  }
+ },
+ "R4|PROMETHEE II": {
+  "merged": "fmeasure into dsc",
+  "published_rank1_stays_rank1": 0.0085,
+  "rank1_acceptability": {
+   "U-Net": 0.2101,
+   "ResUNet": 0.0085,
+   "Dense UNet": 0.0,
+   "DUNet": 0.0,
+   "Attention U-Net": 0.0,
+   "UNet++": 0.0,
+   "MultiResUNet": 0.0,
+   "RAUNet": 0.7814,
+   "Inception U-Net": 0.0,
+   "U-Net GAN": 0.0,
+   "V-Net": 0.0,
+   "W-Net": 0.0,
+   "DeepLabV3+": 0.0
+  }
+ },
+ "R4|fmeasure_equals_dsc_all_rows": true
+}
