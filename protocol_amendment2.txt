@@ -1,0 +1,15 @@
+PROTOCOL AMENDMENT 2 - written 1 December 2026, after R1 of amendment 1 and before R2-R4 were run.
+Author: Sabeen Parii.
+
+What was seen: the published Table 4 of Saikia et al. (2023) does report per-image standard deviations over the 20 test
+images (contrary to amendment 1, section 1), and R1 gave Kendall tau 0.95 with the published order using standard Shannon
+entropy weights on the raw criterion values, but 0.62 with the min-shifted entropy weights coded in analysis.py; the
+published TOPSIS scores could not be reproduced exactly (our top two, U-Net and ResUNet, differ by 0.001 and are swapped).
+
+Changes for the re-analysis only (the main analysis of protocol.txt is unchanged):
+ (a) R1-R4 use standard Shannon entropy weights on the raw values (column proportions, 0 log 0 = 0), the variant that
+     reproduces the published order best; the min-shifted variant is reported beside R1.
+ (b) R3 gets a fourth level: each mean is perturbed by Gaussian noise with SD equal to its published per-image SD divided
+     by sqrt(20) (standard error of the mean over 20 images; FPR on its printed scale). The three fixed levels remain.
+ (c) Values in percent are used as printed (the scale does not change TOPSIS, VIKOR, PROMETHEE or entropy weights); the
+     fixed SD levels of R3 are applied after dividing by 100 and the values multiplied back.
