@@ -1,0 +1,27 @@
+PROTOCOL AMENDMENT 1 - Re-analysis of a published MCDM ranking of segmentation models
+Written 1 December 2026, before this re-analysis was run and before any result of the main runs was looked at.
+Author: Sabeen Parii. Adds a secondary analysis; nothing in protocol.txt is changed.
+
+1. Source
+Saikia et al., Scientific Reports 13 (2023) 22555, doi 10.1038/s41598-023-48553-z: 13 deep segmentation models for
+breast DCE-MRI lesions ranked by entropy-weighted TOPSIS on eight criteria (accuracy, precision, sensitivity, F-measure,
+specificity, G-mean, Dice similarity coefficient: benefit; false-positive rate: cost). The criterion values are taken
+as published (the table used for the ranking). No standard deviations are reported there.
+
+2. Analyses (all secondary)
+ R1 Reproduction: entropy weights and TOPSIS (vector normalization) on the published table; agreement with the published
+    order (Kendall tau). Any difference is reported.
+ R2 Weight uncertainty: SMAA with weights uniform on the 8-simplex (B = 10,000), TOPSIS, VIKOR (v = 0.5) and PROMETHEE II
+    (as in protocol.txt); rank-1 acceptability of every model, and the share of draws in which the published rank-1
+    model stays rank 1.
+ R3 Score uncertainty: because no variability is published, every criterion value (proportions on [0, 1]) is perturbed
+    by independent Gaussian noise with SD 0.005, 0.01 or 0.02 (three fixed levels, clipped to [0, 1]); entropy weights are
+    recomputed per draw (B = 10,000 per level). Reported: share of draws in which the published rank-1 model stays rank 1,
+    rank-1 acceptability, mean Kendall tau with the published order. The levels are assumptions, not estimates, and will
+    be described as such; the seed-level SD of test AUC from the main runs is reported beside them for scale only.
+ R4 Redundancy: Pearson correlations between the eight criteria across the 13 models (e.g. F-measure and Dice coincide
+    for pixel-wise binary segmentation), and R2 repeated with duplicated criteria merged.
+
+3. Reporting
+All outcomes are reported. The re-analysis will not be described as showing that the published ranking is wrong; it
+shows how much the published order depends on weights and on plausible score variation.
