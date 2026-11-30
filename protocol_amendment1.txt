@@ -1,5 +1,6 @@
 PROTOCOL AMENDMENT 1 - Re-analysis of a published MCDM ranking of segmentation models
-Written 1 December 2026, before this re-analysis was run and before any result of the main runs was looked at.
+Written 1 December 2026, before this re-analysis was run. Of the main runs, only the progress log (test AUC of a few single
+runs, 65 of 240 finished) had been seen; no aggregate or ranking had been computed.
 Author: Sabeen Parii. Adds a secondary analysis; nothing in protocol.txt is changed.
 
 1. Source
