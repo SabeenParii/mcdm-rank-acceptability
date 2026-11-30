@@ -1,0 +1,74 @@
+PROTOCOL - Uncertainty-aware multi-criteria ranking of hybrid quantum classifier designs against classical controls
+Fixed before any training run. Author: Sabeen Parii. Date: 1 December 2026.
+
+1. Question
+Published studies rank machine-learning models with multi-criteria decision making (MCDM), e.g. entropy-weighted TOPSIS,
+on point estimates of performance. Hybrid quantum models are often chosen this way without classical controls of the same
+size and without uncertainty. We ask:
+ (Q1) When seed and data-split uncertainty and weight uncertainty are propagated, how stable is the MCDM ranking of hybrid
+      quantum classifier designs and size-matched classical controls?
+ (Q2) How often does the best quantum design rank above the best classical control?
+ (Q3) Does the conventional point ranking (entropy weights, TOPSIS) agree with the uncertainty-aware ranking?
+
+2. Data
+Wisconsin Diagnostic Breast Cancer (WDBC; 569 cases, 30 features, 212 malignant), as shipped with scikit-learn.
+Positive class: malignant. Ten stratified 70/30 train/test splits (split seeds 0-9). Within each training part, a
+stratified 20% validation subset (same split seed) is used for early stopping only. Standardization and PCA to 4
+components are fitted on the training part (excluding validation rows is not required; they are fitted on the full
+training part); components are then min-max scaled to [0, pi] using training-part limits and clipped.
+
+3. Alternatives (8)
+Quantum (4 qubits, statevector simulation in numpy; readout <Z> of each qubit; linear-logistic head 4 -> 1):
+ Q-A1  angle encoding RY(x_q) once, then 1 layer of RZ-RY-RZ per qubit and a CNOT ring
+ Q-A3  angle encoding once, then 3 such layers
+ Q-R3  data re-uploading: encoding before each of 3 layers, CNOT ring
+ Q-R3n as Q-R3 without CNOT ring (no entanglement)
+ Q-ZZ  ZZ feature map (H, RZ(x_q), CNOT-RZ((pi-x_i)(pi-x_j))-CNOT on ring pairs, repeated twice), then 2 layers
+Classical:
+ C-LR  logistic regression on the 4 components (5 parameters)
+ C-MLP tanh MLP 4 -> 6 -> 1 (37 parameters; Q-R3 has 36 + 5 = 41)
+ C-TR  trigonometric layer f_j = cos(w_j . x + b_j), j = 1..8 (40 parameters) + linear-logistic head (9)
+Initialization: circuit angles U(0, 2pi); classical weights Glorot-uniform, biases 0; trig w ~ N(0,1), b ~ U(0, 2pi).
+Three initialization seeds (0-2) per split: 30 runs per alternative, 240 runs in total.
+
+4. Training (all alternatives identical)
+Binary cross-entropy, full-batch Adam, learning rate 0.05, at most 300 epochs, early stopping on validation loss with
+patience 50, best-validation parameters restored. Circuit gradients by the parameter-shift rule; checked against finite
+differences before the runs.
+
+5. Criteria (per alternative)
+ c1 test AUC (benefit)                     - mean over runs
+ c2 test balanced accuracy at 0.5 (benefit) - mean over runs
+ c3 test Brier score (cost)                 - mean over runs
+ c4 trainable parameters (cost)             - fixed
+ c5 two-qubit gates per circuit evaluation (cost; 0 for classical) - fixed
+ c6 robustness: mean drop in test AUC when Gaussian noise (SD 0.1 rad) is added to the scaled inputs, 5 draws (cost)
+ c7 instability: mean over splits of the SD of test AUC across the three initialization seeds (cost)
+
+6. MCDM methods
+ TOPSIS (vector normalization), VIKOR (v = 0.5; ranked by Q), PROMETHEE II (linear preference function with preference
+ threshold equal to the criterion range in the decision matrix; net flow).
+ Point ranking (the conventional practice): criteria means over all 30 runs, Shannon-entropy weights, each method.
+ Uncertainty-aware ranking (SMAA): B = 10,000 draws. Each draw resamples splits (10 with replacement) and, crossed,
+ initialization seeds (3 with replacement), recomputes c1-c3, c6, c7 from the drawn runs, and draws weights uniformly
+ from the 7-simplex (Dirichlet(1,...,1)). Rank acceptability b(i, r), pairwise winning probabilities and central weights
+ are reported for each method.
+
+7. Outcomes
+ Primary:
+  P1 rank-1 acceptability of every alternative under each method (SMAA);
+  P2 probability, over the SMAA draws, that the best-ranked quantum design ranks above the best-ranked classical control;
+  P3 share of bootstrap draws (entropy weights recomputed per draw, no weight sampling) in which the point rank-1
+     alternative of entropy-TOPSIS stays rank 1; Kendall tau between point ranking and mean SMAA rank.
+ Secondary (fixed now):
+  S1 the same analyses with performance criteria only (c1, c2, c3, c6, c7), i.e. without implementation cost c4, c5;
+  S2 paired contrasts in test AUC: Q-R3 - C-MLP, Q-R3 - C-TR, Q-R3 - Q-R3n, best Q - best C (best by mean AUC),
+     crossed bootstrap over splits x seeds, B = 10,000, 95% CI, Holm correction over the four; equivalence when the
+     90% CI lies within +-0.01;
+  S3 descriptive: test AUC of the quantum designs under local depolarizing noise (p = 0.001 and 0.01 after every gate
+     layer, density-matrix simulation, no retraining).
+ All outcomes are reported, whatever their direction. Wording of conclusions will not exceed the intervals.
+
+8. Software
+Python, numpy, scipy, scikit-learn (preinstalled). Random seeds as given. Code and per-run results will be released.
+A timing pilot (one run per alternative, results discarded) may be done before the main runs.
