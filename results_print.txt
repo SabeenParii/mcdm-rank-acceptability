@@ -1,0 +1,27 @@
+          auc  auc_sd    bacc  ...  twoq  auc_gate_noise_0.001  auc_gate_noise_0.01
+model                          ...                                                 
+C-LR   0.9901  0.0041  0.9379  ...     0                   NaN                  NaN
+C-MLP  0.9910  0.0040  0.9467  ...     0                   NaN                  NaN
+C-TR   0.9890  0.0049  0.9393  ...     0                   NaN                  NaN
+Q-A1   0.9715  0.0094  0.9028  ...     4                0.9715               0.9715
+Q-A3   0.9905  0.0036  0.9451  ...    12                0.9905               0.9905
+Q-R3   0.9892  0.0035  0.9432  ...    12                0.9892               0.9891
+Q-R3n  0.9901  0.0042  0.9413  ...     0                0.9901               0.9901
+Q-ZZ   0.9328  0.0268  0.8515  ...    24                0.9326               0.9313
+
+[8 rows x 11 columns]
+       contrast    diff   ci_lo  ...       p  p_holm                 verdict
+0  Q-R3 - C-MLP -0.0018 -0.0028  ...  0.0018  0.0072  difference, equivalent
+1   Q-R3 - C-TR  0.0001 -0.0014  ...  0.8510  0.8510              equivalent
+2  Q-R3 - Q-R3n -0.0010 -0.0022  ...  0.1368  0.4104              equivalent
+3  Q-A3 - C-MLP -0.0004 -0.0014  ...  0.3459  0.6917              equivalent
+
+[4 rows x 9 columns]
+('all', 'TOPSIS') {'P2_best_quantum_above_best_classical': 0.035, 'tau_point_vs_smaa': np.float64(0.7857142857142856), 'P3_point_rank1_stays_rank1': 1.0, 'point_rank1': 'C-LR'}
+('all', 'VIKOR') {'P2_best_quantum_above_best_classical': 0.0182, 'tau_point_vs_smaa': np.float64(0.7142857142857142)}
+('all', 'PROMETHEE II') {'P2_best_quantum_above_best_classical': 0.0189, 'tau_point_vs_smaa': np.float64(0.7857142857142856)}
+('all', 'entropy_weights') {'auc': np.float64(0.1141), 'bacc': np.float64(0.1203), 'brier': np.float64(0.1195), 'params': np.float64(0.2875), 'twoq': np.float64(0.1381), 'robust_drop': np.float64(0.1099), 'instab': np.float64(0.1106)}
+('perf', 'TOPSIS') {'P2_best_quantum_above_best_classical': 0.4191, 'tau_point_vs_smaa': np.float64(0.9999999999999998), 'P3_point_rank1_stays_rank1': 0.6213, 'point_rank1': 'C-MLP'}
+('perf', 'VIKOR') {'P2_best_quantum_above_best_classical': 0.5209, 'tau_point_vs_smaa': np.float64(0.9285714285714285)}
+('perf', 'PROMETHEE II') {'P2_best_quantum_above_best_classical': 0.4595, 'tau_point_vs_smaa': np.float64(0.9999999999999998)}
+('perf', 'entropy_weights') {'auc': np.float64(0.1986), 'bacc': np.float64(0.2095), 'brier': np.float64(0.208), 'robust_drop': np.float64(0.1914), 'instab': np.float64(0.1925)}

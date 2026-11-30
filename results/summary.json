@@ -1,0 +1,46 @@
+{
+ "all|TOPSIS": {
+  "P2_best_quantum_above_best_classical": 0.035,
+  "tau_point_vs_smaa": 0.7857142857142856,
+  "P3_point_rank1_stays_rank1": 1.0,
+  "point_rank1": "C-LR"
+ },
+ "all|VIKOR": {
+  "P2_best_quantum_above_best_classical": 0.0182,
+  "tau_point_vs_smaa": 0.7142857142857142
+ },
+ "all|PROMETHEE II": {
+  "P2_best_quantum_above_best_classical": 0.0189,
+  "tau_point_vs_smaa": 0.7857142857142856
+ },
+ "all|entropy_weights": {
+  "auc": 0.1141,
+  "bacc": 0.1203,
+  "brier": 0.1195,
+  "params": 0.2875,
+  "twoq": 0.1381,
+  "robust_drop": 0.1099,
+  "instab": 0.1106
+ },
+ "perf|TOPSIS": {
+  "P2_best_quantum_above_best_classical": 0.4191,
+  "tau_point_vs_smaa": 0.9999999999999998,
+  "P3_point_rank1_stays_rank1": 0.6213,
+  "point_rank1": "C-MLP"
+ },
+ "perf|VIKOR": {
+  "P2_best_quantum_above_best_classical": 0.5209,
+  "tau_point_vs_smaa": 0.9285714285714285
+ },
+ "perf|PROMETHEE II": {
+  "P2_best_quantum_above_best_classical": 0.4595,
+  "tau_point_vs_smaa": 0.9999999999999998
+ },
+ "perf|entropy_weights": {
+  "auc": 0.1986,
+  "bacc": 0.2095,
+  "brier": 0.208,
+  "robust_drop": 0.1914,
+  "instab": 0.1925
+ }
+}
