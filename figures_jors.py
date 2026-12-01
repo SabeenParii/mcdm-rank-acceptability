@@ -10,7 +10,7 @@ import pandas as pd
 
 import analysis as A
 
-plt.rcParams.update({'font.size': 9, 'font.family': 'serif', 'axes.spines.top': False, 'axes.spines.right': False,
+plt.rcParams.update({'pdf.fonttype': 42, 'font.size': 9, 'font.family': 'serif', 'axes.spines.top': False, 'axes.spines.right': False,
                      'axes.titlesize': 9, 'legend.fontsize': 8})
 os.makedirs('figures_jors', exist_ok=True)
 QC, CC = '#1b6ca8', '#c0392b'
@@ -116,3 +116,17 @@ ax.legend(frameon=False, loc='upper right')
 fig.tight_layout()
 save(fig, 'fig5_reanalysis')
 print('ok')
+
+
+# Figure 6 (post hoc, third review): P_QC against the total weight on the cost group
+import pandas as _pd
+_sw = _pd.read_csv('results_review/cost_weight_sweep.csv')
+_fig, _ax = plt.subplots(figsize=(5.2, 3.2))
+for _k, _mk in (('TOPSIS', 'o'), ('VIKOR', 's'), ('PROMETHEE II', '^')):
+    _ax.plot(_sw.cost_weight, 100 * _sw[f'P2_{_k}'], marker=_mk, ms=4, lw=1.2, label=_k)
+_ax.set_xlabel('total weight on the cost criteria')
+_ax.set_ylabel('$P_{QC}$ (%)')
+_ax.axvline(0.05, color='grey', lw=0.7, ls='--')
+_ax.legend(frameon=False)
+_fig.tight_layout()
+_fig.savefig('jors/figures/fig6_cost_sweep.pdf')

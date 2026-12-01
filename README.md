@@ -30,6 +30,8 @@ The git history records the order of the work. Commit times are set by the autho
 | `analysis.py` | Prespecified analysis: decision matrix, SMAA, contrasts |
 | `reanalysis.py`, `published/` | Re-analysis of the published ranking and its transcribed table |
 | `review_extra.py`, `review_reanalysis_sum.py`, `review2_extra.py`, `check_corrected_ratio.py` | Post hoc sensitivity analyses |
+| `exp_moresplits.py`, `runs_more/` | Post hoc: the eight alternatives trained on ten further splits (seeds 10 to 19), 240 runs |
+| `review3_extra.py` | Post hoc: 20 splits, cost-weight sweep, weight models independent of entropy, fixed-weight retraining, variance-based shares, MAVT, finite shots, re-selected best-vs-best contrast (`results_review/review3_extra.json`, `cost_weight_sweep.csv`, `finite_shots.csv`) |
 | `results*/` | Outputs of the scripts above |
 | `figures_jors.py`, `figures_jors/` | Figures of the manuscript |
 | `claim_check_jors.py`, `claim_table_jors.csv` | Every numerical claim of the abstract, contributions and conclusions checked against the results |
@@ -45,6 +47,8 @@ python reanalysis.py             # results_reanalysis/
 python review_extra.py           # results_review/review_extra.json, contrasts_corrected.csv
 python review_reanalysis_sum.py  # results_review/reanalysis_sum.json
 python review2_extra.py          # results_review/review2_extra.json
+python exp_moresplits.py 0 1     # runs_more/ (about 2.5 CPU hours)
+python review3_extra.py          # results_review/review3_extra.json and related files
 python check_corrected_ratio.py
 python figures_jors.py
 python claim_check_jors.py       # prints ALL CLAIMS HOLD

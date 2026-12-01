@@ -10,3 +10,7 @@ conclusions,"with cost counted (protocol), 1.8 to 3.5 percent",0.0182 to 0.0350,
 "abstract, conclusions",published winner first in 0.1 to 2.0 percent when the weights were unknown,0.0011 to 0.0203,rounds to 0.1 and 2.0,True
 contributions,"three ranking methods, uniform, informed and ordinal weight models","TOPSIS, VIKOR, PROMETHEE II; 6 weight models",present in results,True
 contributions,re-analysis of 13 networks,13,13 rows in the published table,True
+"abstract, conclusions","with cost counted, best quantum first in at most 12 percent of draws in every analysis (incl. third review)",max 0.1177 over 74 analyses,max <= 0.12,True
+"abstract, results, conclusions","competitive only if cost weight < 5%: P_QC 41-52% at 0, 9-18% at 0.05, <= 5% from 0.10",0: 0.415-0.522; 0.05: 0.088-0.180; max from 0.10: 0.0495,as stated,True
+"abstract, results",variance decomposition: most rank uncertainty from the weights (rank of point winner),"weights 0.596, retraining 0.148",weights > 0.5 and > retraining,True
+"results, conclusions",performance criteria: point winner first in 56-64% under retraining (recomputed or fixed entropy weights),0.561-0.639,rounds to 56 and 64,True

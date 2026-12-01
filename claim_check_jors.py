@@ -60,6 +60,26 @@ claim('abstract, conclusions', 'published winner first in 0.1 to 2.0 percent whe
 claim('contributions', 'three ranking methods, uniform, informed and ordinal weight models', 'TOPSIS, VIKOR, PROMETHEE II; 6 weight models',
       'present in results', all(k in R['informed_all'] for k in ('dirichlet_10', 'ordinal_entropy_order')))
 claim('contributions', 're-analysis of 13 networks', '13', '13 rows in the published table', len(pd.read_csv('published/saikia2023_table4.csv')) == 13)
+X3 = json.load(open('results_review/review3_extra.json'))
+p2n = list(p2) + list(p2dom)
+p2n += [X3['splits20']['all']['smaa'][m]['P2'] for m in M]
+p2n += [X3['weights_independent'][k][m]['P2'] for k in ('roc_retraining', 'ordinal_stakeholder', 'hierarchical') for m in M]
+p2n += [X3['retraining_fixed_entropy']['all'][m]['P2'] for m in M]
+p2n += [X3['mavt']['all']['smaa']['P2']] + [X3['finite_shots_smaa_1000']['all'][m]['P2'] for m in M]
+claim('abstract, conclusions', 'with cost counted, best quantum first in at most 12 percent of draws in every analysis (incl. third review)',
+      f'max {max(p2n):.4f} over {len(p2n)} analyses', 'max <= 0.12', max(p2n) <= 0.12)
+sw = pd.read_csv('results_review/cost_weight_sweep.csv')
+pc = sw[[f'P2_{m}' for m in M]]
+claim('abstract, results, conclusions', 'competitive only if cost weight < 5%: P_QC 41-52% at 0, 9-18% at 0.05, <= 5% from 0.10',
+      f'0: {pc.iloc[0].min():.3f}-{pc.iloc[0].max():.3f}; 0.05: {pc.iloc[1].min():.3f}-{pc.iloc[1].max():.3f}; max from 0.10: {pc.iloc[2:].values.max():.4f}',
+      'as stated', round(100*pc.iloc[0].min()) in (41, 42) and round(100*pc.iloc[0].max()) == 52 and round(100*pc.iloc[1].min()) == 9 and round(100*pc.iloc[1].max()) == 18 and pc.iloc[2:].values.max() <= 0.05)
+vs = X3['variance_shares_topsis_all']['rank_of_point_winner']
+claim('abstract, results', 'variance decomposition: most rank uncertainty from the weights (rank of point winner)', f"weights {vs['weights_first_order']:.3f}, retraining {vs['retraining_first_order']:.3f}",
+      'weights > 0.5 and > retraining', vs['weights_first_order'] > 0.5 and vs['weights_first_order'] > vs['retraining_first_order'])
+D2p = D2['decomp_perf']['retraining only (entropy weights)']
+fx = [X3['retraining_fixed_entropy']['perf'][m]['rank1'][D2p[m]['point_winner']] for m in M] + [D2p[m]['point_winner_rank1'] for m in M]
+claim('results, conclusions', 'performance criteria: point winner first in 56-64% under retraining (recomputed or fixed entropy weights)', f'{min(fx):.3f}-{max(fx):.3f}',
+      'rounds to 56 and 64', round(100*min(fx)) == 56 and round(100*max(fx)) == 64)
 T = pd.DataFrame(rows)
 T.to_csv('claim_table_jors.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 120)
