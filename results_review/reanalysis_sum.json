@@ -1,0 +1,84 @@
+{
+ "published_closeness": {
+  "ResUNet": 0.9126,
+  "U-Net": 0.3261,
+  "MultiResUNet": 0.2896,
+  "Attention U-Net": 0.2291,
+  "Dense UNet": 0.1468,
+  "RAUNet": 0.1178,
+  "Inception U-Net": 0.1122,
+  "U-Net GAN": 0.1108,
+  "UNet++": 0.1083,
+  "V-Net": 0.0919,
+  "DUNet": 0.086,
+  "W-Net": 0.0825,
+  "DeepLabV3+": 0.0759
+ },
+ "closeness_sum": {
+  "U-Net": 0.9866,
+  "ResUNet": 0.99,
+  "Dense UNet": 0.9322,
+  "DUNet": 0.7179,
+  "Attention U-Net": 0.9606,
+  "UNet++": 0.8751,
+  "MultiResUNet": 0.9634,
+  "RAUNet": 0.9322,
+  "Inception U-Net": 0.9225,
+  "U-Net GAN": 0.8978,
+  "V-Net": 0.7844,
+  "W-Net": 0.6814,
+  "DeepLabV3+": 0.0
+ },
+ "closeness_vector": {
+  "U-Net": 0.9848,
+  "ResUNet": 0.9837,
+  "Dense UNet": 0.9323,
+  "DUNet": 0.7182,
+  "Attention U-Net": 0.9603,
+  "UNet++": 0.875,
+  "MultiResUNet": 0.9623,
+  "RAUNet": 0.9323,
+  "Inception U-Net": 0.9224,
+  "U-Net GAN": 0.8953,
+  "V-Net": 0.7849,
+  "W-Net": 0.6821,
+  "DeepLabV3+": 0.0
+ },
+ "tau_sum": 0.9999999999999998,
+ "uniform_weights": {
+  "ResUNet": 0.0203,
+  "UNet": 0.4936,
+  "modal": "U-Net",
+  "modal_share": 0.4936
+ },
+ "published_se": {
+  "ResUNet": 0.8491,
+  "UNet": 0.1509,
+  "modal": "ResUNet",
+  "modal_share": 0.8491
+ },
+ "dirichlet_10": {
+  "ResUNet": 0.9023,
+  "UNet": 0.0977,
+  "modal": "ResUNet",
+  "modal_share": 0.9023
+ },
+ "dirichlet_30": {
+  "ResUNet": 0.9896,
+  "UNet": 0.0104,
+  "modal": "ResUNet",
+  "modal_share": 0.9896
+ },
+ "dirichlet_100": {
+  "ResUNet": 1.0,
+  "UNet": 0.0,
+  "modal": "ResUNet",
+  "modal_share": 1.0
+ },
+ "dirichlet_1000": {
+  "ResUNet": 1.0,
+  "UNet": 0.0,
+  "modal": "ResUNet",
+  "modal_share": 1.0
+ }
+}

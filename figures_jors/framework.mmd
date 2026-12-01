@@ -1,0 +1,10 @@
+flowchart LR
+  A["Step I: machine learning<br/>WDBC data, 10 stratified splits<br/>8 alternatives x 3 seeds = 240 runs"] --> C["7 criteria per run<br/>performance: AUC, balanced accuracy,<br/>Brier score, robustness, instability<br/>cost: parameters, two-qubit gates"]
+  C --> D["Decision matrix"]
+  D --> E["Point ranking<br/>entropy weights<br/>TOPSIS, VIKOR, PROMETHEE II"]
+  D --> F["SMAA under a crossed bootstrap<br/>splits x seeds, 10,000 draws<br/>uniform weights"]
+  F --> S["Sensitivity<br/>informed weight models, cost criteria,<br/>method settings, entropy form"]
+  E --> G["Step II outputs<br/>rank acceptability, central weights,<br/>P(best quantum above best classical),<br/>stability of the point winner"]
+  F --> G
+  S --> G
+  H["Published ranking<br/>13 networks, 8 criteria"] --> I["Re-analysis<br/>weights and score uncertainty"] --> G

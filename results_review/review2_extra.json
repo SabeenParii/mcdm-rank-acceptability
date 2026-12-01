@@ -1,0 +1,666 @@
+{
+ "decomp_all": {
+  "retraining only (entropy weights)": {
+   "TOPSIS": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 1.0,
+    "modal": "C-LR",
+    "modal_share": 1.0,
+    "tau": 0.9999999999999998,
+    "P2": 0.0,
+    "point": {
+     "Q-A1": 2,
+     "Q-A3": 6,
+     "Q-R3": 7,
+     "Q-R3n": 4,
+     "Q-ZZ": 8,
+     "C-LR": 1,
+     "C-MLP": 3,
+     "C-TR": 5
+    }
+   },
+   "VIKOR": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 1.0,
+    "modal": "C-LR",
+    "modal_share": 1.0,
+    "tau": 0.9999999999999998,
+    "P2": 0.0,
+    "point": {
+     "Q-A1": 2,
+     "Q-A3": 5,
+     "Q-R3": 6,
+     "Q-R3n": 4,
+     "Q-ZZ": 8,
+     "C-LR": 1,
+     "C-MLP": 3,
+     "C-TR": 7
+    }
+   },
+   "PROMETHEE II": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 1.0,
+    "modal": "C-LR",
+    "modal_share": 1.0,
+    "tau": 0.9999999999999998,
+    "P2": 0.0,
+    "point": {
+     "Q-A1": 4,
+     "Q-A3": 5,
+     "Q-R3": 7,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 1,
+     "C-MLP": 2,
+     "C-TR": 6
+    }
+   }
+  },
+  "weights only (fixed means, uniform)": {
+   "TOPSIS": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 0.8375,
+    "modal": "C-LR",
+    "modal_share": 0.8375,
+    "tau": 0.7857142857142856,
+    "P2": 0.004,
+    "point": {
+     "Q-A1": 2,
+     "Q-A3": 6,
+     "Q-R3": 7,
+     "Q-R3n": 4,
+     "Q-ZZ": 8,
+     "C-LR": 1,
+     "C-MLP": 3,
+     "C-TR": 5
+    }
+   },
+   "VIKOR": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 0.79475,
+    "modal": "C-LR",
+    "modal_share": 0.79475,
+    "tau": 0.7142857142857142,
+    "P2": 0.008,
+    "point": {
+     "Q-A1": 2,
+     "Q-A3": 5,
+     "Q-R3": 6,
+     "Q-R3n": 4,
+     "Q-ZZ": 8,
+     "C-LR": 1,
+     "C-MLP": 3,
+     "C-TR": 7
+    }
+   },
+   "PROMETHEE II": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 0.72625,
+    "modal": "C-LR",
+    "modal_share": 0.72625,
+    "tau": 0.7857142857142856,
+    "P2": 0.00725,
+    "point": {
+     "Q-A1": 4,
+     "Q-A3": 5,
+     "Q-R3": 7,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 1,
+     "C-MLP": 2,
+     "C-TR": 6
+    }
+   }
+  },
+  "both (protocol SMAA)": {
+   "TOPSIS": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 0.789,
+    "modal": "C-LR",
+    "modal_share": 0.789,
+    "tau": 0.7857142857142856,
+    "P2": 0.0315,
+    "point": {
+     "Q-A1": 2,
+     "Q-A3": 6,
+     "Q-R3": 7,
+     "Q-R3n": 4,
+     "Q-ZZ": 8,
+     "C-LR": 1,
+     "C-MLP": 3,
+     "C-TR": 5
+    }
+   },
+   "VIKOR": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 0.7755,
+    "modal": "C-LR",
+    "modal_share": 0.7755,
+    "tau": 0.7142857142857142,
+    "P2": 0.02075,
+    "point": {
+     "Q-A1": 2,
+     "Q-A3": 5,
+     "Q-R3": 6,
+     "Q-R3n": 4,
+     "Q-ZZ": 8,
+     "C-LR": 1,
+     "C-MLP": 3,
+     "C-TR": 7
+    }
+   },
+   "PROMETHEE II": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 0.737,
+    "modal": "C-LR",
+    "modal_share": 0.737,
+    "tau": 0.8571428571428571,
+    "P2": 0.02125,
+    "point": {
+     "Q-A1": 4,
+     "Q-A3": 5,
+     "Q-R3": 7,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 1,
+     "C-MLP": 2,
+     "C-TR": 6
+    }
+   }
+  }
+ },
+ "decomp_perf": {
+  "retraining only (entropy weights)": {
+   "TOPSIS": {
+    "point_winner": "C-MLP",
+    "point_winner_rank1": 0.60575,
+    "modal": "C-MLP",
+    "modal_share": 0.60575,
+    "tau": 0.9999999999999998,
+    "P2": 0.39325,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 2,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 4,
+     "C-MLP": 1,
+     "C-TR": 6
+    }
+   },
+   "VIKOR": {
+    "point_winner": "Q-A3",
+    "point_winner_rank1": 0.6305,
+    "modal": "Q-A3",
+    "modal_share": 0.6305,
+    "tau": 0.9999999999999998,
+    "P2": 0.645,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 1,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 4,
+     "C-MLP": 2,
+     "C-TR": 6
+    }
+   },
+   "PROMETHEE II": {
+    "point_winner": "C-MLP",
+    "point_winner_rank1": 0.561,
+    "modal": "C-MLP",
+    "modal_share": 0.561,
+    "tau": 0.9999999999999998,
+    "P2": 0.439,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 2,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 4,
+     "C-MLP": 1,
+     "C-TR": 6
+    }
+   }
+  },
+  "weights only (fixed means, uniform)": {
+   "TOPSIS": {
+    "point_winner": "C-MLP",
+    "point_winner_rank1": 0.5965,
+    "modal": "C-MLP",
+    "modal_share": 0.5965,
+    "tau": 0.9999999999999998,
+    "P2": 0.40075,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 2,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 4,
+     "C-MLP": 1,
+     "C-TR": 6
+    }
+   },
+   "VIKOR": {
+    "point_winner": "Q-A3",
+    "point_winner_rank1": 0.48425,
+    "modal": "C-MLP",
+    "modal_share": 0.51575,
+    "tau": 0.9999999999999998,
+    "P2": 0.48425,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 1,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 4,
+     "C-MLP": 2,
+     "C-TR": 6
+    }
+   },
+   "PROMETHEE II": {
+    "point_winner": "C-MLP",
+    "point_winner_rank1": 0.6435,
+    "modal": "C-MLP",
+    "modal_share": 0.6435,
+    "tau": 0.9999999999999998,
+    "P2": 0.3565,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 2,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 4,
+     "C-MLP": 1,
+     "C-TR": 6
+    }
+   }
+  },
+  "both (protocol SMAA)": {
+   "TOPSIS": {
+    "point_winner": "C-MLP",
+    "point_winner_rank1": 0.51325,
+    "modal": "C-MLP",
+    "modal_share": 0.51325,
+    "tau": 0.9999999999999998,
+    "P2": 0.428,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 2,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 4,
+     "C-MLP": 1,
+     "C-TR": 6
+    }
+   },
+   "VIKOR": {
+    "point_winner": "Q-A3",
+    "point_winner_rank1": 0.497,
+    "modal": "Q-A3",
+    "modal_share": 0.497,
+    "tau": 0.9285714285714285,
+    "P2": 0.51775,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 1,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 4,
+     "C-MLP": 2,
+     "C-TR": 6
+    }
+   },
+   "PROMETHEE II": {
+    "point_winner": "C-MLP",
+    "point_winner_rank1": 0.5365,
+    "modal": "C-MLP",
+    "modal_share": 0.5365,
+    "tau": 0.9999999999999998,
+    "P2": 0.45925,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 2,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 4,
+     "C-MLP": 1,
+     "C-TR": 6
+    }
+   }
+  }
+ },
+ "dominated_without Q-ZZ": {
+  "all": {
+   "TOPSIS": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 0.70725,
+    "modal": "C-LR",
+    "modal_share": 0.70725,
+    "tau": 0.8095238095238096,
+    "P2": 0.03675,
+    "point": {
+     "Q-A1": 4,
+     "Q-A3": 6,
+     "Q-R3": 7,
+     "Q-R3n": 3,
+     "C-LR": 1,
+     "C-MLP": 2,
+     "C-TR": 5
+    }
+   },
+   "VIKOR": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 0.59425,
+    "modal": "C-LR",
+    "modal_share": 0.59425,
+    "tau": 0.8095238095238096,
+    "P2": 0.078,
+    "point": {
+     "Q-A1": 5,
+     "Q-A3": 4,
+     "Q-R3": 7,
+     "Q-R3n": 3,
+     "C-LR": 1,
+     "C-MLP": 2,
+     "C-TR": 6
+    }
+   },
+   "PROMETHEE II": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 0.5365,
+    "modal": "C-LR",
+    "modal_share": 0.5365,
+    "tau": 0.8095238095238096,
+    "P2": 0.07125,
+    "point": {
+     "Q-A1": 6,
+     "Q-A3": 4,
+     "Q-R3": 7,
+     "Q-R3n": 3,
+     "C-LR": 1,
+     "C-MLP": 2,
+     "C-TR": 5
+    }
+   }
+  },
+  "perf": {
+   "TOPSIS": {
+    "point_winner": "C-MLP",
+    "point_winner_rank1": 0.62975,
+    "modal": "C-MLP",
+    "modal_share": 0.62975,
+    "tau": 0.9047619047619049,
+    "P2": 0.308,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 2,
+     "Q-R3": 5,
+     "Q-R3n": 4,
+     "C-LR": 3,
+     "C-MLP": 1,
+     "C-TR": 6
+    }
+   },
+   "VIKOR": {
+    "point_winner": "Q-A3",
+    "point_winner_rank1": 0.564,
+    "modal": "Q-A3",
+    "modal_share": 0.564,
+    "tau": 0.8095238095238096,
+    "P2": 0.59175,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 1,
+     "Q-R3": 6,
+     "Q-R3n": 4,
+     "C-LR": 2,
+     "C-MLP": 3,
+     "C-TR": 5
+    }
+   },
+   "PROMETHEE II": {
+    "point_winner": "Q-A3",
+    "point_winner_rank1": 0.51925,
+    "modal": "Q-A3",
+    "modal_share": 0.51925,
+    "tau": 1.0,
+    "P2": 0.53625,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 1,
+     "Q-R3": 5,
+     "Q-R3n": 4,
+     "C-LR": 3,
+     "C-MLP": 2,
+     "C-TR": 6
+    }
+   }
+  }
+ },
+ "dominated_without Q-ZZ and Q-A1": {
+  "all": {
+   "TOPSIS": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 0.6355,
+    "modal": "C-LR",
+    "modal_share": 0.6355,
+    "tau": 0.8666666666666666,
+    "P2": 0.0375,
+    "point": {
+     "Q-A3": 5,
+     "Q-R3": 6,
+     "Q-R3n": 3,
+     "C-LR": 1,
+     "C-MLP": 2,
+     "C-TR": 4
+    }
+   },
+   "VIKOR": {
+    "point_winner": "C-MLP",
+    "point_winner_rank1": 0.691,
+    "modal": "C-MLP",
+    "modal_share": 0.691,
+    "tau": 0.7333333333333333,
+    "P2": 0.0945,
+    "point": {
+     "Q-A3": 3,
+     "Q-R3": 5,
+     "Q-R3n": 4,
+     "C-LR": 2,
+     "C-MLP": 1,
+     "C-TR": 6
+    }
+   },
+   "PROMETHEE II": {
+    "point_winner": "C-MLP",
+    "point_winner_rank1": 0.774,
+    "modal": "C-MLP",
+    "modal_share": 0.774,
+    "tau": 0.7333333333333333,
+    "P2": 0.09475,
+    "point": {
+     "Q-A3": 3,
+     "Q-R3": 6,
+     "Q-R3n": 4,
+     "C-LR": 2,
+     "C-MLP": 1,
+     "C-TR": 5
+    }
+   }
+  },
+  "perf": {
+   "TOPSIS": {
+    "point_winner": "C-MLP",
+    "point_winner_rank1": 0.663,
+    "modal": "C-MLP",
+    "modal_share": 0.663,
+    "tau": 0.7333333333333333,
+    "P2": 0.26625,
+    "point": {
+     "Q-A3": 3,
+     "Q-R3": 5,
+     "Q-R3n": 4,
+     "C-LR": 2,
+     "C-MLP": 1,
+     "C-TR": 6
+    }
+   },
+   "VIKOR": {
+    "point_winner": "Q-A3",
+    "point_winner_rank1": 0.346,
+    "modal": "C-MLP",
+    "modal_share": 0.62775,
+    "tau": 0.8666666666666666,
+    "P2": 0.3675,
+    "point": {
+     "Q-A3": 1,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "C-LR": 4,
+     "C-MLP": 2,
+     "C-TR": 6
+    }
+   },
+   "PROMETHEE II": {
+    "point_winner": "C-MLP",
+    "point_winner_rank1": 0.6745,
+    "modal": "C-MLP",
+    "modal_share": 0.6745,
+    "tau": 0.9999999999999999,
+    "P2": 0.3225,
+    "point": {
+     "Q-A3": 2,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "C-LR": 4,
+     "C-MLP": 1,
+     "C-TR": 6
+    }
+   }
+  }
+ },
+ "unique_seed_instability": {
+  "all": {
+   "TOPSIS": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 0.82575,
+    "modal": "C-LR",
+    "modal_share": 0.82575,
+    "tau": 0.7857142857142856,
+    "P2": 0.0105,
+    "point": {
+     "Q-A1": 2,
+     "Q-A3": 6,
+     "Q-R3": 7,
+     "Q-R3n": 4,
+     "Q-ZZ": 8,
+     "C-LR": 1,
+     "C-MLP": 3,
+     "C-TR": 5
+    }
+   },
+   "VIKOR": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 0.78525,
+    "modal": "C-LR",
+    "modal_share": 0.78525,
+    "tau": 0.7142857142857142,
+    "P2": 0.01675,
+    "point": {
+     "Q-A1": 2,
+     "Q-A3": 5,
+     "Q-R3": 6,
+     "Q-R3n": 4,
+     "Q-ZZ": 8,
+     "C-LR": 1,
+     "C-MLP": 3,
+     "C-TR": 7
+    }
+   },
+   "PROMETHEE II": {
+    "point_winner": "C-LR",
+    "point_winner_rank1": 0.74475,
+    "modal": "C-LR",
+    "modal_share": 0.74475,
+    "tau": 0.7857142857142856,
+    "P2": 0.02025,
+    "point": {
+     "Q-A1": 4,
+     "Q-A3": 5,
+     "Q-R3": 7,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 1,
+     "C-MLP": 2,
+     "C-TR": 6
+    }
+   }
+  },
+  "perf": {
+   "TOPSIS": {
+    "point_winner": "C-MLP",
+    "point_winner_rank1": 0.54325,
+    "modal": "C-MLP",
+    "modal_share": 0.54325,
+    "tau": 0.9999999999999998,
+    "P2": 0.42675,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 2,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 4,
+     "C-MLP": 1,
+     "C-TR": 6
+    }
+   },
+   "VIKOR": {
+    "point_winner": "Q-A3",
+    "point_winner_rank1": 0.50225,
+    "modal": "Q-A3",
+    "modal_share": 0.50225,
+    "tau": 0.9999999999999998,
+    "P2": 0.5225,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 1,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 4,
+     "C-MLP": 2,
+     "C-TR": 6
+    }
+   },
+   "PROMETHEE II": {
+    "point_winner": "C-MLP",
+    "point_winner_rank1": 0.5485,
+    "modal": "C-MLP",
+    "modal_share": 0.5485,
+    "tau": 0.9999999999999998,
+    "P2": 0.44825,
+    "point": {
+     "Q-A1": 7,
+     "Q-A3": 2,
+     "Q-R3": 5,
+     "Q-R3n": 3,
+     "Q-ZZ": 8,
+     "C-LR": 4,
+     "C-MLP": 1,
+     "C-TR": 6
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Rank acceptability of machine learning models under retraining and weight uncertainty: protocol, code and results",
+  "upload_type": "software",
+  "description": "Protocol, code, per-run results and post hoc analyses for the manuscript 'How stable are multicriteria rankings of machine learning models? Acceptability analysis under retraining and weight uncertainty'.",
+  "creators": [{"name": "Parii, Sabeen", "affiliation": "Wuhan University of Technology"}],
+  "license": "MIT",
+  "keywords": ["multicriteria decision analysis", "SMAA", "model selection", "quantum machine learning", "bootstrap"]
+}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Rank acceptability of machine learning models under retraining and weight uncertainty: protocol, code and results"
+authors:
+  - family-names: Parii
+    given-names: Sabeen
+    affiliation: "Wuhan University of Technology"
+license: MIT
+version: "1.0.0"
+date-released: 2026-12-01

@@ -1,0 +1,12 @@
+where,claim,value,criterion,holds
+"abstract, conclusions",best quantum and best classical equivalent in test AUC within the protocol margin 0.01,bootstrap 90% -0.0013 to 0.0003; corrected 90% -0.0022 to 0.0013,both 90% intervals inside +-0.01,True
+"abstract, conclusions",with performance criteria alone the point winner stayed first in only 62% of draws,0.6213,rounds to 62,True
+"abstract, conclusions",at most 11% also in the post hoc analyses of the second review,max 0.0948,max <= 0.11,True
+"abstract, conclusions",winner of entropy TOPSIS stayed first in every bootstrap draw,1.0,P3 = 1,True
+"abstract, conclusions",order below the first place depended on the weights,Q-A1 point rank TOPSIS 2 (shifted) vs 5 (standard); Q-A1 rank-1 acceptability max 0.010,point rank of Q-A1 changes with the weights and its SMAA rank-1 acceptability <= 0.01,True
+"abstract, conclusions","with cost counted, best quantum above best classical in at most 11 percent of draws under every weight model",max 0.1096 over 46 analyses,max <= 0.11,True
+conclusions,"with cost counted (protocol), 1.8 to 3.5 percent",0.0182 to 0.0350,rounds to 1.8 and 3.5,True
+"abstract, conclusions","published winner first in 28%-85% of draws with reported score uncertainty, depending on normalisation","sum 0.8491, vector 0.2848; tau of sum reproduction 1.000",rounds to 85 and 28,True
+"abstract, conclusions",published winner first in 0.1 to 2.0 percent when the weights were unknown,0.0011 to 0.0203,rounds to 0.1 and 2.0,True
+contributions,"three ranking methods, uniform, informed and ordinal weight models","TOPSIS, VIKOR, PROMETHEE II; 6 weight models",present in results,True
+contributions,re-analysis of 13 networks,13,13 rows in the published table,True
