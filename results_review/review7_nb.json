@@ -1,0 +1,104 @@
+{
+ "nb_factor": 2.301408788559803,
+ "J": 10,
+ "n_test": 171,
+ "n_train": 398,
+ "nb_inflated": {
+  "all": {
+   "uniform": {
+    "TOPSIS": {
+     "point_winner": "C-LR",
+     "point_winner_first": 0.7814,
+     "P_QC": 0.0474,
+     "top": "C-LR",
+     "top_rank1": 0.7814
+    },
+    "VIKOR": {
+     "point_winner": "C-LR",
+     "point_winner_first": 0.7477,
+     "P_QC": 0.0702,
+     "top": "C-LR",
+     "top_rank1": 0.7477
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-LR",
+     "point_winner_first": 0.7156,
+     "P_QC": 0.0846,
+     "top": "C-LR",
+     "top_rank1": 0.7156
+    }
+   },
+   "entropy_fixed": {
+    "TOPSIS": {
+     "point_winner": "C-LR",
+     "point_winner_first": 0.9978,
+     "P_QC": 0.0022,
+     "top": "C-LR",
+     "top_rank1": 0.9978
+    },
+    "VIKOR": {
+     "point_winner": "C-LR",
+     "point_winner_first": 1.0,
+     "P_QC": 0.0,
+     "top": "C-LR",
+     "top_rank1": 1.0
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-LR",
+     "point_winner_first": 1.0,
+     "P_QC": 0.0,
+     "top": "C-LR",
+     "top_rank1": 1.0
+    }
+   }
+  },
+  "perf": {
+   "uniform": {
+    "TOPSIS": {
+     "point_winner": "C-MLP",
+     "point_winner_first": 0.451,
+     "P_QC": 0.4723,
+     "top": "C-MLP",
+     "top_rank1": 0.451
+    },
+    "VIKOR": {
+     "point_winner": "Q-A3",
+     "point_winner_first": 0.4132,
+     "P_QC": 0.5559,
+     "top": "Q-A3",
+     "top_rank1": 0.4132
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-MLP",
+     "point_winner_first": 0.4569,
+     "P_QC": 0.5123,
+     "top": "C-MLP",
+     "top_rank1": 0.4569
+    }
+   },
+   "entropy_fixed": {
+    "TOPSIS": {
+     "point_winner": "C-MLP",
+     "point_winner_first": 0.46,
+     "P_QC": 0.4968,
+     "top": "C-MLP",
+     "top_rank1": 0.46
+    },
+    "VIKOR": {
+     "point_winner": "Q-A3",
+     "point_winner_first": 0.5123,
+     "P_QC": 0.649,
+     "top": "Q-A3",
+     "top_rank1": 0.5123
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-MLP",
+     "point_winner_first": 0.4713,
+     "P_QC": 0.5251,
+     "top": "C-MLP",
+     "top_rank1": 0.4713
+    }
+   }
+  }
+ }
+}

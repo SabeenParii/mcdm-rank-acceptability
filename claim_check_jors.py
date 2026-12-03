@@ -180,9 +180,8 @@ for tag in ('perf', 'all'):
     for m in M:
         pwx = D2a[f'decomp_{tag}']['retraining only (entropy weights)'][m]['point_winner']
         a0 = smx[(smx.method == m) & (smx.model == pwx)].rank1_acceptability.iloc[0]; p0 = Sx[f'{tag}|{m}']['P2_best_quantum_above_best_classical']
-        for k in ('nested_seeds', 'nb_inflated'):
-            v = X6[k][tag]['uniform'][m]; diffs += [abs(v['point_winner_first'] - a0), abs(v['P_QC'] - p0)]
-claim('methods, results', 'nested seeds and inflated deviations moved the protocol indices by at most four percentage points', f'max {max(diffs):.4f}', '< 0.04 (rounds to at most 4)', max(diffs) < 0.0405)
+        v = X6['nested_seeds'][tag]['uniform'][m]; diffs += [abs(v['point_winner_first'] - a0), abs(v['P_QC'] - p0)]
+claim('methods, results', 'nested seeds moved the protocol indices by at most four percentage points', f'max {max(diffs):.4f}', '< 0.04 (rounds to at most 4)', max(diffs) < 0.0405)
 vcx = X6['auc_variance_components']
 claim('methods', 'seed main effect at most 0.8% of AUC variance, split 51-98%', f"seed max {max(v['seed'] for v in vcx.values()):.4f}; split {min(v['split'] for v in vcx.values()):.4f}-{max(v['split'] for v in vcx.values()):.4f}",
       'rounded', round(100 * max(v['seed'] for v in vcx.values()), 1) <= 0.8 and round(100 * min(v['split'] for v in vcx.values())) == 51 and round(100 * max(v['split'] for v in vcx.values())) == 98)
@@ -213,6 +212,34 @@ claim('results', 'perf VIKOR shares 0.32, 0.31, 0.36; PROMETHEE 0.35, 0.26, 0.40
       [h2(g('perf', m, 'rank_of_point_winner', c)) for m in ('VIKOR', 'PROMETHEE II') for c in ('retraining', 'weights', 'interaction')] == [0.32, 0.31, 0.36, 0.35, 0.26, 0.40])
 f0 = FS[FS.cost_weight == 0][fc].values
 claim('checklist', 'fine sweep at cost weight 0: 43-52%', f'{f0.min():.4f}-{f0.max():.4f}', 'rounds to 43 and 52', round(100 * f0.min()) == 43 and round(100 * f0.max()) == 52)
+# Additions of 4 December 2026
+import numpy as _np
+X7 = json.load(open('results_review/review7_nb.json'))
+pr = lambda v: (round(100 * min(v)), round(100 * max(v)))
+nbf = [X7['nb_inflated']['perf']['uniform'][m]['point_winner_first'] for m in M]; nbp = [X7['nb_inflated']['perf']['uniform'][m]['P_QC'] for m in M]
+win_same = all(X7['nb_inflated'][t]['uniform'][m]['top'] == X7['nb_inflated'][t]['uniform'][m]['point_winner'] for t in ('perf', 'all') for m in M)
+claim('methods, results, table decomp', 'NB factor sqrt(1 + 10 x 171/398) = 2.30; performance criteria: winner first 41-46%, P_QC 47-56%; winners unchanged; seven criteria 72-78%, P_QC 5-8%',
+      f"factor {X7['nb_factor']:.4f}; {pr(nbf)}; {pr(nbp)}; seven {pr([X7['nb_inflated']['all']['uniform'][m]['point_winner_first'] for m in M])} {pr([X7['nb_inflated']['all']['uniform'][m]['P_QC'] for m in M])}",
+      'rounds as stated; top = point winner everywhere',
+      round(X7['nb_factor'], 2) == 2.30 and pr(nbf) == (41, 46) and pr(nbp) == (47, 56) and win_same
+      and pr([X7['nb_inflated']['all']['uniform'][m]['point_winner_first'] for m in M]) == (72, 78) and pr([X7['nb_inflated']['all']['uniform'][m]['P_QC'] for m in M]) == (5, 8)
+      and max(X7['nb_inflated']['all']['uniform'][m]['P_QC'] for m in M) <= 0.121)
+SP = pd.read_csv('results_review/splits_subsampling.csv'); s10 = SP[SP.n_splits == 10]
+q = s10.groupby('method')[['P_QC', 'rank1_CMLP']].quantile([.05, .95])
+pq = (q['P_QC'].min(), q['P_QC'].max()); cm = (q['rank1_CMLP'].min(), q['rank1_CMLP'].max())
+sds = s10.groupby('method')[['P_QC', 'rank1_CMLP']].std()
+claim('results, abstract', 'sets of ten splits: 5th-95th percentiles of P_QC 19-66%, of C-MLP rank-1 33-80%; SDs up to 14 points (abstract)',
+      f'{pq[0]:.3f}-{pq[1]:.3f}; {cm[0]:.3f}-{cm[1]:.3f}; max SD {sds.values.max():.4f}', 'rounds as stated',
+      (round(100 * pq[0]), round(100 * pq[1])) == (19, 66) and (round(100 * cm[0]), round(100 * cm[1])) == (33, 80) and round(100 * sds.values.max()) == 14)
+import analysis as _A
+_df = _A.load('runs'); _R, _ = _A.cube(_df); _i, _j = _A.ALL.index('Q-A3'), _A.ALL.index('C-MLP')
+_d = (_R['auc'][_i] - _R['auc'][_j]).mean(1); _s = _d.std(ddof=1)
+se10, fl = _s * _np.sqrt(1 / 10 + 171 / 398), _s * _np.sqrt(171 / 398)
+claim('methods', 'planning: corrected SE of Q-A3 - C-MLP 0.00096 with ten splits, floor 0.00086, difference 0.00044', f'{se10:.6f}; {fl:.6f}; {abs(_d.mean()):.6f}', 'rounds as stated',
+      round(se10, 5) == 0.00096 and round(fl, 5) == 0.00086 and round(abs(_d.mean()), 5) == 0.00044)
+_sa = Sx
+claim('results', 'seven criteria P_QC 1.8-3.5%', str([Sx[f'all|{m}']['P2_best_quantum_above_best_classical'] for m in M]), 'rounds to 1.8 and 3.5',
+      (round(100 * min(Sx[f'all|{m}']['P2_best_quantum_above_best_classical'] for m in M), 1), round(100 * max(Sx[f'all|{m}']['P2_best_quantum_above_best_classical'] for m in M), 1)) == (1.8, 3.5))
 T = pd.DataFrame(rows)
 T.to_csv('claim_table_jors.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 120)

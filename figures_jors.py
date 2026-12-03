@@ -39,7 +39,7 @@ fig.tight_layout()
 save(fig, 'fig2_auc')
 
 # Figure 3: rank acceptability for the three methods, all seven criteria (top) and performance criteria (bottom)
-fig, axs = plt.subplots(2, 3, figsize=(8.2, 6.0), sharey=True, sharex=True)
+fig, axs = plt.subplots(2, 3, figsize=(6.3, 5.6), sharey=True, sharex=True)
 for row, tag, ttl in ((0, 'all', '7 criteria'), (1, 'perf', '5 criteria')):
     d0 = pd.read_csv(f'results/smaa_{tag}.csv')
     for c, meth in enumerate(METH):
@@ -67,7 +67,7 @@ S = json.load(open('results/summary.json'))
 wm = [('uniform', 'U'), ('dirichlet_10', 'D10'), ('dirichlet_30', 'D30'),
       ('dirichlet_100', 'D100'), ('dirichlet_1000', 'D1000'), ('ordinal_entropy_order', 'Ord')]
 sets = [('all', 'Seven criteria'), ('params_only', 'Parameters as the only cost'), ('perf', 'Performance only')]
-fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.7), sharey=True)
+fig, axs = plt.subplots(1, 3, figsize=(6.3, 2.7), sharey=True)
 mk = {'TOPSIS': 'o', 'VIKOR': 's', 'PROMETHEE II': '^'}
 for a, (tag, ttl) in zip(axs, sets):
     for meth in METH:
@@ -79,7 +79,7 @@ for a, (tag, ttl) in zip(axs, sets):
             else:
                 ys.append(R[f'informed_{tag}'][k][meth]['P2'])
         a.plot(range(len(wm)), [100 * y for y in ys], marker=mk[meth], label=meth, lw=1)
-    a.set_xticks(range(len(wm))); a.set_xticklabels([l for _, l in wm], rotation=45, ha='right', fontsize=7.5)
+    a.set_xticks(range(len(wm))); a.set_xticklabels([('\n' if j % 2 else '') + l for j, (_, l) in enumerate(wm)], fontsize=7.5)
     a.set_title(ttl)
     a.set_ylim(-3, 75)
 axs[0].set_ylabel('$P_{QC}$ (%)')
@@ -118,8 +118,8 @@ save(fig, 'fig5_reanalysis')
 print('ok')
 
 
-# Figure 6 (post hoc, third and sixth reviews): P_QC against the total weight on the cost group;
-# steps of 0.01 from 0 to 0.15 (sixth review) and of 0.05 above (third review)
+# Figure 6 (post hoc): P_QC against the total weight on the cost group;
+# steps of 0.01 from 0 to 0.15 and of 0.05 above
 import pandas as _pd
 _sw = _pd.read_csv('results_review/cost_weight_sweep.csv'); _sf = _pd.read_csv('results_review/cost_sweep_fine.csv')
 _fig, _axs = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw=dict(width_ratios=[1.3, 1]))

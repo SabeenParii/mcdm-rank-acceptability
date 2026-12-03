@@ -31,7 +31,7 @@ methods,corrected t-test: same verdicts with 171/398 and 171/318,equivalence 0.0
 "results, table vshares","20 replicate designs: weight share 0.38-0.77, four outside the first interval; retraining 0.05-0.29","0.376-0.765, outside 4; retraining 0.050-0.291",rounded as stated,True
 results,"training time: classical 0.02-0.04 s, circuits 9-91 s; P_QC 3.3-5.2% uniform, 1.9-2.7% at weight 0.05",0.02-0.04; 9.0-90.6; 3.3-5.2; 1.9-2.7,rounded half up as stated,True
 "abstract, results, conclusions, checklist, statement","fine sweep: P_QC <= 12.1% under all methods from cost weight 0.07 (max 8.4%), above 12.1% at 0.06; <= 5.0% from 0.10 in both sweeps; coarse sweep from 0.15 below 12.1%",max from 0.07: 0.0840; at 0.06: 0.1340; from 0.10: 0.0495,as stated,True
-"methods, results",nested seeds and inflated deviations moved the protocol indices by at most four percentage points,max 0.0391,< 0.04 (rounds to at most 4),True
+"methods, results",nested seeds moved the protocol indices by at most four percentage points,max 0.0391,< 0.04 (rounds to at most 4),True
 methods,"seed main effect at most 0.8% of AUC variance, split 51-98%",seed max 0.0078; split 0.5066-0.9820,rounded,True
 results,"pooled: weights share TOPSIS 0.55 (0.38-0.78), PROMETHEE 0.78, VIKOR 0.81; interaction of P_QC 0.63-0.70; perf TOPSIS retraining 0.55 largest",0.550 (0.379-0.784); 0.777; 0.811,rounded half up,True
 discussion,"recipe share of rank of point winner: 0.17-0.30 (performance), 0.30-0.44 (seven)",0.171-0.299; 0.303-0.445,rounded half up,True
@@ -40,3 +40,7 @@ results,Kendall tau 0.95 from two swapped pairs: U-Net/ResUNet and Dense UNet/RA
 results,uniform weights: largest AUC shortfall 0.0027,0.00270,rounds to 0.0027,True
 results,"perf VIKOR shares 0.32, 0.31, 0.36; PROMETHEE 0.35, 0.26, 0.40 (pooled)","[np.float64(0.321), np.float64(0.315), np.float64(0.364), np.float64(0.349), np.float64(0.255), np.float64(0.395)]",rounded half up,True
 checklist,fine sweep at cost weight 0: 43-52%,0.4295-0.5210,rounds to 43 and 52,True
+"methods, results, table decomp","NB factor sqrt(1 + 10 x 171/398) = 2.30; performance criteria: winner first 41-46%, P_QC 47-56%; winners unchanged; seven criteria 72-78%, P_QC 5-8%","factor 2.3014; (41, 46); (47, 56); seven (72, 78) (5, 8)",rounds as stated; top = point winner everywhere,True
+"results, abstract","sets of ten splits: 5th-95th percentiles of P_QC 19-66%, of C-MLP rank-1 33-80%; SDs up to 14 points (abstract)",0.193-0.662; 0.330-0.803; max SD 0.1355,rounds as stated,True
+methods,"planning: corrected SE of Q-A3 - C-MLP 0.00096 with ten splits, floor 0.00086, difference 0.00044",0.000957; 0.000862; 0.000443,rounds as stated,True
+results,seven criteria P_QC 1.8-3.5%,"[0.035, 0.0182, 0.0189]",rounds to 1.8 and 3.5,True
