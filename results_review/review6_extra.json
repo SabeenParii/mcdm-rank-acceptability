@@ -1,0 +1,351 @@
+{
+ "auc_variance_components": {
+  "Q-A1": {
+   "split": 0.6404333771216989,
+   "seed": 0.0009977958247518466,
+   "split_x_seed": 0.3585688270535493,
+   "sd_split": 0.0077078687312396215,
+   "sd_seed": 0.00030424130278638387,
+   "sd_resid": 0.005767446786870017
+  },
+  "Q-A3": {
+   "split": 0.9200249037808466,
+   "seed": 0.004069504188361438,
+   "split_x_seed": 0.07590559203079193,
+   "sd_split": 0.003583008621441377,
+   "sd_seed": 0.00023829712978889662,
+   "sd_resid": 0.0010291648560871085
+  },
+  "Q-R3": {
+   "split": 0.7976194015208757,
+   "seed": 0.0,
+   "split_x_seed": 0.2023805984791243,
+   "sd_split": 0.003255038872710821,
+   "sd_seed": 0.0,
+   "sd_resid": 0.0016396183218774446
+  },
+  "Q-R3n": {
+   "split": 0.9418896164639877,
+   "seed": 0.0077996050306592905,
+   "split_x_seed": 0.05031077850535309,
+   "sd_split": 0.004229942682173936,
+   "sd_seed": 0.000384920271344911,
+   "sd_resid": 0.0009776085624694944
+  },
+  "Q-ZZ": {
+   "split": 0.5066219266286593,
+   "seed": 0.0,
+   "split_x_seed": 0.4933780733713407,
+   "sd_split": 0.019591358310936505,
+   "sd_seed": 0.0,
+   "sd_resid": 0.01933358886306248
+  },
+  "C-LR": {
+   "split": 0.9491498428823548,
+   "seed": 0.0,
+   "split_x_seed": 0.050850157117645275,
+   "sd_split": 0.004173070374979741,
+   "sd_seed": 0.0,
+   "sd_resid": 0.0009659051201842957
+  },
+  "C-MLP": {
+   "split": 0.982048307043473,
+   "seed": 0.0,
+   "split_x_seed": 0.017951692956526936,
+   "sd_split": 0.0041043529809461415,
+   "sd_seed": 0.0,
+   "sd_resid": 0.000554920774625727
+  },
+  "C-TR": {
+   "split": 0.5645421547142984,
+   "seed": 0.0,
+   "split_x_seed": 0.4354578452857017,
+   "sd_split": 0.0038087748575080832,
+   "sd_seed": 0.0,
+   "sd_resid": 0.00334510822379576
+  }
+ },
+ "nested_seeds": {
+  "all": {
+   "uniform": {
+    "TOPSIS": {
+     "point_winner": "C-LR",
+     "point_winner_first": 0.8266,
+     "P_QC": 0.0104,
+     "top": "C-LR",
+     "top_rank1": 0.8266
+    },
+    "VIKOR": {
+     "point_winner": "C-LR",
+     "point_winner_first": 0.7913,
+     "P_QC": 0.0186,
+     "top": "C-LR",
+     "top_rank1": 0.7913
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-LR",
+     "point_winner_first": 0.7461,
+     "P_QC": 0.0205,
+     "top": "C-LR",
+     "top_rank1": 0.7461
+    }
+   },
+   "entropy_fixed": {
+    "TOPSIS": {
+     "point_winner": "C-LR",
+     "point_winner_first": 1.0,
+     "P_QC": 0.0,
+     "top": "C-LR",
+     "top_rank1": 1.0
+    },
+    "VIKOR": {
+     "point_winner": "C-LR",
+     "point_winner_first": 1.0,
+     "P_QC": 0.0,
+     "top": "C-LR",
+     "top_rank1": 1.0
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-LR",
+     "point_winner_first": 1.0,
+     "P_QC": 0.0,
+     "top": "C-LR",
+     "top_rank1": 1.0
+    }
+   }
+  },
+  "perf": {
+   "uniform": {
+    "TOPSIS": {
+     "point_winner": "C-MLP",
+     "point_winner_first": 0.5549,
+     "P_QC": 0.4078,
+     "top": "C-MLP",
+     "top_rank1": 0.5549
+    },
+    "VIKOR": {
+     "point_winner": "Q-A3",
+     "point_winner_first": 0.48,
+     "P_QC": 0.4994,
+     "top": "C-MLP",
+     "top_rank1": 0.492
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-MLP",
+     "point_winner_first": 0.5589,
+     "P_QC": 0.4366,
+     "top": "C-MLP",
+     "top_rank1": 0.5589
+    }
+   },
+   "entropy_fixed": {
+    "TOPSIS": {
+     "point_winner": "C-MLP",
+     "point_winner_first": 0.6851,
+     "P_QC": 0.3143,
+     "top": "C-MLP",
+     "top_rank1": 0.6851
+    },
+    "VIKOR": {
+     "point_winner": "Q-A3",
+     "point_winner_first": 0.6287,
+     "P_QC": 0.6473,
+     "top": "Q-A3",
+     "top_rank1": 0.6287
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-MLP",
+     "point_winner_first": 0.5787,
+     "P_QC": 0.4213,
+     "top": "C-MLP",
+     "top_rank1": 0.5787
+    }
+   }
+  }
+ },
+ "nb_inflated": {
+  "all": {
+   "uniform": {
+    "TOPSIS": {
+     "point_winner": "C-LR",
+     "point_winner_first": 0.7973,
+     "P_QC": 0.037,
+     "top": "C-LR",
+     "top_rank1": 0.7973
+    },
+    "VIKOR": {
+     "point_winner": "C-LR",
+     "point_winner_first": 0.7753,
+     "P_QC": 0.0236,
+     "top": "C-LR",
+     "top_rank1": 0.7753
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-LR",
+     "point_winner_first": 0.7335,
+     "P_QC": 0.0264,
+     "top": "C-LR",
+     "top_rank1": 0.7335
+    }
+   },
+   "entropy_fixed": {
+    "TOPSIS": {
+     "point_winner": "C-LR",
+     "point_winner_first": 0.9822,
+     "P_QC": 0.0178,
+     "top": "C-LR",
+     "top_rank1": 0.9822
+    },
+    "VIKOR": {
+     "point_winner": "C-LR",
+     "point_winner_first": 1.0,
+     "P_QC": 0.0,
+     "top": "C-LR",
+     "top_rank1": 1.0
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-LR",
+     "point_winner_first": 1.0,
+     "P_QC": 0.0,
+     "top": "C-LR",
+     "top_rank1": 1.0
+    }
+   }
+  },
+  "perf": {
+   "uniform": {
+    "TOPSIS": {
+     "point_winner": "C-MLP",
+     "point_winner_first": 0.4984,
+     "P_QC": 0.4467,
+     "top": "C-MLP",
+     "top_rank1": 0.4984
+    },
+    "VIKOR": {
+     "point_winner": "Q-A3",
+     "point_winner_first": 0.4872,
+     "P_QC": 0.5206,
+     "top": "Q-A3",
+     "top_rank1": 0.4872
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-MLP",
+     "point_winner_first": 0.5228,
+     "P_QC": 0.4704,
+     "top": "C-MLP",
+     "top_rank1": 0.5228
+    }
+   },
+   "entropy_fixed": {
+    "TOPSIS": {
+     "point_winner": "C-MLP",
+     "point_winner_first": 0.5899,
+     "P_QC": 0.3812,
+     "top": "C-MLP",
+     "top_rank1": 0.5899
+    },
+    "VIKOR": {
+     "point_winner": "Q-A3",
+     "point_winner_first": 0.6219,
+     "P_QC": 0.6552,
+     "top": "Q-A3",
+     "top_rank1": 0.6219
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-MLP",
+     "point_winner_first": 0.5503,
+     "P_QC": 0.4497,
+     "top": "C-MLP",
+     "top_rank1": 0.5503
+    }
+   }
+  }
+ },
+ "nb_factor": 1.1956789875238378,
+ "near_first_single": {
+  "all": {
+   "entropy_fixed": {
+    "TOPSIS": {
+     "point_winner": "C-LR",
+     "first": 0.9991,
+     "near_first": 1.0,
+     "max_shortfall": -0.02102803738317749
+    },
+    "VIKOR": {
+     "point_winner": "C-LR",
+     "first": 1.0,
+     "near_first": 1.0,
+     "max_shortfall": -9.0
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-LR",
+     "first": 1.0,
+     "near_first": 1.0,
+     "max_shortfall": -9.0
+    }
+   },
+   "uniform": {
+    "TOPSIS": {
+     "point_winner": "C-LR",
+     "first": 0.7292,
+     "near_first": 1.0,
+     "max_shortfall": 0.004672897196261738
+    },
+    "VIKOR": {
+     "point_winner": "C-LR",
+     "first": 0.6868,
+     "near_first": 1.0,
+     "max_shortfall": 0.004818925233644911
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-LR",
+     "first": 0.6715,
+     "near_first": 1.0,
+     "max_shortfall": 0.004818925233644911
+    }
+   }
+  },
+  "perf": {
+   "entropy_fixed": {
+    "TOPSIS": {
+     "point_winner": "C-MLP",
+     "first": 0.3282,
+     "near_first": 1.0,
+     "max_shortfall": 0.003066588785046731
+    },
+    "VIKOR": {
+     "point_winner": "Q-A3",
+     "first": 0.2987,
+     "near_first": 0.9873,
+     "max_shortfall": 0.006133177570093462
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-MLP",
+     "first": 0.4454,
+     "near_first": 1.0,
+     "max_shortfall": 0.0032126168224297924
+    }
+   },
+   "uniform": {
+    "TOPSIS": {
+     "point_winner": "C-MLP",
+     "first": 0.4208,
+     "near_first": 1.0,
+     "max_shortfall": 0.0032126168224297924
+    },
+    "VIKOR": {
+     "point_winner": "Q-A3",
+     "first": 0.2687,
+     "near_first": 0.9876,
+     "max_shortfall": 0.006133177570093462
+    },
+    "PROMETHEE II": {
+     "point_winner": "C-MLP",
+     "first": 0.4383,
+     "near_first": 1.0,
+     "max_shortfall": 0.0036507009345794206
+    }
+   }
+  }
+ }
+}

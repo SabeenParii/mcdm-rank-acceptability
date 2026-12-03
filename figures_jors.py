@@ -101,8 +101,8 @@ rows = [('Uniform weights\nTOPSIS, vector', r_('R2', 'TOPSIS', 'ResUNet'), r_('R
         ('Uniform weights\nTOPSIS, sum', sumj['uniform_weights']['ResUNet'], sumj['uniform_weights']['UNet']),
         ('Uniform weights\nVIKOR', r_('R2', 'VIKOR', 'ResUNet'), r_('R2', 'VIKOR', 'U-Net')),
         ('Uniform weights\nPROMETHEE II', r_('R2', 'PROMETHEE II', 'ResUNet'), r_('R2', 'PROMETHEE II', 'U-Net')),
-        ('Dirichlet 30\nTOPSIS, vector', rv['dirichlet_30']['ResUNet'], rv['dirichlet_30']['UNet']),
-        ('Dirichlet 30\nTOPSIS, sum', sumj['dirichlet_30']['ResUNet'], sumj['dirichlet_30']['UNet']),
+        ('Entropy-anchored, $\\alpha=30$\nTOPSIS, vector', rv['dirichlet_30']['ResUNet'], rv['dirichlet_30']['UNet']),
+        ('Entropy-anchored, $\\alpha=30$\nTOPSIS, sum', sumj['dirichlet_30']['ResUNet'], sumj['dirichlet_30']['UNet']),
         ('Published SE\nTOPSIS, vector', r_('R3', 'published_se', 'ResUNet'), r_('R3', 'published_se', 'U-Net')),
         ('Published SE\nTOPSIS, sum', sumj['published_se']['ResUNet'], sumj['published_se']['UNet'])]
 fig, ax = plt.subplots(figsize=(7.0, 3.6))
@@ -118,15 +118,19 @@ save(fig, 'fig5_reanalysis')
 print('ok')
 
 
-# Figure 6 (post hoc, third review): P_QC against the total weight on the cost group
+# Figure 6 (post hoc, third and sixth reviews): P_QC against the total weight on the cost group;
+# steps of 0.01 from 0 to 0.15 (sixth review) and of 0.05 above (third review)
 import pandas as _pd
-_sw = _pd.read_csv('results_review/cost_weight_sweep.csv')
-_fig, _ax = plt.subplots(figsize=(5.2, 3.2))
+_sw = _pd.read_csv('results_review/cost_weight_sweep.csv'); _sf = _pd.read_csv('results_review/cost_sweep_fine.csv')
+_fig, _axs = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw=dict(width_ratios=[1.3, 1]))
 for _k, _mk in (('TOPSIS', 'o'), ('VIKOR', 's'), ('PROMETHEE II', '^')):
-    _ax.plot(_sw.cost_weight, 100 * _sw[f'P2_{_k}'], marker=_mk, ms=4, lw=1.2, label=_k)
-_ax.set_xlabel('total weight on the cost criteria')
-_ax.set_ylabel('$P_{QC}$ (%)')
-_ax.axvline(0.05, color='grey', lw=0.7, ls='--')
-_ax.legend(frameon=False)
+    _axs[0].plot(_sf.cost_weight, 100 * _sf[f'P_QC_{_k}'], marker=_mk, ms=3.5, lw=1.1, label=_k)
+    _hi = _sw[_sw.cost_weight >= 0.15]
+    _axs[1].plot(_hi.cost_weight, 100 * _hi[f'P2_{_k}'], marker=_mk, ms=3.5, lw=1.1, label=_k)
+for _a in _axs:
+    _a.axhline(12.1, color='grey', lw=0.7, ls=':')
+    _a.set_xlabel('total weight on the cost criteria')
+_axs[0].set_ylabel('$P_{QC}$ (%)'); _axs[0].set_title('0 to 0.15, steps of 0.01', fontsize=8.5); _axs[1].set_title('0.15 to 1, steps of 0.05', fontsize=8.5)
+_axs[1].set_ylim(0, 6); _axs[0].legend(frameon=False, fontsize=7.5)
 _fig.tight_layout()
 _fig.savefig('jors/figures/fig6_cost_sweep.pdf')

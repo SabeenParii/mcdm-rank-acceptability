@@ -163,6 +163,56 @@ claim('results', 'training time: classical 0.02-0.04 s, circuits 9-91 s; P_QC 3.
       f'{min(cl):.2f}-{max(cl):.2f}; {min(qq):.1f}-{max(qq):.1f}; {hu(tu.min())}-{hu(tu.max())}; {hu(t5.min())}-{hu(t5.max())}', 'rounded half up as stated',
       round(min(cl), 2) == 0.02 and round(max(cl), 2) == 0.04 and round(min(qq)) == 9 and round(max(qq)) == 91
       and (hu(tu.min()), hu(tu.max())) == (3.3, 5.2) and (hu(t5.min()), hu(t5.max())) == (1.9, 2.7))
+# sixth review
+h2 = lambda x: float(Decimal(repr(round(float(x), 9))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
+X6 = json.load(open('results_review/review6_extra.json'))
+FS = pd.read_csv('results_review/cost_sweep_fine.csv'); fc = [c for c in FS.columns if c.startswith('P_QC_')]
+hi = FS[FS.cost_weight >= 0.07][fc].values.max(); at6 = FS[FS.cost_weight == 0.06][fc].values.max()
+from10 = max(FS[FS.cost_weight >= 0.10][fc].values.max(), pc.iloc[2:].values.max())
+claim('abstract, results, conclusions, checklist, statement', 'fine sweep: P_QC <= 12.1% under all methods from cost weight 0.07 (max 8.4%), above 12.1% at 0.06; <= 5.0% from 0.10 in both sweeps; coarse sweep from 0.15 below 12.1%',
+      f'max from 0.07: {hi:.4f}; at 0.06: {at6:.4f}; from 0.10: {from10:.4f}', 'as stated',
+      round(100 * hi, 1) == 8.4 and at6 > 0.121 and hu(from10) == 5.0 and pc.iloc[3:].values.max() <= 0.121)
+D2a = json.load(open('results_review/review2_extra.json'))
+Sx = json.load(open('results/summary.json'))
+diffs = []
+for tag in ('perf', 'all'):
+    smx = pd.read_csv(f'results/smaa_{tag}.csv')
+    for m in M:
+        pwx = D2a[f'decomp_{tag}']['retraining only (entropy weights)'][m]['point_winner']
+        a0 = smx[(smx.method == m) & (smx.model == pwx)].rank1_acceptability.iloc[0]; p0 = Sx[f'{tag}|{m}']['P2_best_quantum_above_best_classical']
+        for k in ('nested_seeds', 'nb_inflated'):
+            v = X6[k][tag]['uniform'][m]; diffs += [abs(v['point_winner_first'] - a0), abs(v['P_QC'] - p0)]
+claim('methods, results', 'nested seeds and inflated deviations moved the protocol indices by at most four percentage points', f'max {max(diffs):.4f}', '< 0.04 (rounds to at most 4)', max(diffs) < 0.0405)
+vcx = X6['auc_variance_components']
+claim('methods', 'seed main effect at most 0.8% of AUC variance, split 51-98%', f"seed max {max(v['seed'] for v in vcx.values()):.4f}; split {min(v['split'] for v in vcx.values()):.4f}-{max(v['split'] for v in vcx.values()):.4f}",
+      'rounded', round(100 * max(v['seed'] for v in vcx.values()), 1) <= 0.8 and round(100 * min(v['split'] for v in vcx.values())) == 51 and round(100 * max(v['split'] for v in vcx.values())) == 98)
+PLx = pd.read_csv('results_review/variance_shares_pooled.csv')
+g = lambda t, m, o, c: PLx[(PLx.criteria == t) & (PLx.method == m) & (PLx.outcome == o)][c].iloc[0]
+claim('results', 'pooled: weights share TOPSIS 0.55 (0.38-0.78), PROMETHEE 0.78, VIKOR 0.81; interaction of P_QC 0.63-0.70; perf TOPSIS retraining 0.55 largest',
+      f"{g('all','TOPSIS','rank_of_point_winner','weights'):.3f} ({g('all','TOPSIS','rank_of_point_winner','weights_min'):.3f}-{g('all','TOPSIS','rank_of_point_winner','weights_max'):.3f}); {g('all','PROMETHEE II','rank_of_point_winner','weights'):.3f}; {g('all','VIKOR','rank_of_point_winner','weights'):.3f}",
+      'rounded half up', h2(g('all','TOPSIS','rank_of_point_winner','weights')) == 0.55 and h2(g('all','TOPSIS','rank_of_point_winner','weights_min')) == 0.38
+      and h2(g('all','TOPSIS','rank_of_point_winner','weights_max')) == 0.78 and h2(g('all','PROMETHEE II','rank_of_point_winner','weights')) == 0.78
+      and h2(g('all','VIKOR','rank_of_point_winner','weights')) == 0.81
+      and (h2(min(g('all', m, 'P_QC_indicator', 'interaction') for m in M)), h2(max(g('all', m, 'P_QC_indicator', 'interaction') for m in M))) == (0.63, 0.70)
+      and h2(g('perf','TOPSIS','rank_of_point_winner','retraining')) == 0.55
+      and all(g('all', m, 'rank_of_point_winner', 'weights') > max(g('all', m, 'rank_of_point_winner', 'retraining'), g('all', m, 'rank_of_point_winner', 'interaction')) for m in M))
+RCx = pd.read_csv('results_review/recipe_factor_shares.csv'); rr_ = lambda t: RCx[(RCx.criteria == t) & (RCx.outcome == 'rank_of_point_winner')].recipe
+claim('discussion', 'recipe share of rank of point winner: 0.17-0.30 (performance), 0.30-0.44 (seven)', f"{rr_('perf').min():.3f}-{rr_('perf').max():.3f}; {rr_('all').min():.3f}-{rr_('all').max():.3f}",
+      'rounded half up', (h2(rr_('perf').min()), h2(rr_('perf').max())) == (0.17, 0.30) and (h2(rr_('all').min()), h2(rr_('all').max())) == (0.30, 0.44))
+nfs = X6['near_first_single']['perf']['entropy_fixed']
+claim('results', 'one retraining, performance criteria, fixed entropy weights: near-first 99-100%', str([v['near_first'] for v in nfs.values()]), 'rounds to 99-100', round(100 * min(v['near_first'] for v in nfs.values())) == 99)
+RA = json.load(open('results_reanalysis/reanalysis_summary.json'))['R1']; rs = RA['rank_std']
+pubo = ['ResUNet', 'U-Net', 'MultiResUNet', 'Attention U-Net', 'Dense UNet', 'RAUNet', 'Inception U-Net', 'U-Net GAN', 'UNet++', 'V-Net', 'DUNet', 'W-Net', 'DeepLabV3+']
+disc_pairs = [(a, b) for i_, a in enumerate(pubo) for b in pubo[i_ + 1:] if rs[a] > rs[b]]
+claim('results', 'Kendall tau 0.95 from two swapped pairs: U-Net/ResUNet and Dense UNet/RAUNet', f'tau {RA["tau_std"]:.4f}; discordant {disc_pairs}', 'two discordant pairs as named',
+      round(RA['tau_std'], 2) == 0.95 and sorted(disc_pairs) == sorted([('ResUNet', 'U-Net'), ('Dense UNet', 'RAUNet')]))
+gu = [v['auc_gap_when_not_first_max'] for v in X5['near_first']['perf']['uniform'].values()]
+claim('results', 'uniform weights: largest AUC shortfall 0.0027', f'{max(gu):.5f}', 'rounds to 0.0027', round(max(gu), 4) == 0.0027)
+claim('results', 'perf VIKOR shares 0.32, 0.31, 0.36; PROMETHEE 0.35, 0.26, 0.40 (pooled)',
+      str([round(g('perf', m, 'rank_of_point_winner', c), 3) for m in ('VIKOR', 'PROMETHEE II') for c in ('retraining', 'weights', 'interaction')]), 'rounded half up',
+      [h2(g('perf', m, 'rank_of_point_winner', c)) for m in ('VIKOR', 'PROMETHEE II') for c in ('retraining', 'weights', 'interaction')] == [0.32, 0.31, 0.36, 0.35, 0.26, 0.40])
+f0 = FS[FS.cost_weight == 0][fc].values
+claim('checklist', 'fine sweep at cost weight 0: 43-52%', f'{f0.min():.4f}-{f0.max():.4f}', 'rounds to 43 and 52', round(100 * f0.min()) == 43 and round(100 * f0.max()) == 52)
 T = pd.DataFrame(rows)
 T.to_csv('claim_table_jors.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 120)

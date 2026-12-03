@@ -1,0 +1,26 @@
+\begin{table}[t]\centering\footnotesize
+\caption{Stability of the point winner under the two estimands, the mean of 30 runs and one retraining. Point winner first: share of resampled rankings (\%) in which the winner of the point ranking with entropy weights (performance criteria: C-MLP under TOPSIS and PROMETHEE II, Q-A3 under VIKOR; seven criteria: C-LR) ranks first. Near-first: share in which it ranks first or its AUC is at most 0.005 below that of the first-ranked alternative. $P_{QC}$: share in which the best quantum design ranks above the best classical control. Ranges span the three methods. 10,000 draws per cell, 4,000 for the rows with recomputed entropy weights and with fixed means; near-first values come from separate sets of 10,000 draws. $^{a}$Protocol outcome for TOPSIS. $^\dagger$Post hoc.}\label{tab:decomp}
+\begin{tabular}{@{}p{7.4cm}ccc@{}}\toprule
+Analysis & Point winner first (\%) & Near-first (\%) & $P_{QC}$ (\%)\\\midrule
+\multicolumn{4}{@{}l}{\textit{Performance only; mean of 30 runs}}\\
+Retraining only, entropy weights recomputed$^{a}$ & 56--63 & -- & 39--65\\
+Retraining only, entropy weights fixed$^\dagger$ & 56--64 & 100 & 34--66\\
+Weights only, fixed means, uniform weights$^\dagger$ & 48--64 & -- & 36--48\\
+Both, uniform weights (protocol) & 50--54 & 100 & 42--52\\
+Both, seeds nested within splits$^\dagger$ & 48--56 & -- & 41--50\\
+Both, between-split deviations $\times1.20$$^\dagger$ & 49--52 & -- & 45--52\\
+\multicolumn{4}{@{}l}{\textit{Performance only; one retraining}}\\
+Retraining only, entropy weights fixed$^\dagger$ & 30--45 & 99--100 & 48--55\\
+Both, uniform weights$^\dagger$ & 27--44 & 99--100 & 45--49\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Seven criteria; mean of 30 runs}}\\
+Retraining only, entropy weights recomputed$^{a}$ & 100 & -- & 0\\
+Retraining only, entropy weights fixed$^\dagger$ & 99--100 & 100 & 0--1\\
+Weights only, fixed means, uniform weights$^\dagger$ & 73--84 & -- & 0--1\\
+Both, uniform weights (protocol) & 74--79 & 100 & 2--4\\
+Both, seeds nested within splits$^\dagger$ & 75--83 & -- & 1--2\\
+Both, between-split deviations $\times1.20$$^\dagger$ & 73--80 & -- & 2--4\\
+\multicolumn{4}{@{}l}{\textit{Seven criteria; one retraining}}\\
+Retraining only, entropy weights fixed$^\dagger$ & 100 & 100 & 0\\
+Both, uniform weights$^\dagger$ & 67--73 & 100 & 10--12\\
+\bottomrule\end{tabular}\end{table}

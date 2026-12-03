@@ -35,6 +35,7 @@ The git history records the order of the work. Commit times are set by the autho
 | `review4_extra.py`, `review4_extra_lib.py` | Post hoc: single-retraining acceptability, variance shares by analysis of variance, corrected test with two ratios, correlated perturbations of the published ranking |
 | `posthoc_lr_plan.txt`, `exp_lr.py`, `runs_lr/`, `analysis_lr.py` | Post hoc: the 240 runs repeated with learning rates 0.01 and 0.1 (480 runs), plan written before the runs (`results_review/lr_sensitivity.csv`) |
 | `review5_extra.py` | Post hoc: near-first acceptability, dependence on the number of splits, 20 replicate variance-share designs, training time as a cost criterion (`results_review/review5_extra.json`, `splits_subsampling*.csv`, `training_time_cost.csv`) |
+| `review6_extra.py`, `make_tables_r6.py` | Post hoc: fine cost sweep, variance components of test AUC, seeds nested within splits, inflated between-split variance, training recipe as a third factor, pooled variance shares, near-first index for one retraining; Tables 5 and 6 of the manuscript |
 | `make_supp_jors.py` | Tables S1 to S5 and Section S2 of the supplementary material |
 | `results*/` | Outputs of the scripts above |
 | `figures_jors.py`, `figures_jors/` | Figures of the manuscript |
@@ -58,6 +59,7 @@ python review4_extra.py          # results_review/review4_extra.json and related
 python exp_lr.py 0 1             # runs_lr/ (about 5 CPU hours)
 python analysis_lr.py            # results_review/lr_sensitivity.csv
 python review5_extra.py          # results_review/review5_extra.json and related files
+python review6_extra.py          # results_review/review6_extra.json and related files
 python make_supp_jors.py         # supplementary tables (reads jors/tab_sens.tex, writes jors/supp_body.tex)
 python figures_jors.py
 python claim_check_jors.py       # prints ALL CLAIMS HOLD

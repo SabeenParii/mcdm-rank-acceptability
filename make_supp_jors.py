@@ -24,7 +24,7 @@ o += [r'\section*{S1. Sensitivity analyses}',
 # S2 near-first
 r5 = json.load(open('results_review/review5_extra.json'))
 o += [r'\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}',
-      r'\caption{Near-first acceptability (post hoc): the share of crossed-bootstrap draws (10,000, ten splits) in which the point winner ranks first, and in which it ranks first or its resampled mean test AUC is at most 0.005 below that of the first-ranked alternative. Largest AUC shortfall: the largest amount by which the point winner trailed the first-ranked alternative in AUC when it was not first; a negative value means that the first-ranked alternative had the lower AUC.}\label{stab:near}',
+      r'\caption{Near-first acceptability (post hoc): the share of crossed-bootstrap draws (10,000, ten splits) in which the point winner ranks first, and in which it ranks first or its resampled mean test AUC is at most 0.005 below that of the first-ranked alternative. Largest AUC shortfall: the largest amount by which the point winner trailed the first-ranked alternative in AUC when it was not first; a negative value means that the first-ranked alternative had the lower AUC. These draws are independent of those of Table 5 of the main text, so values differ by Monte Carlo error.}\label{stab:near}',
       r'\begin{tabular}{llllrrr}\toprule Criteria & Weights & Method & Point winner & First (\%) & Near-first (\%) & Largest AUC shortfall\\\midrule']
 for tag, lab in (('all', 'Seven'), ('perf', 'Performance')):
     for w, wl in (('entropy_fixed', 'Entropy, fixed'), ('uniform', 'Uniform')):
@@ -46,7 +46,7 @@ o += [r'\bottomrule\end{tabular}\end{table}']
 # S4 replicates
 R = r5['replicates_topsis_all']
 o += [r'\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}',
-      r'\caption{Twenty replicate variance-share designs (post hoc): TOPSIS, seven criteria, rank of the point winner, 200 resampled matrices crossed with 200 uniform weight vectors each. The first design of Table~6 of the main text gave 0.13 (0.07--0.22) for retraining and 0.59 (0.44--0.71) for the weights.}\label{stab:reps}',
+      r'\caption{Twenty replicate variance-share designs (post hoc): TOPSIS, seven criteria, rank of the point winner, 200 resampled matrices crossed with 200 uniform weight vectors each. A single design with bootstrap intervals gave 0.13 (0.07--0.22) for retraining and 0.59 (0.44--0.71) for the weights. Table~6 of the main text uses a second, independent set of 20 replicates for every method and outcome.}\label{stab:reps}',
       r'\begin{tabular}{lrrrr}\toprule Share & Minimum & Maximum & SD & Outside the interval of the first design\\\midrule',
       f"Retraining & {R['retraining_min']:.2f} & {R['retraining_max']:.2f} & {R['retraining_sd']:.2f} & -- " + r'\\',
       f"Weights & {R['weights_min']:.2f} & {R['weights_max']:.2f} & {R['weights_sd']:.2f} & {R['weights_outside_first_interval']} of 20" + r'\\',
@@ -61,6 +61,35 @@ for _, x in tr.iterrows():
     cw = 'Uniform' if x.cost_weight == 'uniform' else f'{float(x.cost_weight):.2f}'
     o.append(f"{cw} & {x.method} & {f(x.P_QC)} & {x.top}, {f(x.top_rank1)}" + r'\\')
 o += [r'\bottomrule\end{tabular}\end{table}']
+# S6 central weights and confidence factors, S7 variance components, S8 fine sweep
+cf = json.load(open('results_review/review_extra.json'))['confidence_factors']
+sm = pd.read_csv('results/smaa_all.csv')
+o += [r'\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}',
+      r'\caption{Central weight vectors (mean weights in the draws in which the alternative ranks first; protocol analysis, seven criteria, uniform weights, 10,000 draws) and confidence factors (share of 2,000 resampled matrices in which the alternative ranks first under its central weights). Alternatives that ranked first in fewer than 0.5\% of draws are omitted.}\label{stab:cw}',
+      r'\begin{tabular}{lllrrrrrrrr}\toprule Method & Alternative & Rank 1 (\%) & AUC & Bal.\ acc. & Brier & Params & Gates & Robust. & Instab. & Confidence\\\midrule']
+for k in ('TOPSIS', 'VIKOR', 'PROMETHEE II'):
+    for m in ('C-LR', 'C-MLP', 'Q-A3', 'Q-R3n'):
+        r = sm[(sm.method == k) & (sm.model == m)].iloc[0]
+        if r.rank1_acceptability < 0.005 or m not in cf[k]:
+            continue
+        o.append(f"{k} & {m} & {f(r.rank1_acceptability)} & " + ' & '.join(f'{r[c]:.2f}' for c in ('cw_auc', 'cw_bacc', 'cw_brier', 'cw_params', 'cw_twoq', 'cw_robust_drop', 'cw_instab')) + f" & {cf[k][m]:.2f}" + r'\\')
+o += [r'\bottomrule\end{tabular}\end{table}']
+vc = json.load(open('results_review/review6_extra.json'))['auc_variance_components']
+o += [r'\begin{table}[!htbp]\centering\footnotesize',
+      r'\caption{Variance components of test AUC from the 240 protocol runs (ten splits $\times$ three seeds per alternative; two-way analysis of variance without replication, negative components set to zero): shares of the split, the seed and the residual, which contains the split $\times$ seed interaction, with standard deviations.}\label{stab:vc}',
+      r'\begin{tabular}{lrrrrrr}\toprule Alternative & Split (\%) & Seed (\%) & Residual (\%) & SD split & SD seed & SD residual\\\midrule']
+for m, v in vc.items():
+    o.append(f"{m} & {f(v['split'])} & {f(v['seed'])} & {f(v['split_x_seed'])} & {v['sd_split']:.4f} & {v['sd_seed']:.4f} & {v['sd_resid']:.4f}" + r'\\')
+o += [r'\bottomrule\end{tabular}\end{table}']
+fs = pd.read_csv('results_review/cost_sweep_fine.csv')
+o += [r'\begin{table}[!htbp]\centering\footnotesize',
+      r'\caption{Cost sweep in steps of 0.01 (post hoc, sixth review): $P_{QC}$ in percent and the most frequent winner, seven criteria, 2,000 draws per row, weights uniform within the performance and the cost group, matrix resampled.}\label{stab:sweep}',
+      r'\begin{tabular}{rrrrlll}\toprule Cost weight & TOPSIS & VIKOR & PROMETHEE II & Winner, TOPSIS & VIKOR & PROMETHEE II\\\midrule']
+for _, x in fs.iterrows():
+    o.append(f"{x.cost_weight:.2f} & {f(x['P_QC_TOPSIS'])} & {f(x['P_QC_VIKOR'])} & {f(x['P_QC_PROMETHEE II'])} & {x['top_TOPSIS']} & {x['top_VIKOR']} & {x['top_PROMETHEE II']}" + r'\\')
+o += [r'\bottomrule\end{tabular}\end{table}']
+o += [r'\section*{S3. Method details}',
+      r'MAVT used linear value functions between fixed reference levels, clipped to $[0,1]$: AUC 0.90 (worst) to 1.00 (best), balanced accuracy 0.80 to 1.00, Brier score 0.15 to 0, parameters 60 to 0, two-qubit gates 30 to 0, robustness drop 0.03 to 0 and instability 0.03 to 0. The PROMETHEE II threshold, the range of a criterion over the alternatives, was recomputed from the resampled matrix in every draw; a criterion with zero range contributed no preference. In VIKOR, a criterion whose best and worst values coincided was given a range of one, so it contributed zero; when $S^-=S^*$ or $R^-=R^*$ the corresponding term of $Q_i$ was zero. Q-ZZ uses a ring of four qubits for both the $ZZ$ interactions and the CNOT gates of its two variational layers; each $ZZ$ interaction is a CNOT, a $z$ rotation and a CNOT, so the circuit has $2\times4\times2=16$ CNOT gates in the feature map and $2\times4=8$ in the variational layers.']
 # S2 section: re-analysis details
 rs = json.load(open('results_review/reanalysis_sum.json')); cor = json.load(open('results_review/review4_saikia_correlated.json'))
 o += [r'\clearpage\section*{S2. Re-analysis of the published ranking}',

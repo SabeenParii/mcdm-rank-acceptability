@@ -52,7 +52,7 @@ Performance and training time & Uniform & 3.3--5.2 & C-MLP, 81.0--93.5\\
 
 \begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 
-\caption{Near-first acceptability (post hoc): the share of crossed-bootstrap draws (10,000, ten splits) in which the point winner ranks first, and in which it ranks first or its resampled mean test AUC is at most 0.005 below that of the first-ranked alternative. Largest AUC shortfall: the largest amount by which the point winner trailed the first-ranked alternative in AUC when it was not first; a negative value means that the first-ranked alternative had the lower AUC.}\label{stab:near}
+\caption{Near-first acceptability (post hoc): the share of crossed-bootstrap draws (10,000, ten splits) in which the point winner ranks first, and in which it ranks first or its resampled mean test AUC is at most 0.005 below that of the first-ranked alternative. Largest AUC shortfall: the largest amount by which the point winner trailed the first-ranked alternative in AUC when it was not first; a negative value means that the first-ranked alternative had the lower AUC. These draws are independent of those of Table 5 of the main text, so values differ by Monte Carlo error.}\label{stab:near}
 
 \begin{tabular}{llllrrr}\toprule Criteria & Weights & Method & Point winner & First (\%) & Near-first (\%) & Largest AUC shortfall\\\midrule
 
@@ -116,7 +116,7 @@ Performance & Uniform & PROMETHEE II & C-MLP & 54.4 & 100.0 & 0.0014\\
 
 \begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 
-\caption{Twenty replicate variance-share designs (post hoc): TOPSIS, seven criteria, rank of the point winner, 200 resampled matrices crossed with 200 uniform weight vectors each. The first design of Table~6 of the main text gave 0.13 (0.07--0.22) for retraining and 0.59 (0.44--0.71) for the weights.}\label{stab:reps}
+\caption{Twenty replicate variance-share designs (post hoc): TOPSIS, seven criteria, rank of the point winner, 200 resampled matrices crossed with 200 uniform weight vectors each. A single design with bootstrap intervals gave 0.13 (0.07--0.22) for retraining and 0.59 (0.44--0.71) for the weights. Table~6 of the main text uses a second, independent set of 20 replicates for every method and outcome.}\label{stab:reps}
 
 \begin{tabular}{lrrrr}\toprule Share & Minimum & Maximum & SD & Outside the interval of the first design\\\midrule
 
@@ -169,6 +169,106 @@ Uniform & PROMETHEE II & 4.2 & C-MLP, 93.5\\
 0.30 & PROMETHEE II & 0.0 & C-MLP, 96.9\\
 
 \bottomrule\end{tabular}\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+
+\caption{Central weight vectors (mean weights in the draws in which the alternative ranks first; protocol analysis, seven criteria, uniform weights, 10,000 draws) and confidence factors (share of 2,000 resampled matrices in which the alternative ranks first under its central weights). Alternatives that ranked first in fewer than 0.5\% of draws are omitted.}\label{stab:cw}
+
+\begin{tabular}{lllrrrrrrrr}\toprule Method & Alternative & Rank 1 (\%) & AUC & Bal.\ acc. & Brier & Params & Gates & Robust. & Instab. & Confidence\\\midrule
+
+TOPSIS & C-LR & 78.8 & 0.14 & 0.14 & 0.12 & 0.17 & 0.14 & 0.14 & 0.13 & 0.97\\
+
+TOPSIS & C-MLP & 16.6 & 0.14 & 0.15 & 0.24 & 0.03 & 0.14 & 0.13 & 0.17 & 0.87\\
+
+TOPSIS & Q-A3 & 0.6 & 0.14 & 0.13 & 0.17 & 0.04 & 0.02 & 0.37 & 0.14 & 0.13\\
+
+TOPSIS & Q-R3n & 1.9 & 0.13 & 0.14 & 0.14 & 0.04 & 0.14 & 0.16 & 0.23 & 0.03\\
+
+VIKOR & C-LR & 78.0 & 0.14 & 0.13 & 0.13 & 0.17 & 0.14 & 0.14 & 0.14 & 1.00\\
+
+VIKOR & C-MLP & 20.2 & 0.15 & 0.19 & 0.21 & 0.03 & 0.15 & 0.13 & 0.15 & 0.98\\
+
+VIKOR & Q-A3 & 1.2 & 0.17 & 0.17 & 0.14 & 0.02 & 0.02 & 0.35 & 0.13 & 0.56\\
+
+VIKOR & Q-R3n & 0.6 & 0.13 & 0.14 & 0.15 & 0.01 & 0.16 & 0.24 & 0.17 & 0.06\\
+
+PROMETHEE II & C-LR & 73.5 & 0.14 & 0.13 & 0.12 & 0.18 & 0.14 & 0.14 & 0.14 & 1.00\\
+
+PROMETHEE II & C-MLP & 24.6 & 0.15 & 0.19 & 0.20 & 0.03 & 0.14 & 0.13 & 0.15 & 0.98\\
+
+PROMETHEE II & Q-A3 & 1.3 & 0.19 & 0.18 & 0.16 & 0.03 & 0.02 & 0.32 & 0.11 & 0.38\\
+
+PROMETHEE II & Q-R3n & 0.5 & 0.13 & 0.17 & 0.15 & 0.02 & 0.15 & 0.20 & 0.18 & 0.02\\
+
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+
+\caption{Variance components of test AUC from the 240 protocol runs (ten splits $\times$ three seeds per alternative; two-way analysis of variance without replication, negative components set to zero): shares of the split, the seed and the residual, which contains the split $\times$ seed interaction, with standard deviations.}\label{stab:vc}
+
+\begin{tabular}{lrrrrrr}\toprule Alternative & Split (\%) & Seed (\%) & Residual (\%) & SD split & SD seed & SD residual\\\midrule
+
+Q-A1 & 64.0 & 0.1 & 35.9 & 0.0077 & 0.0003 & 0.0058\\
+
+Q-A3 & 92.0 & 0.4 & 7.6 & 0.0036 & 0.0002 & 0.0010\\
+
+Q-R3 & 79.8 & 0.0 & 20.2 & 0.0033 & 0.0000 & 0.0016\\
+
+Q-R3n & 94.2 & 0.8 & 5.0 & 0.0042 & 0.0004 & 0.0010\\
+
+Q-ZZ & 50.7 & 0.0 & 49.3 & 0.0196 & 0.0000 & 0.0193\\
+
+C-LR & 94.9 & 0.0 & 5.1 & 0.0042 & 0.0000 & 0.0010\\
+
+C-MLP & 98.2 & 0.0 & 1.8 & 0.0041 & 0.0000 & 0.0006\\
+
+C-TR & 56.5 & 0.0 & 43.5 & 0.0038 & 0.0000 & 0.0033\\
+
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+
+\caption{Cost sweep in steps of 0.01 (post hoc, sixth review): $P_{QC}$ in percent and the most frequent winner, seven criteria, 2,000 draws per row, weights uniform within the performance and the cost group, matrix resampled.}\label{stab:sweep}
+
+\begin{tabular}{rrrrlll}\toprule Cost weight & TOPSIS & VIKOR & PROMETHEE II & Winner, TOPSIS & VIKOR & PROMETHEE II\\\midrule
+
+0.00 & 43.0 & 52.1 & 46.0 & C-MLP & Q-A3 & C-MLP\\
+
+0.01 & 31.8 & 45.1 & 37.5 & C-MLP & C-MLP & C-MLP\\
+
+0.02 & 26.8 & 39.9 & 34.3 & C-MLP & C-MLP & C-MLP\\
+
+0.03 & 17.6 & 28.9 & 26.2 & C-MLP & C-MLP & C-MLP\\
+
+0.04 & 12.6 & 21.1 & 21.8 & C-MLP & C-MLP & C-MLP\\
+
+0.05 & 8.6 & 15.9 & 17.9 & C-MLP & C-MLP & C-MLP\\
+
+0.06 & 6.8 & 9.5 & 13.4 & C-MLP & C-MLP & C-MLP\\
+
+0.07 & 6.4 & 6.6 & 8.4 & C-MLP & C-MLP & C-MLP\\
+
+0.08 & 5.0 & 4.9 & 7.5 & C-LR & C-MLP & C-MLP\\
+
+0.09 & 5.1 & 3.0 & 4.4 & C-LR & C-MLP & C-MLP\\
+
+0.10 & 4.8 & 2.1 & 3.0 & C-LR & C-LR & C-MLP\\
+
+0.11 & 4.4 & 1.9 & 2.4 & C-LR & C-LR & C-LR\\
+
+0.12 & 3.6 & 1.3 & 1.7 & C-LR & C-LR & C-LR\\
+
+0.13 & 3.7 & 1.1 & 1.2 & C-LR & C-LR & C-LR\\
+
+0.14 & 3.8 & 1.3 & 1.2 & C-LR & C-LR & C-LR\\
+
+0.15 & 3.3 & 0.9 & 1.1 & C-LR & C-LR & C-LR\\
+
+\bottomrule\end{tabular}\end{table}
+
+\section*{S3. Method details}
+
+MAVT used linear value functions between fixed reference levels, clipped to $[0,1]$: AUC 0.90 (worst) to 1.00 (best), balanced accuracy 0.80 to 1.00, Brier score 0.15 to 0, parameters 60 to 0, two-qubit gates 30 to 0, robustness drop 0.03 to 0 and instability 0.03 to 0. The PROMETHEE II threshold, the range of a criterion over the alternatives, was recomputed from the resampled matrix in every draw; a criterion with zero range contributed no preference. In VIKOR, a criterion whose best and worst values coincided was given a range of one, so it contributed zero; when $S^-=S^*$ or $R^-=R^*$ the corresponding term of $Q_i$ was zero. Q-ZZ uses a ring of four qubits for both the $ZZ$ interactions and the CNOT gates of its two variational layers; each $ZZ$ interaction is a CNOT, a $z$ rotation and a CNOT, so the circuit has $2\times4\times2=16$ CNOT gates in the feature map and $2\times4=8$ in the variational layers.
 
 \clearpage\section*{S2. Re-analysis of the published ranking}
 
