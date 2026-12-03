@@ -1,0 +1,175 @@
+\section*{S1. Sensitivity analyses}
+
+Table~S1 lists every post hoc sensitivity analysis of the main text. Entropy-anchored Dirichlet weights kept $P_{QC}$ at or below 1.8\% when cost counted. MAVT with fixed reference levels named C-LR with seven criteria and C-MLP with the performance criteria, and removing Q-ZZ and Q-A1 left its order unchanged. For the three relative methods the set of alternatives mattered: without Q-ZZ, or without Q-ZZ and Q-A1, $P_{QC}$ rose to 3.7--9.5\%, and under VIKOR and PROMETHEE II the most frequent winner changed from C-LR to C-MLP in the second case. Rank-order-centroid weights from the stakeholder order named C-LR (TOPSIS, VIKOR) or C-MLP (PROMETHEE II) in 66--90\% of draws; ordinal stakeholder weights let C-LR and C-MLP share the first place; and the hierarchical model named C-LR in 82--85\%.
+
+\begin{longtable}{p{3.6cm}p{4.6cm}cp{3.4cm}}
+
+\caption{Sensitivity analyses (post hoc except the protocol rows). $P_{QC}$ is the percentage of draws in which the best quantum design ranks above the best classical control; ranges span the three methods unless a single method is named. The last column gives the most frequent winner and its rank-1 acceptability in percent. Single retraining: each draw uses one split and one seed per alternative instead of the means over 30 runs (10,000 draws). The last row uses the training time in seconds as the only cost criterion (Table~S5).}\label{stab:sens}\\
+
+\toprule Criteria & Weight model or setting & $P_{QC}$ (\%) & Most frequent winner\\\midrule\endfirsthead
+
+\multicolumn{4}{l}{Table S1 (continued)}\\\toprule Criteria & Weight model or setting & $P_{QC}$ (\%) & Most frequent winner\\\midrule\endhead
+
+Seven criteria & Uniform (protocol) & 1.8--3.5 & C-LR, 73.5--78.8\\
+ & Dirichlet, $\alpha=10$ & 0.0--1.3 & C-LR, 98.7--100.0\\
+ & Dirichlet, $\alpha=1000$ & 0.0--1.1 & C-LR, 98.9--100.0\\
+ & Ordinal & 0.0 & C-LR, 100.0\\
+Parameters as the only cost & Uniform & 7.7--11.0 & C-LR, 71.5--77.4\\
+ & Dirichlet, $\alpha=10$ & 0.0--1.8 & C-LR, 98.2--100.0\\
+ & Dirichlet, $\alpha=1000$ & 0.0--0.9 & C-LR, 99.1--100.0\\
+ & Ordinal & 0.0--0.1 & C-LR, 99.9--100.0\\
+Performance only & Uniform (protocol) & 41.9--52.1 & C-MLP/Q-A3, 50.0--53.7\\
+ & Dirichlet, $\alpha=10$ & 35.9--61.0 & C-MLP/Q-A3, 56.1--60.2\\
+ & Dirichlet, $\alpha=1000$ & 34.1--66.9 & C-MLP/Q-A3, 54.3--65.2\\
+ & Ordinal & 16.8--33.2 & C-MLP, 66.8--79.9\\
+Seven criteria, method settings & VIKOR $v=0.25$ or 0.75 & 2.1 & C-LR, 76.3--78.9\\
+ & PROMETHEE II, threshold half the range & 2.6 & C-LR, 67.8\\
+ & PROMETHEE II, strict preference & 10.8 & C-MLP, 78.4\\
+Seven criteria, weights independent of entropy & Rank-order-centroid, stakeholder order, fixed weights & 0.9--7.9 & C-LR, 66.0--90.0 (C-MLP, 85.2, PROMETHEE II)\\
+ & Ordinal, stakeholder order & 6.6--11.8 & C-LR/C-MLP, 48.5--64.8\\
+ & Hierarchical (performance vs.\ cost) & 1.9--2.5 & C-LR, 82.2--85.4\\
+Seven criteria, other checks & 20 splits, uniform & 0.9--2.5 & C-LR, 69.8--76.3\\
+ & MAVT, fixed reference levels & 0.6 & C-LR, 81.9\\
+ & 1,000 shots, uniform & 1.4--3.2 & C-LR, 73.4--78.7\\
+Performance only, other checks & 20 splits, uniform & 31.1--38.2 & C-MLP, 61.6--68.5\\
+ & MAVT, fixed reference levels & 38.3 & C-MLP, 61.6\\
+ & 1,000 shots, uniform & 35.6--46.3 & C-MLP, 52.4--59.2\\
+Seven criteria, other sets & Instability from distinct seeds only & 1.1--2.0 & C-LR, 74.5--82.6\\
+ & Without Q-ZZ & 3.7--7.8 & C-LR, 53.7--70.7\\
+ & Without Q-ZZ and Q-A1 & 3.8--9.5 & C-LR, 63.6 (TOPSIS); C-MLP, 69.1--77.4\\
+Single retraining & Seven criteria, uniform & 10.0--12.1 & C-LR, 67.0--72.8\\
+ & Seven criteria, entropy weights fixed & 0.0--0.1 & C-LR, 99.9--100.0\\
+ & Performance only, uniform & 45.4--49.5 & C-MLP, 38.4--43.6\\
+ & Performance only, entropy weights fixed & 47.8--55.3 & C-MLP, 32.3--44.7\\
+Seven criteria, learning rate & 0.01, uniform & 0.5--11.6 & C-MLP, 51.3--79.1\\
+ & 0.1, uniform & 1.6--3.5 & C-LR, 89.6--93.3\\
+Performance only, learning rate & 0.01, uniform & 1.2--15.0 & C-MLP, 79.0--98.3\\
+ & 0.1, uniform & 47.6--48.0 & C-LR/Q-A3, 37.0--43.0\\
+Seven criteria, robustness noise & Uniform, noise standard deviation 0.05 & 6.5--6.7 & C-LR, 69.6--76.9\\
+ & Uniform, noise standard deviation 0.2 & 0.6--2.5 & C-LR, 75.8--79.9\\
+Performance and training time & Uniform & 3.3--5.2 & C-MLP, 81.0--93.5\\
+\bottomrule\end{longtable}
+
+\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+
+\caption{Near-first acceptability (post hoc): the share of crossed-bootstrap draws (10,000, ten splits) in which the point winner ranks first, and in which it ranks first or its resampled mean test AUC is at most 0.005 below that of the first-ranked alternative. Largest AUC shortfall: the largest amount by which the point winner trailed the first-ranked alternative in AUC when it was not first; a negative value means that the first-ranked alternative had the lower AUC.}\label{stab:near}
+
+\begin{tabular}{llllrrr}\toprule Criteria & Weights & Method & Point winner & First (\%) & Near-first (\%) & Largest AUC shortfall\\\midrule
+
+Seven & Entropy, fixed & TOPSIS & C-LR & 99.1 & 100.0 & $-$0.0136\\
+
+Seven & Entropy, fixed & VIKOR & C-LR & 100.0 & 100.0 & --\\
+
+Seven & Entropy, fixed & PROMETHEE II & C-LR & 100.0 & 100.0 & --\\
+
+Seven & Uniform & TOPSIS & C-LR & 79.1 & 100.0 & 0.0027\\
+
+Seven & Uniform & VIKOR & C-LR & 78.0 & 100.0 & 0.0027\\
+
+Seven & Uniform & PROMETHEE II & C-LR & 73.7 & 100.0 & 0.0028\\
+
+Performance & Entropy, fixed & TOPSIS & C-MLP & 62.1 & 100.0 & 0.0013\\
+
+Performance & Entropy, fixed & VIKOR & Q-A3 & 63.7 & 100.0 & 0.0032\\
+
+Performance & Entropy, fixed & PROMETHEE II & C-MLP & 55.7 & 100.0 & 0.0013\\
+
+Performance & Uniform & TOPSIS & C-MLP & 51.2 & 100.0 & 0.0014\\
+
+Performance & Uniform & VIKOR & Q-A3 & 49.3 & 100.0 & 0.0027\\
+
+Performance & Uniform & PROMETHEE II & C-MLP & 54.4 & 100.0 & 0.0014\\
+
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+
+\caption{Dependence on the number of splits (post hoc). From the 20 splits, 100 random sets of 5, 10 or 15 splits; in each set 1,000 crossed-bootstrap draws with uniform weights and the five performance criteria. Mean, standard deviation (SD) and 5th to 95th percentiles over the sets, in percent. The sets overlap, so the SDs are lower bounds; the Monte Carlo SD of one set is about 1.5 points. Last rows: all 20 splits, 10,000 draws.}\label{stab:splits}
+
+\begin{tabular}{rlrrrrr}\toprule Splits & Method & $P_{QC}$ mean & SD & 5th--95th percentile & C-MLP first, mean & SD\\\midrule
+
+5 & PROMETHEE II & 45.1 & 20.0 & 18.0--79.7 & 51.9 & 19.8\\
+
+5 & TOPSIS & 42.6 & 14.2 & 22.3--68.5 & 51.7 & 13.9\\
+
+5 & VIKOR & 48.3 & 18.2 & 22.9--79.6 & 48.1 & 17.9\\
+
+10 & PROMETHEE II & 39.0 & 13.5 & 19.3--63.1 & 60.2 & 13.5\\
+
+10 & TOPSIS & 37.3 & 8.7 & 24.6--53.2 & 58.6 & 8.2\\
+
+10 & VIKOR & 44.1 & 12.2 & 26.2--66.2 & 54.9 & 12.1\\
+
+15 & PROMETHEE II & 34.6 & 9.3 & 21.0--51.1 & 65.2 & 9.3\\
+
+15 & TOPSIS & 33.7 & 5.4 & 24.8--42.3 & 63.1 & 5.4\\
+
+15 & VIKOR & 40.3 & 8.5 & 28.1--53.5 & 59.3 & 8.5\\
+
+20 & TOPSIS & 31.1 & -- & -- & 66.1 & --\\
+
+20 & VIKOR & 38.2 & -- & -- & 61.6 & --\\
+
+20 & PROMETHEE II & 31.3 & -- & -- & 68.5 & --\\
+
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+
+\caption{Twenty replicate variance-share designs (post hoc): TOPSIS, seven criteria, rank of the point winner, 200 resampled matrices crossed with 200 uniform weight vectors each. The first design of Table~6 of the main text gave 0.13 (0.07--0.22) for retraining and 0.59 (0.44--0.71) for the weights.}\label{stab:reps}
+
+\begin{tabular}{lrrrr}\toprule Share & Minimum & Maximum & SD & Outside the interval of the first design\\\midrule
+
+Retraining & 0.05 & 0.29 & 0.06 & -- \\
+
+Weights & 0.38 & 0.77 & 0.09 & 4 of 20\\
+
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+
+\caption{Training time as a cost criterion (post hoc). Mean training time per run in seconds on one processor core (circuits simulated as state vectors): Q-A1 9.04, Q-A3 79.33, Q-R3 73.73, Q-R3n 90.65, Q-ZZ 46.69, C-LR 0.02, C-MLP 0.02, C-TR 0.04. The five performance criteria and the training time, resampled together; uniform weights (10,000 draws) or a fixed weight $c$ on training time with uniform weights within the performance group (2,000 draws). $P_{QC}$ and the rank-1 acceptability of the most frequent winner, in percent.}\label{stab:time}
+
+\begin{tabular}{llrl}\toprule Weight on training time & Method & $P_{QC}$ & Most frequent winner\\\midrule
+
+Uniform & TOPSIS & 3.3 & C-MLP, 81.0\\
+
+Uniform & VIKOR & 5.2 & C-MLP, 88.4\\
+
+Uniform & PROMETHEE II & 4.2 & C-MLP, 93.5\\
+
+0.00 & TOPSIS & 41.5 & C-MLP, 53.1\\
+
+0.00 & VIKOR & 52.0 & Q-A3, 50.1\\
+
+0.00 & PROMETHEE II & 45.8 & C-MLP, 53.8\\
+
+0.05 & TOPSIS & 1.9 & C-MLP, 80.9\\
+
+0.05 & VIKOR & 2.3 & C-MLP, 89.6\\
+
+0.05 & PROMETHEE II & 2.7 & C-MLP, 94.4\\
+
+0.10 & TOPSIS & 1.4 & C-MLP, 84.3\\
+
+0.10 & VIKOR & 0.1 & C-MLP, 92.2\\
+
+0.10 & PROMETHEE II & 0.1 & C-MLP, 97.2\\
+
+0.20 & TOPSIS & 0.7 & C-MLP, 81.1\\
+
+0.20 & VIKOR & 0.1 & C-MLP, 91.6\\
+
+0.20 & PROMETHEE II & 0.0 & C-MLP, 97.0\\
+
+0.30 & TOPSIS & 0.1 & C-MLP, 84.2\\
+
+0.30 & VIKOR & 0.1 & C-MLP, 92.7\\
+
+0.30 & PROMETHEE II & 0.0 & C-MLP, 96.9\\
+
+\bottomrule\end{tabular}\end{table}
+
+\clearpage\section*{S2. Re-analysis of the published ranking}
+
+The perturbations of the main text are independent between criteria and networks, because the published table gives no basis for their dependence. With Dirichlet weights centred on the standard entropy weights, ResUNet stayed first in 90\%, 99\%, 100\% and 100\% of draws for $\alpha=10$, 30, 100 and 1,000 (column sums). All networks were tested on the same 20 images, so their errors are likely to be positively correlated. With a common correlation $\rho$ between networks, criterion by criterion, ResUNet stayed first in 84.9\% (column sums) and 27.9\% (vector) for $\rho=0.0$; 94.8\% (column sums) and 25.3\% (vector) for $\rho=0.5$; 98.8\% (column sums) and 20.9\% (vector) for $\rho=0.8$; 99.8\% (column sums) and 13.3\% (vector) for $\rho=0.95$. Independent perturbations therefore understate its stability under the computation that reproduced the published order. F-measure and Dice were identical in every row of the published table, so uniform weights give their common value twice the expected weight; merging them left ResUNet first in at most 2\% of draws.

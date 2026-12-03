@@ -39,7 +39,7 @@ fig.tight_layout()
 save(fig, 'fig2_auc')
 
 # Figure 3: rank acceptability for the three methods, all seven criteria (top) and performance criteria (bottom)
-fig, axs = plt.subplots(2, 3, figsize=(7.2, 5.4), sharey=True, sharex=True)
+fig, axs = plt.subplots(2, 3, figsize=(8.2, 6.0), sharey=True, sharex=True)
 for row, tag, ttl in ((0, 'all', '7 criteria'), (1, 'perf', '5 criteria')):
     d0 = pd.read_csv(f'results/smaa_{tag}.csv')
     for c, meth in enumerate(METH):
@@ -51,7 +51,7 @@ for row, tag, ttl in ((0, 'all', '7 criteria'), (1, 'perf', '5 criteria')):
             a.add_patch(plt.Rectangle((d.point_rank.iloc[i] - 1.45, i - 0.45), 0.9, 0.9, fill=False, ec='#e67e22', lw=1.6))
             for r in range(8):
                 if Bm[i, r] >= 0.15:
-                    a.text(r, i, f'{Bm[i, r]:.2f}', ha='center', va='center', fontsize=7,
+                    a.text(r, i, f'{100 * Bm[i, r]:.0f}', ha='center', va='center', fontsize=7.5,
                            color='white' if Bm[i, r] > 0.5 else 'k')
         a.set_xticks(range(8)); a.set_xticklabels(range(1, 9))
         a.set_yticks(range(8)); a.set_yticklabels(A.ALL)
@@ -78,11 +78,11 @@ for a, (tag, ttl) in zip(axs, sets):
                           else R['params_only_smaa'][meth]['P2'])
             else:
                 ys.append(R[f'informed_{tag}'][k][meth]['P2'])
-        a.plot(range(len(wm)), ys, marker=mk[meth], label=meth, lw=1)
-    a.set_xticks(range(len(wm))); a.set_xticklabels([l for _, l in wm], rotation=0, fontsize=8)
+        a.plot(range(len(wm)), [100 * y for y in ys], marker=mk[meth], label=meth, lw=1)
+    a.set_xticks(range(len(wm))); a.set_xticklabels([l for _, l in wm], rotation=45, ha='right', fontsize=7.5)
     a.set_title(ttl)
-    a.set_ylim(-0.03, 0.75)
-axs[0].set_ylabel('P(best quantum above\nbest classical)')
+    a.set_ylim(-3, 75)
+axs[0].set_ylabel('$P_{QC}$ (%)')
 axs[0].legend(frameon=False)
 fig.tight_layout()
 save(fig, 'fig4_weight_models')

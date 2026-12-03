@@ -1,0 +1,215 @@
+{
+ "single_run": {
+  "all": {
+   "uniform": {
+    "TOPSIS": {
+     "rank1": {
+      "Q-A1": 0.0129,
+      "Q-A3": 0.0119,
+      "Q-R3": 0.0025,
+      "Q-R3n": 0.0666,
+      "Q-ZZ": 0.0063,
+      "C-LR": 0.7276,
+      "C-MLP": 0.1609,
+      "C-TR": 0.0113
+     },
+     "P_QC": 0.1002,
+     "point_winner": "C-LR",
+     "point_winner_rank1": 0.7276
+    },
+    "VIKOR": {
+     "rank1": {
+      "Q-A1": 0.0127,
+      "Q-A3": 0.0277,
+      "Q-R3": 0.0083,
+      "Q-R3n": 0.0711,
+      "Q-ZZ": 0.001,
+      "C-LR": 0.6819,
+      "C-MLP": 0.1819,
+      "C-TR": 0.0154
+     },
+     "P_QC": 0.1208,
+     "point_winner": "C-LR",
+     "point_winner_rank1": 0.6819
+    },
+    "PROMETHEE II": {
+     "rank1": {
+      "Q-A1": 0.0028,
+      "Q-A3": 0.0276,
+      "Q-R3": 0.0076,
+      "Q-R3n": 0.0791,
+      "Q-ZZ": 0.0004,
+      "C-LR": 0.6696,
+      "C-MLP": 0.2011,
+      "C-TR": 0.0118
+     },
+     "P_QC": 0.1175,
+     "point_winner": "C-LR",
+     "point_winner_rank1": 0.6696
+    }
+   },
+   "entropy_fixed": {
+    "TOPSIS": {
+     "rank1": {
+      "Q-A1": 0.0009,
+      "Q-A3": 0.0,
+      "Q-R3": 0.0,
+      "Q-R3n": 0.0,
+      "Q-ZZ": 0.0,
+      "C-LR": 0.9991,
+      "C-MLP": 0.0,
+      "C-TR": 0.0
+     },
+     "P_QC": 0.0009,
+     "point_winner": "C-LR",
+     "point_winner_rank1": 0.9991
+    },
+    "VIKOR": {
+     "rank1": {
+      "Q-A1": 0.0,
+      "Q-A3": 0.0,
+      "Q-R3": 0.0,
+      "Q-R3n": 0.0,
+      "Q-ZZ": 0.0,
+      "C-LR": 1.0,
+      "C-MLP": 0.0,
+      "C-TR": 0.0
+     },
+     "P_QC": 0.0,
+     "point_winner": "C-LR",
+     "point_winner_rank1": 1.0
+    },
+    "PROMETHEE II": {
+     "rank1": {
+      "Q-A1": 0.0,
+      "Q-A3": 0.0,
+      "Q-R3": 0.0,
+      "Q-R3n": 0.0,
+      "Q-ZZ": 0.0,
+      "C-LR": 1.0,
+      "C-MLP": 0.0,
+      "C-TR": 0.0
+     },
+     "P_QC": 0.0,
+     "point_winner": "C-LR",
+     "point_winner_rank1": 1.0
+    }
+   }
+  },
+  "perf": {
+   "uniform": {
+    "TOPSIS": {
+     "rank1": {
+      "Q-A1": 0.0069,
+      "Q-A3": 0.2179,
+      "Q-R3": 0.0253,
+      "Q-R3n": 0.1922,
+      "Q-ZZ": 0.0113,
+      "C-LR": 0.1047,
+      "C-MLP": 0.4183,
+      "C-TR": 0.0234
+     },
+     "P_QC": 0.4536,
+     "point_winner": "C-MLP",
+     "point_winner_rank1": 0.4183
+    },
+    "VIKOR": {
+     "rank1": {
+      "Q-A1": 0.0054,
+      "Q-A3": 0.2701,
+      "Q-R3": 0.0667,
+      "Q-R3n": 0.1511,
+      "Q-ZZ": 0.0014,
+      "C-LR": 0.0824,
+      "C-MLP": 0.3838,
+      "C-TR": 0.0391
+     },
+     "P_QC": 0.4947,
+     "point_winner": "Q-A3",
+     "point_winner_rank1": 0.2701
+    },
+    "PROMETHEE II": {
+     "rank1": {
+      "Q-A1": 0.0038,
+      "Q-A3": 0.2654,
+      "Q-R3": 0.0625,
+      "Q-R3n": 0.1357,
+      "Q-ZZ": 0.0009,
+      "C-LR": 0.0666,
+      "C-MLP": 0.4358,
+      "C-TR": 0.0293
+     },
+     "P_QC": 0.4683,
+     "point_winner": "C-MLP",
+     "point_winner_rank1": 0.4358
+    }
+   },
+   "entropy_fixed": {
+    "TOPSIS": {
+     "rank1": {
+      "Q-A1": 0.001,
+      "Q-A3": 0.305,
+      "Q-R3": 0.0226,
+      "Q-R3n": 0.2242,
+      "Q-ZZ": 0.0,
+      "C-LR": 0.1174,
+      "C-MLP": 0.3225,
+      "C-TR": 0.0073
+     },
+     "P_QC": 0.5528,
+     "point_winner": "C-MLP",
+     "point_winner_rank1": 0.3225
+    },
+    "VIKOR": {
+     "rank1": {
+      "Q-A1": 0.0039,
+      "Q-A3": 0.3003,
+      "Q-R3": 0.0589,
+      "Q-R3n": 0.1717,
+      "Q-ZZ": 0.0,
+      "C-LR": 0.1026,
+      "C-MLP": 0.3231,
+      "C-TR": 0.0395
+     },
+     "P_QC": 0.5348,
+     "point_winner": "Q-A3",
+     "point_winner_rank1": 0.3003
+    },
+    "PROMETHEE II": {
+     "rank1": {
+      "Q-A1": 0.0,
+      "Q-A3": 0.2814,
+      "Q-R3": 0.0531,
+      "Q-R3n": 0.1433,
+      "Q-ZZ": 0.0,
+      "C-LR": 0.0567,
+      "C-MLP": 0.4465,
+      "C-TR": 0.019
+     },
+     "P_QC": 0.4778,
+     "point_winner": "C-MLP",
+     "point_winner_rank1": 0.4465
+    }
+   }
+  }
+ },
+ "saikia_correlated": {
+  "rho=0.0": {
+   "published_rank1_stays_rank1": 0.2789,
+   "modal": "U-Net"
+  },
+  "rho=0.5": {
+   "published_rank1_stays_rank1": 0.2586,
+   "modal": "U-Net"
+  },
+  "rho=0.8": {
+   "published_rank1_stays_rank1": 0.2075,
+   "modal": "U-Net"
+  },
+  "rho=0.95": {
+   "published_rank1_stays_rank1": 0.1249,
+   "modal": "U-Net"
+  }
+ },
+ "mc_error_4000": 0.007905694150420948
+}

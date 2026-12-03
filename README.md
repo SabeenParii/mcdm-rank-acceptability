@@ -32,6 +32,10 @@ The git history records the order of the work. Commit times are set by the autho
 | `review_extra.py`, `review_reanalysis_sum.py`, `review2_extra.py`, `check_corrected_ratio.py` | Post hoc sensitivity analyses |
 | `exp_moresplits.py`, `runs_more/` | Post hoc: the eight alternatives trained on ten further splits (seeds 10 to 19), 240 runs |
 | `review3_extra.py` | Post hoc: 20 splits, cost-weight sweep, weight models independent of entropy, fixed-weight retraining, variance-based shares, MAVT, finite shots, re-selected best-vs-best contrast (`results_review/review3_extra.json`, `cost_weight_sweep.csv`, `finite_shots.csv`) |
+| `review4_extra.py`, `review4_extra_lib.py` | Post hoc: single-retraining acceptability, variance shares by analysis of variance, corrected test with two ratios, correlated perturbations of the published ranking |
+| `posthoc_lr_plan.txt`, `exp_lr.py`, `runs_lr/`, `analysis_lr.py` | Post hoc: the 240 runs repeated with learning rates 0.01 and 0.1 (480 runs), plan written before the runs (`results_review/lr_sensitivity.csv`) |
+| `review5_extra.py` | Post hoc: near-first acceptability, dependence on the number of splits, 20 replicate variance-share designs, training time as a cost criterion (`results_review/review5_extra.json`, `splits_subsampling*.csv`, `training_time_cost.csv`) |
+| `make_supp_jors.py` | Tables S1 to S5 and Section S2 of the supplementary material |
 | `results*/` | Outputs of the scripts above |
 | `figures_jors.py`, `figures_jors/` | Figures of the manuscript |
 | `claim_check_jors.py`, `claim_table_jors.csv` | Every numerical claim of the abstract, contributions and conclusions checked against the results |
@@ -50,6 +54,11 @@ python review2_extra.py          # results_review/review2_extra.json
 python exp_moresplits.py 0 1     # runs_more/ (about 2.5 CPU hours)
 python review3_extra.py          # results_review/review3_extra.json and related files
 python check_corrected_ratio.py
+python review4_extra.py          # results_review/review4_extra.json and related files
+python exp_lr.py 0 1             # runs_lr/ (about 5 CPU hours)
+python analysis_lr.py            # results_review/lr_sensitivity.csv
+python review5_extra.py          # results_review/review5_extra.json and related files
+python make_supp_jors.py         # supplementary tables (reads jors/tab_sens.tex, writes jors/supp_body.tex)
 python figures_jors.py
 python claim_check_jors.py       # prints ALL CLAIMS HOLD
 ```

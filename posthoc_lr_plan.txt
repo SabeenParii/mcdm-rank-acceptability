@@ -1,0 +1,13 @@
+POST HOC CHECK: LEARNING-RATE SENSITIVITY (written 2 December 2026, before its runs)
+
+Reason. All alternatives share an untuned learning rate of 0.05. The alternatives are training recipes, so the recipe
+choice is a further source of ranking uncertainty. This check is post hoc and does not replace the protocol analysis.
+
+Runs. The eight alternatives (mq.ALL) retrained with learning rates 0.01 and 0.1, on the ten protocol splits (seeds 0-9)
+and the three initialisation seeds (0-2), all other settings as in mq.train: 8 x 2 x 10 x 3 = 480 runs
+(exp_lr.py, folder runs_lr/).
+Analysis. For each learning rate separately, the protocol decision matrix (means over the 30 runs per alternative,
+recomputed in each bootstrap draw) and the protocol rank-acceptability analysis: TOPSIS, VIKOR and PROMETHEE II, all
+criteria and performance criteria, uniform weights, 4,000 draws. Reported: the alternative with the highest
+first-rank acceptability and its value, P_QC, and whether the RQ1 and RQ3 conclusions of the protocol analysis
+(learning rate 0.05) still hold.
