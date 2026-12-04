@@ -1,5 +1,5 @@
 """Post hoc analysis (4 December 2026). Not part of the protocol or its amendments.
-Correction of the Nadeau-Bengio inflation in review6_extra.py, item 4. Each resampled decision matrix averages the
+Correction of the Nadeau-Bengio inflation in posthoc_06.py, item 4. Each resampled decision matrix averages the
 split means of J = 10 bootstrap splits, so its between-split variance is about s^2/J. The corrected variance of a mean
 over J overlapping splits is (1/J + n_test/n_train) s^2 (Nadeau and Bengio, 2003). The deviations of the split means
 are therefore inflated by sqrt(1 + J n_test/n_train) = sqrt(1 + 10 x 171/398), about 2.30, not by sqrt(1 + 171/398),
@@ -41,5 +41,5 @@ out = {'nb_factor': FNB, 'J': J, 'n_test': NTE, 'n_train': NTR, 'nb_inflated': {
 for tag, cols in SETS:
     out['nb_inflated'][tag] = {w: smaa_run(10000, cols, w) for w in ('uniform', 'entropy_fixed')}
     print(tag, json.dumps(out['nb_inflated'][tag]), flush=True)
-json.dump(out, open('results_review/review7_nb.json', 'w'), indent=1, default=float)
+json.dump(out, open('results_posthoc/posthoc_07.json', 'w'), indent=1, default=float)
 print('factor', FNB, 'done')

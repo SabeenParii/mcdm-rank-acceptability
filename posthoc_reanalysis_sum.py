@@ -38,5 +38,5 @@ def se_draw():
 out['published_se'] = rank1(se_draw)
 for a in (10, 30, 100, 1000):
     out[f'dirichlet_{a}'] = rank1(lambda a=a: (M, rng.dirichlet(np.maximum(a * w0 * 8, 1e-3))))
-json.dump(out, open('results_review/reanalysis_sum.json', 'w'), indent=1, default=float)
+json.dump(out, open('results_posthoc/reanalysis_sum.json', 'w'), indent=1, default=float)
 print(json.dumps({k: v for k, v in out.items() if k not in ('published_closeness',)}, indent=1, default=float))

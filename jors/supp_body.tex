@@ -28,7 +28,7 @@ C-TR & 56.5 & 0.0 & 43.5 & 0.0038 & 0.0000 & 0.0033\\
 
 \begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 
-\caption{Dependence on the number of splits (post hoc). From the 20 splits, 100 random sets of 5, 10 or 15 splits; in each set 1,000 crossed-bootstrap draws with uniform weights and the five performance criteria. Mean, standard deviation (SD) and 5th to 95th percentiles over the sets, in percent. The sets overlap, so the SDs are lower bounds; the Monte Carlo SD of one set is about 1.5 points. Last rows: all 20 splits, 10,000 draws.}\label{stab:splits}
+\caption{Dependence on the number of splits (exploratory). From the 20 splits, 100 random sets of 5, 10 or 15 splits; in each set 1,000 crossed-bootstrap draws with uniform weights and the five performance criteria. Mean, standard deviation (SD) and 5th to 95th percentiles over the sets, in percent. The sets overlap, so the SDs are lower bounds; the Monte Carlo SD of one set is about 1.5 points. Last rows: all 20 splits, 10,000 draws.}\label{stab:splits}
 
 \begin{tabular}{rlrrrrrr}\toprule Splits & Method & $P_{QC}$ mean & SD & 5th--95th percentile & C-MLP first, mean & SD & 5th--95th percentile\\\midrule
 
@@ -289,7 +289,7 @@ MAVT used linear value functions between fixed reference levels, clipped to $[0,
 
 \paragraph{Further results.} The confidence factors of the central weights were 0.87--1.00 for C-LR and C-MLP and at most 0.56 for every quantum design (Table~S4). With seven criteria, the interaction had the largest share of the variance of the $P_{QC}$ indicator, 0.63--0.70, so a quantum design ranked first only when the resampled matrix and the weights both favoured it. With the performance criteria, retraining had the largest share of the variance of the rank of the point winner under TOPSIS (0.55).
 
-\clearpage\section*{S4. Second application (post hoc)}
+\clearpage\section*{S4. Second application (exploratory)}
 The plan (\texttt{posthoc\_pima\_plan.txt}) was committed before any run. The eight models were logistic regression (LR), naive Bayes (NB), $k$-nearest neighbours (KNN), a decision tree (DT), a random forest (RF), gradient boosting (GB), a support vector machine (SVM) and a small neural network (MLP). The data file is a public copy of the Pima Indians diabetes data (Smith et al., 1988; SHA-256 6bfe5d0f379d17a0\ldots, stored with the results). Zero values of glucose, blood pressure, skin thickness, insulin and body mass index were treated as missing and replaced by the training-set median, and all features were standardised with training-set statistics. The models used scikit-learn 1.9.1 with default settings except: LR $C=1$; KNN $k=15$; DT maximum depth 4; RF 300 trees; SVM RBF kernel with Platt probabilities; MLP one hidden layer of 16 units. Times were measured on one processor core. Random numbers for the analysis came from \texttt{SeedSequence}(20261204).
 
 \begin{table}[h]\centering\footnotesize
@@ -318,19 +318,20 @@ The perturbations of the main text are independent between criteria and networks
 
 
 \clearpage\section*{S6. Uncertainty of the indices, value loss and a clinical criterion (post hoc)}
-The analyses of this section followed a plan written on 5 December 2026, after all earlier results were known (\texttt{review9\_extra.py}; random numbers from \texttt{SeedSequence}(20261206)). The second-level bootstrap drew 200 outer resamples of the ten splits and three seeds; within each, 1,000 inner draws followed the protocol. Because the outer resample repeats splits, the inner draws see fewer distinct splits, so the intervals are a rough guide. The value loss uses the MAVT reference levels of Section S2 and the uniform weights of each draw (10,000 draws). The clinical criterion is the sensitivity at 95\% specificity, with the threshold set at the 95th percentile of the scores of the benign test cases of each run; it replaces the balanced accuracy in the performance set (4,000 draws).
+The analyses of this section followed a plan written on 5 December 2026, after all earlier results were known (\texttt{posthoc\_09.py}; random numbers from \texttt{SeedSequence}(20261206), an arbitrary number). The second-level bootstrap drew 200 outer resamples of the ten splits and three seeds; within each, 1,000 inner draws followed the protocol. Because the outer resample repeats splits, the inner draws see fewer distinct splits, so the intervals are a rough guide. The value loss uses the MAVT reference levels of Section S2 and the uniform weights of each draw (10,000 draws). The clinical criterion is the sensitivity at 95\% specificity, with the threshold set at the 95th percentile of the scores of the benign test cases of each run; it replaces the balanced accuracy in the performance set (4,000 draws).
 
 \begin{table}[h]\centering\footnotesize
-\caption{Rows moved from Table~5 of the main text (post hoc). Columns as there. Rows with standard entropy weights use the standard form of Eq.~(5) of the main text with $y_{ij}=x_{ij}$; their point winner is that of the standard-form point ranking (C-MLP with the performance criteria, C-LR with seven).}\label{stab:moved}
-\begin{tabular}{@{}p{3.6cm}p{6.2cm}ccc@{}}\toprule
+\caption{Rows moved from Table~5 of the main text (post hoc). Columns as there. Rows with fixed means: 4,000 draws. Rows with fixed standard entropy weights use the standard form of Eq.~(5) of the main text with $y_{ij}=x_{ij}$; their point winner is that of the standard-form point ranking (C-MLP with the performance criteria, C-LR with seven).}\label{stab:moved}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.3cm}p{5.6cm}ccc@{}}\toprule
 Block & Analysis & Point winner first (\%) & AUC near-first (\%) & $P_{QC}$ (\%)\\\midrule
 Performance only, mean of 30 runs & Both, seeds nested within splits$^\dagger$ & 48--56 & -- & 41--50\\
 Performance only, mean of 30 runs & Both, between-split deviations $\times2.30$$^\dagger$ & 41--46 & -- & 47--56\\
-Performance only, mean of 30 runs & Retraining only, standard entropy weights recomputed$^\dagger$ & 72--79 & -- & --\\
+Performance only, mean of 30 runs & Weights only, fixed means, uniform weights$^\dagger$ & 48--64 & -- & 36--48\\
 Performance only, mean of 30 runs & Retraining only, standard entropy weights fixed$^\dagger$ & 73--79 & -- & 19--20\\
 Seven criteria, mean of 30 runs & Both, seeds nested within splits$^\dagger$ & 75--83 & -- & 1--2\\
 Seven criteria, mean of 30 runs & Both, between-split deviations $\times2.30$$^\dagger$ & 72--78 & -- & 5--8\\
-Seven criteria, mean of 30 runs & Retraining only, standard entropy weights recomputed$^\dagger$ & 91--100 & -- & --\\
+Seven criteria, mean of 30 runs & Weights only, fixed means, uniform weights$^\dagger$ & 73--84 & -- & 0--1\\
 Seven criteria, mean of 30 runs & Retraining only, standard entropy weights fixed$^\dagger$ & 82--99 & -- & 0--4\\
 \bottomrule\end{tabular}\end{table}
 
@@ -353,3 +354,5 @@ Clinical criterion & Point winner & C-MLP & Q-A3 & Q-A3\\
  & Selection confidence & 61\% & 69\% & 52\%\\
  & $P_{QC}$, uniform weights & 43\% & 62\% & 57\%\\
 \bottomrule\end{tabular}\end{table}
+
+\input{supp_r14.tex}

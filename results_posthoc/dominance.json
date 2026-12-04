@@ -1,0 +1,23 @@
+{
+ "mean_matrix": {
+  "Q-A1": true,
+  "Q-A3": false,
+  "Q-R3": true,
+  "Q-R3n": true,
+  "Q-ZZ": true,
+  "C-LR": false,
+  "C-MLP": false,
+  "C-TR": true
+ },
+ "draws": 2000,
+ "share_dominated": {
+  "Q-A1": 0.811,
+  "Q-A3": 0.0115,
+  "Q-R3": 0.8225,
+  "Q-R3n": 0.587,
+  "Q-ZZ": 0.9755,
+  "C-LR": 0.0,
+  "C-MLP": 0.0,
+  "C-TR": 0.9295
+ }
+}

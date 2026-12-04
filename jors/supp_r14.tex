@@ -1,0 +1,61 @@
+\begin{table}[h]\centering\footnotesize
+\caption{Value loss of the point winner under two sets of MAVT reference levels (post hoc). Main: AUC 0.90 to 1.00 and balanced accuracy 0.80 to 1.00, as in Section S2. Narrower: AUC 0.95 to 1.00 and balanced accuracy 0.90 to 1.00; other levels unchanged. Uniform weights, 10,000 draws. Mean; 95th percentile; share of draws with a loss above 0.01.}\label{stab:ref}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}\toprule
+Criteria & Reference levels & TOPSIS & VIKOR & PROMETHEE II\\\midrule
+Performance & Main & 0.002; 0.011; 6\% & 0.004; 0.016; 16\% & 0.002; 0.011; 6\%\\
+ & Narrower & 0.003; 0.014; 9\% & 0.007; 0.026; 30\% & 0.003; 0.014; 9\%\\
+Seven criteria & Main & 0.002; 0.016; 9\% & 0.002; 0.016; 9\% & 0.002; 0.016; 9\%\\
+ & Narrower & 0.004; 0.027; 16\% & 0.004; 0.027; 16\% & 0.004; 0.027; 16\%\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h]\centering\scriptsize
+\caption{Pareto dominance under resampling, seven criteria (post hoc). An alternative is dominated when another is at least as good on every criterion and better on at least one. Mean matrix: dominated on the protocol decision matrix. Resampled: share of 2,000 matrices from the crossed bootstrap in which it is dominated (script \texttt{posthoc\_dominance.py}; random numbers from \texttt{SeedSequence}(73402), an arbitrary number).}\label{stab:dom}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccc@{}}\toprule
+ & Q-A1 & Q-A3 & Q-R3 & Q-R3n & Q-ZZ & C-LR & C-MLP & C-TR\\\midrule
+Mean matrix & Yes & No & Yes & Yes & Yes & No & No & Yes\\
+Resampled & 81\% & 1\% & 82\% & 59\% & 98\% & 0\% & 0\% & 93\%\\\bottomrule
+\end{tabular}\end{table}
+
+\clearpage\section*{S7. Simulation with known true performances (post hoc)}
+{\sloppy The simulation followed a plan written on 5 December 2026, before it was run (\texttt{posthoc\_simulation\_plan.txt}; script \texttt{posthoc\_simulation.py}; random numbers from \texttt{SeedSequence}(73401), an arbitrary number). It uses no new training runs. For AUC, balanced accuracy and Brier score, the value of one run on split $s$ and seed $i$ was $\mu_{a,c}+u_{s,c}+v_{a,s,c}+e_{a,s,i,c}$ with independent normal terms. Their standard deviations were estimated from the 240 runs of the main study by the method of moments: AUC 0.0043, 0.0070 and 0.0071; balanced accuracy 0.0129, 0.0102 and 0.0161; Brier score 0.0061, 0.0055 and 0.0068 for the split, alternative-by-split and seed terms. The instability was computed from the simulated runs as in the protocol. The true means were those of the protocol decision matrix, changed for C-MLP (A) and Q-A3 (B): clear, A better by 0.010 AUC, 0.010 balanced accuracy and 0.005 Brier score; tie, identical means; near, A better by 0.002 AUC only. The criteria were AUC, balanced accuracy, Brier score and instability, with uniform Dirichlet weights; the robustness criterion was not simulated.\par}
+
+The true selection confidence $\theta_K$ is the share of 4,000 independent simulated experiments with $K$ splits and three seeds, each with its own weight draw, in which an alternative ranks first. The estimate is the protocol crossed bootstrap (1,000 draws) applied to one simulated experiment, repeated over 200 experiments for $K=10$ and 50 for $K=20$ and 40. The true value loss uses the true means; the estimated one follows the main text. With uncertain weights, $\theta_K$ does not tend to 1 for the better alternative, because some weight vectors favour other alternatives; it tends to the share of weight vectors under which an alternative is truly best.
+
+\begin{table}[h]\centering\scriptsize
+\caption{Simulation with known truth (post hoc). $\theta_A$, $\theta_B$: true selection confidence of C-MLP and Q-A3. Estimate: mean, with 5th to 95th percentile over experiments, of the bootstrap estimate of $\theta_A$. Value loss: true and mean estimated, MAVT scale 0 to 1.}\label{stab:sim}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrlccccc@{}}\toprule
+Scenario & $K$ & Method & $\theta_A$ & $\theta_B$ & Estimate of $\theta_A$ & Value loss, true & Value loss, estimated\\\midrule
+Clear & 10 & TOPSIS & 0.51 & 0.16 & 0.43 (0.20--0.66) & 0.038 & 0.032\\
+ &  & VIKOR & 0.53 & 0.13 & 0.57 (0.35--0.81) & 0.046 & 0.039\\
+ &  & PROMETHEE II & 0.62 & 0.10 & 0.63 (0.42--0.84) & 0.035 & 0.028\\
+ & 20 & TOPSIS & 0.58 & 0.15 & 0.48 (0.27--0.71) & 0.035 & 0.029\\
+ &  & VIKOR & 0.52 & 0.14 & 0.58 (0.37--0.81) & 0.041 & 0.035\\
+ &  & PROMETHEE II & 0.61 & 0.11 & 0.65 (0.44--0.86) & 0.038 & 0.032\\
+ & 40 & TOPSIS & 0.65 & 0.14 & 0.54 (0.31--0.75) & 0.028 & 0.023\\
+ &  & VIKOR & 0.52 & 0.14 & 0.57 (0.38--0.80) & 0.043 & 0.037\\
+ &  & PROMETHEE II & 0.60 & 0.11 & 0.65 (0.47--0.87) & 0.036 & 0.030\\
+\midrule
+Tie & 10 & TOPSIS & 0.29 & 0.28 & 0.26 (0.07--0.56) & 0.011 & 0.021\\
+ &  & VIKOR & 0.27 & 0.26 & 0.28 (0.07--0.57) & 0.015 & 0.024\\
+ &  & PROMETHEE II & 0.30 & 0.27 & 0.29 (0.07--0.60) & 0.012 & 0.021\\
+ & 20 & TOPSIS & 0.33 & 0.32 & 0.29 (0.14--0.51) & 0.007 & 0.015\\
+ &  & VIKOR & 0.28 & 0.28 & 0.30 (0.13--0.51) & 0.011 & 0.019\\
+ &  & PROMETHEE II & 0.30 & 0.30 & 0.32 (0.13--0.54) & 0.009 & 0.017\\
+ & 40 & TOPSIS & 0.34 & 0.35 & 0.31 (0.10--0.51) & 0.009 & 0.014\\
+ &  & VIKOR & 0.27 & 0.28 & 0.29 (0.11--0.50) & 0.016 & 0.020\\
+ &  & PROMETHEE II & 0.30 & 0.31 & 0.31 (0.11--0.54) & 0.013 & 0.017\\
+\midrule
+Near & 10 & TOPSIS & 0.28 & 0.26 & 0.24 (0.06--0.49) & 0.014 & 0.022\\
+ &  & VIKOR & 0.29 & 0.23 & 0.29 (0.11--0.55) & 0.017 & 0.025\\
+ &  & PROMETHEE II & 0.31 & 0.24 & 0.30 (0.10--0.56) & 0.012 & 0.020\\
+ & 20 & TOPSIS & 0.31 & 0.29 & 0.26 (0.06--0.59) & 0.013 & 0.017\\
+ &  & VIKOR & 0.30 & 0.23 & 0.30 (0.10--0.64) & 0.017 & 0.020\\
+ &  & PROMETHEE II & 0.33 & 0.24 & 0.32 (0.10--0.67) & 0.014 & 0.017\\
+ & 40 & TOPSIS & 0.33 & 0.33 & 0.29 (0.09--0.58) & 0.008 & 0.011\\
+ &  & VIKOR & 0.30 & 0.24 & 0.32 (0.11--0.57) & 0.014 & 0.016\\
+ &  & PROMETHEE II & 0.33 & 0.25 & 0.35 (0.11--0.60) & 0.014 & 0.016\\
+\bottomrule
+\end{tabular}\end{table}

@@ -1,16 +1,16 @@
 where,claim,value,criterion,holds
 "abstract, conclusions",best quantum and best classical equivalent in test AUC within the protocol margin 0.01,bootstrap 90% -0.0013 to 0.0003; corrected 90% -0.0022 to 0.0013,both 90% intervals inside +-0.01,True
 results,protocol TOPSIS: with performance criteria alone the point winner stayed first in 62% of draws (recomputed entropy weights),0.6213,rounds to 62,True
-"abstract, conclusions",at most 11% also in the post hoc analyses of the second review,max 0.0948,max <= 0.11,True
+check (superseded by the 12.1% claim),at most 11% also in the post hoc analyses of set 2,max 0.0948,max <= 0.11,True
 "abstract, conclusions",winner of entropy TOPSIS stayed first in every bootstrap draw,1.0,P3 = 1,True
 "abstract, conclusions",order below the first place depended on the weights,Q-A1 point rank TOPSIS 2 (shifted) vs 5 (standard); Q-A1 rank-1 acceptability max 0.010,point rank of Q-A1 changes with the weights and its SMAA rank-1 acceptability <= 0.01,True
-"abstract, conclusions","with cost counted, best quantum above best classical in at most 11 percent of draws under every weight model",max 0.1096 over 46 analyses,max <= 0.11,True
+check (superseded by the 12.1% claim),"with cost counted, best quantum above best classical in at most 11 percent of draws under every weight model",max 0.1096 over 46 analyses,max <= 0.11,True
 conclusions,"with cost counted (protocol), 1.8 to 3.5 percent",0.0182 to 0.0350,rounds to 1.8 and 3.5,True
 "abstract, conclusions","published winner first in 28%-85% of draws with reported score uncertainty, depending on normalisation","sum 0.8491, vector 0.2848; tau of sum reproduction 1.000",rounds to 85 and 28,True
 "abstract, conclusions",published winner first in 0.1 to 2.0 percent when the weights were unknown,0.0011 to 0.0203,rounds to 0.1 and 2.0,True
 contributions,"three ranking methods, uniform, informed and ordinal weight models","TOPSIS, VIKOR, PROMETHEE II; 6 weight models",present in results,True
 contributions,re-analysis of 13 networks,13,13 rows in the published table,True
-"abstract, conclusions","with cost counted, best quantum first in at most 12 percent of draws in every analysis (incl. third review)",max 0.1177 over 74 analyses,max <= 0.12,True
+check (superseded by the 12.1% claim),"with cost counted, best quantum first in at most 12 percent of draws in every analysis (incl. set 3)",max 0.1177 over 74 analyses,max <= 0.12,True
 "abstract, results, conclusions","competitive only if cost weight < 5%: P_QC 41-52% at 0, 9-18% at 0.05, <= 5% from 0.10",0: 0.415-0.522; 0.05: 0.088-0.180; max from 0.10: 0.0495,as stated,True
 "results, conclusions",performance criteria: point winner first in 56-64% under retraining (recomputed or fixed entropy weights),0.561-0.639,rounds to 56 and 64,True
 "abstract, conclusions, checklist",protocol (entropy weights recomputed): point winner first in 56-63%,0.561-0.630,rounds to 56 and 63,True
@@ -45,7 +45,7 @@ checklist,fine sweep at cost weight 0: 43-52%,0.4295-0.5210,rounds to 43 and 52,
 "results, abstract","sets of ten splits: 5th-95th percentiles of P_QC 19-66%, of C-MLP rank-1 33-80%; SDs up to 14 points (abstract)",0.193-0.662; 0.330-0.803; max SD 0.1355,rounds as stated,True
 methods,"planning: corrected SE of Q-A3 - C-MLP 0.00096 with ten splits, floor 0.00086, difference 0.00044",0.000957; 0.000862; 0.000443,rounds as stated,True
 results,seven criteria P_QC 1.8-3.5%,"[0.035, 0.0182, 0.0189]",rounds to 1.8 and 3.5,True
-"results, table 5, status","standard entropy: performance C-MLP selection confidence 72-79%, weight 0.85 on instability; seven C-LR 82-100%, 0.46 on gate count","perf [0.7225, 0.7886, 0.7918] [0.7259, 0.7886, 0.7899]; all [0.9081, 0.9993, 0.9985] [0.82, 0.9899, 0.9838]; w 0.852, 0.4592",rounds as stated,True
+"results, table 5, status","standard entropy: performance C-MLP selection confidence 72-79% (recomputed and fixed), weight 0.85 on instability; seven C-LR 91-100% recomputed, 82-99% fixed, 0.46 on gate count","perf [0.7225, 0.7886, 0.7918] [0.7259, 0.7886, 0.7899]; all [0.9081, 0.9993, 0.9985] [0.82, 0.9899, 0.9838]; w 0.852, 0.4592",rounds as stated,True
 "results, checklist, status","P_QC below half its value without cost once cost weight is 3% (TOPSIS) and 4% (VIKOR, PROMETHEE II)","{'TOPSIS': 0.03, 'VIKOR': 0.04, 'PROMETHEE II': 0.04}",first grid point below half,True
 "abstract, results, conclusions, statement, checklist, status","Pima: AUC 0.785 (DT) to 0.829 (LR); performance winner LR/RF/RF, selection confidence 35-38%, single retraining 24-26%; Brier weight 0.93; with times DT first in all draws, time weights > 0.99, LR most frequent under uniform 54-86%","{'LR': 0.828519, 'NB': 0.809753, 'KNN': 0.823658, 'DT': 0.78544, 'RF': 0.823918, 'GB': 0.806807, 'SVM': 0.823705, 'MLP': 0.821811}; {'TOPSIS': 'LR', 'VIKOR': 'RF', 'PROMETHEE II': 'RF'}; [0.3452, 0.3802, 0.3612]; [0.2365, 0.2618, 0.2462]; {'auc': 0.0545, 'bacc': 0.013, 'brier': 0.9325}; {'auc': 0.0001, 'bacc': 0.0, 'brier': 0.0011, 'train_s': 0.4821, 'pred_ms_per_1000': 0.5167}; [0.8562, 0.5367, 0.6405]",rounds as stated,True
 results,seven criteria: weights share of the variance of the rank of the point winner 0.55-0.81,"[np.float64(0.55), np.float64(0.811), np.float64(0.777)]",rounded half up,True
@@ -53,3 +53,8 @@ status table,"protocol: entropy-TOPSIS winner stays first, recomputed weights: p
 "abstract, results, conclusions",second-level bootstrap: 90% interval of the selection confidence from 3-5% to 89-98% (performance),"[0.03395, 0.051350000000000014, 0.03795] [0.8850499999999997, 0.961, 0.9794499999999998]",rounds as stated,True
 "abstract, results, discussion, checklist","value loss: mean 0.002-0.004, 95th percentile 0.011-0.016, within 0.01 in 84-94% of draws","[0.002086633682588135, 0.0044773234686771276, 0.002086633682588135] [0.010563710531920515, 0.015812728901117845, 0.010563710531920515] [0.9441, 0.841, 0.9441]",rounds as stated,True
 "results, status table","clinical criterion: winner C-MLP or Q-A3, selection confidence 52-69%","[0.60725, 0.69175, 0.52175]",rounds as stated,True
+"results, conclusions, abstract, statement","simulation: clear theta_A 0.51-0.65; tie shares 0.26-0.35; K=10 bias -0.08 to +0.04, percentiles 0.06-0.84; true loss 0.007-0.017 (tie/near) vs 0.028-0.046 (clear); estimates 0.011-0.025 (tie/near), above truth",0.506-0.648; 0.260-0.354; -0.079..0.039; 0.060-0.841; 0.0074-0.0173; 0.0283-0.0457; 0.0109-0.0255,rounds as stated; estimated > true for every tie/near cell,True
+"results, table S13","dominated in 98% (Q-ZZ), 93% (C-TR) and 81% (Q-A1) of 2,000 resampled matrices; Q-ZZ and Q-A1 dominated on the mean matrix","{'Q-A1': 0.811, 'Q-A3': 0.0115, 'Q-R3': 0.8225, 'Q-R3n': 0.587, 'Q-ZZ': 0.9755, 'C-LR': 0.0, 'C-MLP': 0.0, 'C-TR': 0.9295}",rounds as stated,True
+"results, limitations",narrower MAVT reference levels: mean loss 0.003-0.007,"[0.0027, 0.0075, 0.0027, 0.0043, 0.0043, 0.0043]",rounds as stated,True
+abstract,"simulation: average biases within 0.11 over all scenarios, budgets and methods",-0.111..0.055,max |bias| rounds to 0.11,True
+"abstract, statement, conclusions","seven criteria, recomputed entropy weights: C-LR first in every draw under all three methods","[1.0, 1.0, 1.0]",all equal 1,True

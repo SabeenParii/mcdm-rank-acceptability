@@ -95,4 +95,4 @@ for k, f in A.METHODS.items():
     res4[k] = dict(point_winner=ALL[win], selection_confidence=c1 / 4000, PQC_uniform=c2 / 4000)
 print(json.dumps(res4), flush=True)
 out['clinical_criterion'] = res4
-json.dump(out, open('results_review/review9_extra.json', 'w'), indent=1, default=float)
+json.dump(out, open('results_posthoc/posthoc_09.json', 'w'), indent=1, default=float)

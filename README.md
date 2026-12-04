@@ -18,7 +18,7 @@ The git history records the order of the work. Commit times are set by the autho
 | 0489a7a, 1e67059 | Re-analysis code and results |
 | a1e8888 | Main analysis results of the 240 runs |
 | 24133fe | Descriptive figures |
-| later | Post hoc analyses requested in review, run files and figures of the manuscript |
+| later | Post hoc and exploratory analyses, run files and figures of the manuscript |
 
 ## Files
 
@@ -29,17 +29,20 @@ The git history records the order of the work. Commit times are set by the autho
 | `runs/` | One JSON file per run: metrics, test probabilities and trained weights |
 | `analysis.py` | Prespecified analysis: decision matrix, SMAA, contrasts |
 | `reanalysis.py`, `published/` | Re-analysis of the published ranking and its transcribed table |
-| `review_extra.py`, `review_reanalysis_sum.py`, `review2_extra.py`, `check_corrected_ratio.py` | Post hoc sensitivity analyses |
+| `posthoc_01.py`, `posthoc_reanalysis_sum.py`, `posthoc_02.py`, `check_corrected_ratio.py` | Post hoc sensitivity analyses |
 | `exp_moresplits.py`, `runs_more/` | Post hoc: the eight alternatives trained on ten further splits (seeds 10 to 19), 240 runs |
-| `review3_extra.py` | Post hoc: 20 splits, cost-weight sweep, weight models independent of entropy, fixed-weight retraining, variance-based shares, MAVT, finite shots, re-selected best-vs-best contrast (`results_review/review3_extra.json`, `cost_weight_sweep.csv`, `finite_shots.csv`) |
-| `review4_extra.py`, `review4_extra_lib.py` | Post hoc: single-retraining acceptability, variance shares by analysis of variance, corrected test with two ratios, correlated perturbations of the published ranking |
-| `posthoc_lr_plan.txt`, `exp_lr.py`, `runs_lr/`, `analysis_lr.py` | Post hoc: the 240 runs repeated with learning rates 0.01 and 0.1 (480 runs), plan written before the runs (`results_review/lr_sensitivity.csv`) |
-| `review5_extra.py` | Post hoc: near-first acceptability, dependence on the number of splits, 20 replicate variance-share designs, training time as a cost criterion (`results_review/review5_extra.json`, `splits_subsampling*.csv`, `training_time_cost.csv`) |
-| `review6_extra.py`, `make_tables_r6.py` | Post hoc: fine cost sweep, variance components of test AUC, seeds nested within splits, inflated between-split variance, training recipe as a third factor, pooled variance shares, near-first index for one retraining; Tables 5 and 6 of the manuscript |
-| `review7_nb.py`, `make_tables_r7.py` | Post hoc: between-split deviations inflated by the Nadeau-Bengio factor for a mean over ten splits, sqrt(1 + 10 x 171/398) = 2.30, which replaces the single-split factor 1.20 of `review6_extra.py`, item 4; Table 5 of the manuscript |
+| `posthoc_03.py` | Post hoc: 20 splits, cost-weight sweep, weight models independent of entropy, fixed-weight retraining, variance-based shares, MAVT, finite shots, re-selected best-vs-best contrast (`results_posthoc/posthoc_03.json`, `cost_weight_sweep.csv`, `finite_shots.csv`) |
+| `posthoc_04.py`, `posthoc_04_lib.py` | Post hoc: single-retraining acceptability, variance shares by analysis of variance, corrected test with two ratios, correlated perturbations of the published ranking |
+| `posthoc_lr_plan.txt`, `exp_lr.py`, `runs_lr/`, `analysis_lr.py` | Post hoc: the 240 runs repeated with learning rates 0.01 and 0.1 (480 runs), plan written before the runs (`results_posthoc/lr_sensitivity.csv`) |
+| `posthoc_05.py` | Post hoc: near-first acceptability, dependence on the number of splits, 20 replicate variance-share designs, training time as a cost criterion (`results_posthoc/posthoc_05.json`, `splits_subsampling*.csv`, `training_time_cost.csv`) |
+| `posthoc_06.py`, `make_tables_r6.py` | Post hoc: fine cost sweep, variance components of test AUC, seeds nested within splits, inflated between-split variance, training recipe as a third factor, pooled variance shares, near-first index for one retraining; Tables 5 and 6 of the manuscript |
+| `posthoc_07.py`, `make_tables_r7.py` | Post hoc: between-split deviations inflated by the Nadeau-Bengio factor for a mean over ten splits, sqrt(1 + 10 x 171/398) = 2.30, which replaces the single-split factor 1.20 of `posthoc_06.py`, item 4; Table 5 of the manuscript |
 | `posthoc_pima_plan.txt`, `pima_runs.py`, `pima_analysis.py`, `make_tab_pima.py`, `data_pima/`, `results_pima/` | Post hoc second application: eight scikit-learn classifiers on the Pima Indians Diabetes data (10 splits x 3 seeds, 240 runs), plan committed before the runs; Section 4.5, Table 7 and supplementary Section S4. The CSV is a public copy (jbrownlee/Datasets), SHA-256 in the plan |
-| `review8_extra.py`, `make_tables_r9.py` | Post hoc: standard entropy weights and ten replicates of the recipe factor (`results_review/review8_extra.json`, `recipe_factor_replicates*.csv`); Table 6 |
-| `review9_extra.py` | Post hoc (5 December 2026): second-level bootstrap of the acceptability indices, value loss of the point winner in MAVT units, sensitivity at 95% specificity as a criterion (`results_review/review9_extra.json`); Supplementary Table S11 |
+| `posthoc_08.py`, `make_tables_r9.py` | Post hoc: standard entropy weights and ten replicates of the recipe factor (`results_posthoc/posthoc_08.json`, `recipe_factor_replicates*.csv`); Table 6 |
+| `posthoc_09.py` | Post hoc (5 December 2026): second-level bootstrap of the acceptability indices, value loss of the point winner in MAVT units, sensitivity at 95% specificity as a criterion (`results_posthoc/posthoc_09.json`); Supplementary Table S11 |
+| `posthoc_simulation_plan.txt`, `posthoc_simulation.py` | Post hoc simulation with known true performances, plan committed before the run (`results_posthoc/simulation.json`, `value_loss_reference.json`); Supplementary Section S7 and Table S12 |
+| `posthoc_dominance.py` | Post hoc: share of resampled decision matrices in which each alternative is Pareto dominated (`results_posthoc/dominance.json`); Table S13 |
+| `make_supp_r14.py`, `tables_r14_post.py` | Supplementary Tables S12 to S14 and Section S7 (`jors/supp_r14.tex`); layout changes of Tables 4, 5 and 8 (no new numbers) |
 | `make_supp_jors.py` | Tables S1 to S5 and Section S2 of the supplementary material |
 | `results*/` | Outputs of the scripts above |
 | `figures_jors.py`, `figures_jors/` | Figures of the manuscript |
@@ -53,33 +56,38 @@ Python 3.13 with numpy 2.5, scipy 1.18, pandas 3.0, scikit-learn 1.9 and matplot
 python mq.py 0 1                 # all 240 runs into runs/ (or split as: python mq.py PART NPARTS)
 python analysis.py               # results/
 python reanalysis.py             # results_reanalysis/
-python review_extra.py           # results_review/review_extra.json, contrasts_corrected.csv
-python review_reanalysis_sum.py  # results_review/reanalysis_sum.json
-python review2_extra.py          # results_review/review2_extra.json
+python posthoc_01.py           # results_posthoc/posthoc_01.json, contrasts_corrected.csv
+python posthoc_reanalysis_sum.py  # results_posthoc/reanalysis_sum.json
+python posthoc_02.py          # results_posthoc/posthoc_02.json
 python exp_moresplits.py 0 1     # runs_more/ (about 2.5 CPU hours)
-python review3_extra.py          # results_review/review3_extra.json and related files
+python posthoc_03.py          # results_posthoc/posthoc_03.json and related files
 python check_corrected_ratio.py
-python review4_extra.py          # results_review/review4_extra.json and related files
+python posthoc_04.py          # results_posthoc/posthoc_04.json and related files
 python exp_lr.py 0 1             # runs_lr/ (about 5 CPU hours)
-python analysis_lr.py            # results_review/lr_sensitivity.csv
-python review5_extra.py          # results_review/review5_extra.json and related files
-python review6_extra.py          # results_review/review6_extra.json and related files
-python review7_nb.py             # results_review/review7_nb.json
+python analysis_lr.py            # results_posthoc/lr_sensitivity.csv
+python posthoc_05.py          # results_posthoc/posthoc_05.json and related files
+python posthoc_06.py          # results_posthoc/posthoc_06.json and related files
+python posthoc_07.py             # results_posthoc/posthoc_07.json
 python make_tables_r7.py         # Tables 5 and 6
 python pima_runs.py              # results_pima/pima_runs.csv (minutes on a CPU)
 python pima_analysis.py          # results_pima/pima_analysis.json
 python make_tab_pima.py          # jors/tab_pima.tex
-python review8_extra.py          # results_review/review8_extra.json and recipe_factor_replicates*.csv
-python review9_extra.py          # results_review/review9_extra.json
+python posthoc_08.py          # results_posthoc/posthoc_08.json and recipe_factor_replicates*.csv
+python posthoc_09.py          # results_posthoc/posthoc_09.json
 python make_tables_r9.py         # Tables 5 and 6 of the final article
 python make_supp_jors.py         # base supplementary tables; jors/supp_body.tex holds the final, edited version
+python posthoc_simulation.py      # results_posthoc/simulation.json, value_loss_reference.json
+python posthoc_dominance.py       # results_posthoc/dominance.json
+python make_supp_r14.py           # jors/supp_r14.tex
 python figures_jors.py
 python claim_check_jors.py       # prints ALL CLAIMS HOLD
 ```
 
 The breast cancer data are public and are loaded from scikit-learn. The public Pima Indians Diabetes data are included in `data_pima/` for the second application.
 
-Version 1.5.0 matches the submitted article.
+Version 1.6.0 matches the submitted article.
+
+In version 1.6.0 the post hoc scripts and their outputs were renamed neutrally: `review_extra.py` became `posthoc_01.py`, `reviewN_extra.py` became `posthoc_0N.py` (N = 2 to 9), `review4_extra_lib.py` became `posthoc_04_lib.py`, `review7_nb.py` became `posthoc_07.py`, `review_reanalysis_sum.py` became `posthoc_reanalysis_sum.py`, and the folder `results_review/` became `results_posthoc/`. The dated plan files keep the names in use when they were written. The seeds `SeedSequence(20261201)` to `SeedSequence(20261206)` are arbitrary numbers in a date-like format, and `73401` and `73402` are arbitrary numbers.
 
 ## Licence
 

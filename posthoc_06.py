@@ -13,7 +13,7 @@ import json
 import numpy as np
 import pandas as pd
 import analysis as A
-from review4_extra_lib import anova
+from posthoc_04_lib import anova
 
 rng = np.random.default_rng(np.random.SeedSequence(20261209))
 ALL, nQ, BEN, PERF = A.ALL, len(A.QN), A.BENEFIT, A.PERF
@@ -35,7 +35,7 @@ for c in np.round(np.arange(0, 0.1501, 0.01), 2):
         for k, f in A.METHODS.items():
             r = A.ranks(f(Mb, w, BEN)); p[k] += qwin(r); top[k][r.argmin()] += 1
     rows.append(dict(cost_weight=c, **{f'P_QC_{k}': p[k] / 2000 for k in A.METHODS}, **{f'top_{k}': ALL[int(top[k].argmax())] for k in A.METHODS}))
-FS = pd.DataFrame(rows); FS.to_csv('results_review/cost_sweep_fine.csv', index=False)
+FS = pd.DataFrame(rows); FS.to_csv('results_posthoc/cost_sweep_fine.csv', index=False)
 print(FS.round(4).to_string(index=False), flush=True)
 
 # 2. Variance components of test AUC
@@ -148,7 +148,7 @@ for tag, cols in SETS:
             wts = V.mean((0, 1)).var() / tot
             rec.append(dict(criteria=tag, method=k, outcome=lab, recipe=recipe, retraining=retr, weights=wts,
                             remainder=1 - recipe - retr - wts, mean_by_rate=V.mean((1, 2)).round(4).tolist()))
-RC = pd.DataFrame(rec); RC.to_csv('results_review/recipe_factor_shares.csv', index=False)
+RC = pd.DataFrame(rec); RC.to_csv('results_posthoc/recipe_factor_shares.csv', index=False)
 print(RC.round(3).to_string(index=False), flush=True)
 
 # 6. Pooled variance shares over 20 replicate designs
@@ -172,7 +172,7 @@ for tag, cols in SETS:
                              interaction=v[:, 2].mean(), interaction_min=v[:, 2].min(), interaction_max=v[:, 2].max(),
                              n_nan=int(np.isnan(v).any(1).sum())))
         print(tag, k, 'pooled', flush=True)
-PL = pd.DataFrame(pool); PL.to_csv('results_review/variance_shares_pooled.csv', index=False)
+PL = pd.DataFrame(pool); PL.to_csv('results_posthoc/variance_shares_pooled.csv', index=False)
 print(PL.round(3).to_string(index=False), flush=True)
-json.dump(out, open('results_review/review6_extra.json', 'w'), indent=1, default=float)
+json.dump(out, open('results_posthoc/posthoc_06.json', 'w'), indent=1, default=float)
 print('done')

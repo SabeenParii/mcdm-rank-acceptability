@@ -1,4 +1,4 @@
-"""ANOVA helpers of review4_extra.py (copied unchanged so that they can be imported without rerunning it)."""
+"""ANOVA helpers of posthoc_04.py (copied unchanged so that they can be imported without rerunning it)."""
 import numpy as np
 rng = np.random.default_rng(np.random.SeedSequence(20261208))
 

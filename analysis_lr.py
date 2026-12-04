@@ -1,6 +1,6 @@
 """Post hoc learning-rate sensitivity (posthoc_lr_plan.txt): rank acceptability and P_QC for learning rates 0.01 and 0.1,
 with the protocol analysis (crossed bootstrap of splits and seeds, uniform Dirichlet weights) and 4,000 draws.
-Writes results_review/lr_sensitivity.csv."""
+Writes results_posthoc/lr_sensitivity.csv."""
 import numpy as np
 import pandas as pd
 import analysis as A
@@ -36,6 +36,6 @@ for lr, sq in zip((0.01, 0.1), np.random.SeedSequence(20261204).spawn(2)):
                              top_alternative=A.ALL[j], top_rank1_acceptability=a[j], P_QC=qwin[k] / D,
                              mean_auc_best=float(M0[:, 0].max()), mean_auc_best_model=A.ALL[int(M0[:, 0].argmax())],
                              **{f'rank1_{m}': a[i] for i, m in enumerate(A.ALL)}))
-T = pd.DataFrame(rows); T.to_csv('results_review/lr_sensitivity.csv', index=False)
+T = pd.DataFrame(rows); T.to_csv('results_posthoc/lr_sensitivity.csv', index=False)
 pd.set_option('display.width', 220)
 print(T[['lr', 'criteria', 'method', 'point_winner_entropy', 'top_alternative', 'top_rank1_acceptability', 'P_QC']].round(3).to_string(index=False))

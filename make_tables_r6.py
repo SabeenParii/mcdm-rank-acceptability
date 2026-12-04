@@ -9,9 +9,9 @@ hu = lambda x, d=0: Decimal(repr(round(float(x), 9))).quantize(Decimal(1).scaleb
 def rng(v, d=0, pct=True):
     v = [100 * x if pct else x for x in v]; a, b = hu(min(v), d), hu(max(v), d)
     return f'{a}' if a == b else f'{a}--{b}'
-D2 = json.load(open('results_review/review2_extra.json')); X3 = json.load(open('results_review/review3_extra.json'))
-X4 = json.load(open('results_review/review4_extra.json')); X5 = json.load(open('results_review/review5_extra.json'))
-X6 = json.load(open('results_review/review6_extra.json')); S = json.load(open('results/summary.json'))
+D2 = json.load(open('results_posthoc/posthoc_02.json')); X3 = json.load(open('results_posthoc/posthoc_03.json'))
+X4 = json.load(open('results_posthoc/posthoc_04.json')); X5 = json.load(open('results_posthoc/posthoc_05.json'))
+X6 = json.load(open('results_posthoc/posthoc_06.json')); S = json.load(open('results/summary.json'))
 rows = []
 for tag, lab in (('perf', 'Performance only'), ('all', 'Seven criteria')):
     dec = D2[f'decomp_{tag}']
@@ -50,7 +50,7 @@ t = ("\\begin{table}[t]\\centering\\footnotesize\n" + cap + "\n\\begin{tabular}{
 open('jors/tab_decomp.tex', 'w').write(t)
 
 # Table 6
-PL = pd.read_csv('results_review/variance_shares_pooled.csv'); RC = pd.read_csv('results_review/recipe_factor_shares.csv')
+PL = pd.read_csv('results_posthoc/variance_shares_pooled.csv'); RC = pd.read_csv('results_posthoc/recipe_factor_shares.csv')
 f2 = lambda x: f'{hu(x, 2)}'
 out = []
 for tag, lab in (('all', 'Seven criteria'), ('perf', 'Performance only')):

@@ -15,7 +15,7 @@ import json
 import numpy as np
 import pandas as pd
 import analysis as A
-from review4_extra_lib import anova, boot_ci
+from posthoc_04_lib import anova, boot_ci
 
 rng = np.random.default_rng(np.random.SeedSequence(20261207))
 ALL, nQ, BEN, PERF = A.ALL, len(A.QN), A.BENEFIT, A.PERF
@@ -67,11 +67,11 @@ for k_ in (5, 10, 15):
         for k in A.METHODS:
             rows.append(dict(n_splits=k_, rep=rep, method=k, P_QC=p[k] / 1000, rank1_CMLP=a[k] / 1000))
     print('splits', k_, flush=True)
-SP = pd.DataFrame(rows); SP.to_csv('results_review/splits_subsampling.csv', index=False)
+SP = pd.DataFrame(rows); SP.to_csv('results_posthoc/splits_subsampling.csv', index=False)
 summ = SP.groupby(['n_splits', 'method']).agg(P_QC_mean=('P_QC', 'mean'), P_QC_sd=('P_QC', 'std'),
                                               P_QC_p5=('P_QC', lambda x: x.quantile(0.05)), P_QC_p95=('P_QC', lambda x: x.quantile(0.95)),
                                               CMLP_mean=('rank1_CMLP', 'mean'), CMLP_sd=('rank1_CMLP', 'std'))
-summ.to_csv('results_review/splits_subsampling_summary.csv')
+summ.to_csv('results_posthoc/splits_subsampling_summary.csv')
 out['mc_sd_1000_at_0.35'] = float(np.sqrt(0.35 * 0.65 / 1000))
 print(summ.round(3).to_string(), flush=True)
 
@@ -116,7 +116,7 @@ for c in (None, 0.0, 0.05, 0.1, 0.2, 0.3):
     for k in A.METHODS:
         sweep.append(dict(cost_weight='uniform' if c is None else c, method=k, P_QC=p[k] / n,
                           top=ALL[int(acc[k].argmax())], top_rank1=acc[k].max() / n))
-TS = pd.DataFrame(sweep); TS.to_csv('results_review/training_time_cost.csv', index=False)
+TS = pd.DataFrame(sweep); TS.to_csv('results_posthoc/training_time_cost.csv', index=False)
 print(TS.to_string(index=False), flush=True)
-json.dump(out, open('results_review/review5_extra.json', 'w'), indent=1, default=float)
+json.dump(out, open('results_posthoc/posthoc_05.json', 'w'), indent=1, default=float)
 print('done')

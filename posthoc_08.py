@@ -1,7 +1,7 @@
 """Post hoc analyses of 4 December 2026 (not part of the protocol or its amendments).
 1. Standard entropy weights in the main case study: retraining only, weights recomputed in every draw and fixed,
    10,000 crossed-bootstrap draws per criteria set and method.
-2. Recipe factor with replicate ranges: ten replicate designs as in review6_extra.py, item 5 (three learning rates,
+2. Recipe factor with replicate ranges: ten replicate designs as in posthoc_06.py, item 5 (three learning rates,
    200 matrices per rate, 200 uniform weight vectors shared by the rates; plug-in shares). In each replicate the
    plug-in shares of the two-factor design at the protocol learning rate (0.05) are also computed, to separate the
    effect of the estimator from that of the third factor.
@@ -57,8 +57,8 @@ for rep in range(10):
                                  two_factor_retraining=(V1.mean(1).var() / t1) if t1 > 0 else np.nan,
                                  two_factor_weights=(V1.mean(0).var() / t1) if t1 > 0 else np.nan))
     print('rep', rep, flush=True)
-RP = pd.DataFrame(rows); RP.to_csv('results_review/recipe_factor_replicates.csv', index=False)
+RP = pd.DataFrame(rows); RP.to_csv('results_posthoc/recipe_factor_replicates.csv', index=False)
 summ = RP.groupby(['criteria', 'method', 'outcome']).agg(['mean', 'min', 'max']).drop(columns='rep')
-summ.to_csv('results_review/recipe_factor_replicates_summary.csv')
-json.dump(out, open('results_review/review8_extra.json', 'w'), indent=1, default=float)
+summ.to_csv('results_posthoc/recipe_factor_replicates_summary.csv')
+json.dump(out, open('results_posthoc/posthoc_08.json', 'w'), indent=1, default=float)
 print(summ.round(3).to_string())

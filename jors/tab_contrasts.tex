@@ -1,15 +1,15 @@
 \begin{table}[t]\centering\footnotesize
-\caption{Paired contrasts in test AUC. Protocol: crossed bootstrap over splits and seeds. Corrected: resampled $t$-test of \citet{nadeau2003} on the split means (post hoc). Holm correction over the four contrasts applies to the tests of difference; the two one-sided tests of equivalence, which use the 90\% interval (in brackets below each 95\% interval), were not adjusted; every contrast called equivalent is equivalent within $\pm0.005$ and hence within $\pm0.01$. $^{a}$Also equivalent: the 90\% interval lies within $\pm0.005$, so the difference is statistically detectable but practically negligible.}\label{tab:contrasts}
+\caption{Paired contrasts in test AUC. Protocol: crossed bootstrap over splits and seeds. Corrected: resampled $t$-test of \citet{nadeau2003} on the split means (post hoc). Holm correction over the four contrasts applies to the tests of difference; the two one-sided tests of equivalence, which use the 90\% interval (in brackets below each 95\% interval), were not adjusted; Different: Holm $p<0.05$. Equivalent: the 90\% interval lies within the margin of $\pm0.01$; every equivalent contrast is also equivalent within $\pm0.005$. A contrast can be both, when a difference is detectable but practically negligible.}\label{tab:contrasts}
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{lrcccccc}\toprule
- & & \multicolumn{3}{c}{Protocol bootstrap} & \multicolumn{3}{c}{Corrected resampled $t$}\\\cmidrule(lr){3-5}\cmidrule(lr){6-8}
-Contrast & Difference & 95\% (90\%) interval & Holm $p$ & Verdict & 95\% (90\%) interval & Holm $p$ & Verdict\\\midrule
-Q-R3$-$C-MLP & $-$0.0018 & $-$0.0028 to $-$0.0007 & 0.007 & Difference$^{a}$ & $-$0.0043 to 0.0007 & 0.523 & Equivalent\\
- & & \scriptsize ($-$0.0027 to $-$0.0009) & & & \scriptsize ($-$0.0038 to 0.0002) & & \\[1pt]
-Q-R3$-$C-TR & 0.0001 & $-$0.0014 to 0.0023 & 0.851 & Equivalent & $-$0.0026 to 0.0029 & 1.000 & Equivalent\\
- & & \scriptsize ($-$0.0011 to 0.0017) & & & \scriptsize ($-$0.0021 to 0.0024) & & \\[1pt]
-Q-R3$-$Q-R3n & $-$0.0010 & $-$0.0022 to 0.0003 & 0.410 & Equivalent & $-$0.0045 to 0.0025 & 1.000 & Equivalent\\
- & & \scriptsize ($-$0.0020 to 0.0001) & & & \scriptsize ($-$0.0038 to 0.0019) & & \\[1pt]
-Q-A3$-$C-MLP & $-$0.0004 & $-$0.0014 to 0.0005 & 0.692 & Equivalent & $-$0.0026 to 0.0017 & 1.000 & Equivalent\\
- & & \scriptsize ($-$0.0013 to 0.0003) & & & \scriptsize ($-$0.0022 to 0.0013) & & \\[1pt]
+\begin{tabular}{lrcccccccc}\toprule
+ & & \multicolumn{4}{c}{Protocol bootstrap} & \multicolumn{4}{c}{Corrected resampled $t$}\\\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Contrast & Difference & 95\% (90\%) interval & Holm $p$ & Different & Equivalent & 95\% (90\%) interval & Holm $p$ & Different & Equivalent\\\midrule
+Q-R3$-$C-MLP & $-$0.0018 & $-$0.0028 to $-$0.0007 & 0.007 & Yes & Yes & $-$0.0043 to 0.0007 & 0.523 & No & Yes\\
+ & & \scriptsize ($-$0.0027 to $-$0.0009) & & & & \scriptsize ($-$0.0038 to 0.0002) & & & \\[1pt]
+Q-R3$-$C-TR & 0.0001 & $-$0.0014 to 0.0023 & 0.851 & No & Yes & $-$0.0026 to 0.0029 & 1.000 & No & Yes\\
+ & & \scriptsize ($-$0.0011 to 0.0017) & & & & \scriptsize ($-$0.0021 to 0.0024) & & & \\[1pt]
+Q-R3$-$Q-R3n & $-$0.0010 & $-$0.0022 to 0.0003 & 0.410 & No & Yes & $-$0.0045 to 0.0025 & 1.000 & No & Yes\\
+ & & \scriptsize ($-$0.0020 to 0.0001) & & & & \scriptsize ($-$0.0038 to 0.0019) & & & \\[1pt]
+Q-A3$-$C-MLP & $-$0.0004 & $-$0.0014 to 0.0005 & 0.692 & No & Yes & $-$0.0026 to 0.0017 & 1.000 & No & Yes\\
+ & & \scriptsize ($-$0.0013 to 0.0003) & & & & \scriptsize ($-$0.0022 to 0.0013) & & & \\[1pt]
 \bottomrule\end{tabular}\end{table}

@@ -71,7 +71,7 @@ noZZA1 = [i for i, n in enumerate(A.ALL) if n not in ('Q-ZZ', 'Q-A1')]
 for lab, idx in (('without Q-ZZ', noZZ), ('without Q-ZZ and Q-A1', noZZA1)):
     out[f'dominated_{lab}'] = {tag: run(idx, cols, True, 'uniform') for tag, cols in (('all', allc), ('perf', perf))}
 out['unique_seed_instability'] = {tag: run(full, cols, True, 'uniform', mat=matrix_unique) for tag, cols in (('all', allc), ('perf', perf))}
-json.dump(out, open('results_review/review2_extra.json', 'w'), indent=1)
+json.dump(out, open('results_posthoc/posthoc_02.json', 'w'), indent=1)
 for k, v in out.items():
     for kk, vv in v.items():
         print(k, '|', kk, '|', {m: (x['point_winner'], round(x['point_winner_rank1'], 3), x['modal'], round(x['modal_share'], 3),

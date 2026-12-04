@@ -55,7 +55,7 @@ for tag, cols in (('all', allc), ('perf', perf)):
     point = {k: dict(zip(ALL, A.ranks(f(M20[:, cols], w0, BEN[cols])).tolist())) for k, f in A.METHODS.items()}
     out['splits20'][tag] = dict(point=point, entropy_weights=dict(zip([A.CRIT[c] for c in cols], w0.round(4))),
                                 smaa=smaa(R20, fx, cols, lambda g, n=len(cols): g.dirichlet(np.ones(n)), 10000))
-pd.DataFrame(M20, index=ALL, columns=A.CRIT).to_csv('results_review/decision_matrix_20splits.csv')
+pd.DataFrame(M20, index=ALL, columns=A.CRIT).to_csv('results_posthoc/decision_matrix_20splits.csv')
 
 # 2. Cost-weight sweep (10 splits, as in the protocol); within each group uniform Dirichlet
 COST, PERFG = [3, 4], perf
@@ -67,7 +67,7 @@ for c in np.round(np.arange(0, 1.0001, 0.05), 2):
     sweep.append(dict(cost_weight=c, **{f'P2_{k}': v['P2'] for k, v in r.items()},
                       **{f'top_{k}': max(v['rank1'], key=v['rank1'].get) for k, v in r.items()}))
 out['cost_sweep'] = sweep
-pd.DataFrame(sweep).to_csv('results_review/cost_weight_sweep.csv', index=False)
+pd.DataFrame(sweep).to_csv('results_posthoc/cost_weight_sweep.csv', index=False)
 
 # 3. Weight models independent of entropy
 ORDER = [0, 1, 2, 5, 6, 3, 4]          # AUC >= balanced accuracy >= Brier >= robustness >= instability >= parameters >= gates
@@ -160,7 +160,7 @@ for n in (1000, 10000):
                 sh = roc_auc_score(yte, mq.forward(m, P, Xte)[0])
                 mq.zexp = orig
                 shots.append(dict(shots=n, model=m, split=s, seed=k, auc_exact=exact, auc_shots=sh))
-SH = pd.DataFrame(shots); SH.to_csv('results_review/finite_shots.csv', index=False)
+SH = pd.DataFrame(shots); SH.to_csv('results_posthoc/finite_shots.csv', index=False)
 g = SH.groupby(['shots', 'model']).agg(auc_exact=('auc_exact', 'mean'), auc_shots=('auc_shots', 'mean')).reset_index()
 g['drop'] = g.auc_exact - g.auc_shots
 out['finite_shots'] = g.round(5).to_dict('records')
@@ -182,5 +182,5 @@ for _ in range(10000):
 d = np.array(d); est = Aauc[:nQ].mean((1, 2)).max() - Aauc[nQ:].mean((1, 2)).max()
 out['best_vs_best_reselected'] = dict(estimate=float(est), ci95=np.percentile(d, [2.5, 97.5]).tolist(),
                                       ci90=np.percentile(d, [5, 95]).tolist(), mean_draws=float(d.mean()))
-json.dump(out, open('results_review/review3_extra.json', 'w'), indent=1, default=float)
+json.dump(out, open('results_posthoc/posthoc_03.json', 'w'), indent=1, default=float)
 print('done')

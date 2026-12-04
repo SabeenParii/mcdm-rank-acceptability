@@ -19,7 +19,7 @@ import analysis as A
 import mq
 import reanalysis as RA
 
-OUT = 'results_review'
+OUT = 'results_posthoc'
 os.makedirs(OUT, exist_ok=True)
 ALL, QN = A.ALL, A.QN
 nQ = len(QN)
@@ -253,7 +253,7 @@ def main():
                                         modal=names[int(a1.argmax())], modal_share=a1.max() / 10000)
     res['reanalysis_informed'] = re
 
-    json.dump(res, open(f'{OUT}/review_extra.json', 'w'), indent=1, default=float)
+    json.dump(res, open(f'{OUT}/posthoc_01.json', 'w'), indent=1, default=float)
     print(json.dumps(res, indent=1, default=float)[:6000])
     print(C.round(4).to_string())
 

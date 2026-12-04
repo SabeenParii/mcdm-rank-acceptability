@@ -98,7 +98,7 @@ for tag, cols in (('all', allc), ('perf', perf)):
                 row.update(replicates_retraining=rr[:, 0].round(3).tolist(), replicates_weights=rr[:, 1].round(3).tolist(),
                            replicates_interaction=rr[:, 2].round(3).tolist())
             rows.append(row)
-VS = pd.DataFrame(rows); VS.to_csv('results_review/variance_shares_anova.csv', index=False)
+VS = pd.DataFrame(rows); VS.to_csv('results_posthoc/variance_shares_anova.csv', index=False)
 
 # 3. Corrected resampled t-test with both ratios
 Aauc = {m: R['auc'][i] for i, m in enumerate(ALL)}
@@ -123,7 +123,7 @@ for rl in CT.ratio.unique():
     CT.loc[m, 'p_holm'] = adj
 for mg in (0.01, 0.005):
     CT[f'equiv_{mg}'] = (CT.ci90_lo > -mg) & (CT.ci90_hi < mg)
-CT.to_csv('results_review/contrasts_corrected_two_ratios.csv', index=False)
+CT.to_csv('results_posthoc/contrasts_corrected_two_ratios.csv', index=False)
 
 # 4. Saikia et al.: correlated perturbations
 d = pd.read_csv('published/saikia2023_table4.csv'); names = d.model.tolist()
@@ -142,7 +142,7 @@ for rho in (0.0, 0.5, 0.8, 0.95):
     cor[f'rho={rho}'] = dict(published_rank1_stays_rank1=acc[top] / B1, modal=names[int(acc.argmax())])
 out['saikia_correlated'] = cor
 out['mc_error_4000'] = float(np.sqrt(0.25 / 4000))
-json.dump(out, open('results_review/review4_extra.json', 'w'), indent=1, default=float)
+json.dump(out, open('results_posthoc/posthoc_04.json', 'w'), indent=1, default=float)
 pd.set_option('display.width', 250)
 print(json.dumps(out['single_run'], indent=0)[:4000])
 print(VS.round(3).to_string(index=False))
