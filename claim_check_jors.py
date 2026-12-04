@@ -77,6 +77,8 @@ D2p = D2['decomp_perf']['retraining only (entropy weights)']
 fx = [X3['retraining_fixed_entropy']['perf'][m]['rank1'][D2p[m]['point_winner']] for m in M] + [D2p[m]['point_winner_rank1'] for m in M]
 claim('results, conclusions', 'performance criteria: point winner first in 56-64% under retraining (recomputed or fixed entropy weights)', f'{min(fx):.3f}-{max(fx):.3f}',
       'rounds to 56 and 64', round(100*min(fx)) == 56 and round(100*max(fx)) == 64)
+fr = [D2p[m]['point_winner_rank1'] for m in M]
+claim('abstract, conclusions, checklist', 'protocol (entropy weights recomputed): point winner first in 56-63%', f'{min(fr):.3f}-{max(fr):.3f}', 'rounds to 56 and 63', round(100*min(fr)) == 56 and round(100*max(fr)) == 63)
 # fourth review
 X4 = json.load(open('results_review/review4_extra.json'))
 sr = X4['single_run']

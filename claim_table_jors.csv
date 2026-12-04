@@ -13,6 +13,7 @@ contributions,re-analysis of 13 networks,13,13 rows in the published table,True
 "abstract, conclusions","with cost counted, best quantum first in at most 12 percent of draws in every analysis (incl. third review)",max 0.1177 over 74 analyses,max <= 0.12,True
 "abstract, results, conclusions","competitive only if cost weight < 5%: P_QC 41-52% at 0, 9-18% at 0.05, <= 5% from 0.10",0: 0.415-0.522; 0.05: 0.088-0.180; max from 0.10: 0.0495,as stated,True
 "results, conclusions",performance criteria: point winner first in 56-64% under retraining (recomputed or fixed entropy weights),0.561-0.639,rounds to 56 and 64,True
+"abstract, conclusions, checklist",protocol (entropy weights recomputed): point winner first in 56-63%,0.561-0.630,rounds to 56 and 63,True
 "results, discussion, conclusions","single retraining, performance criteria, fixed entropy weights: point winner first in 30-45%",0.3003-0.4465,rounds to 30 and 45,True
 results,"single retraining, performance criteria, fixed entropy weights: a quantum design first in 48-55%",0.4778-0.5528,rounds to 48 and 55,True
 results,"single retraining, seven criteria: C-LR first in 67-73% (uniform) and 99.9-100% (fixed entropy)",0.6696-0.7276; 0.9991-1.0000,as stated,True
