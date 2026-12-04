@@ -5,6 +5,15 @@ authors:
   - family-names: Parii
     given-names: Sabeen
     affiliation: "Wuhan University of Technology"
+    orcid: "https://orcid.org/0000-0002-2272-6115"
+  - family-names: Iqbal
+    given-names: Aasma
+    affiliation: "University of Canberra"
+    orcid: "https://orcid.org/0009-0001-8583-4818"
+  - family-names: Ashraf
+    given-names: Rehan
+    affiliation: "National Textile University"
+    orcid: "https://orcid.org/0000-0002-6627-9820"
 license: MIT
-version: "1.4.0"
-date-released: 2026-12-04
+version: "1.5.0"
+date-released: 2026-12-05

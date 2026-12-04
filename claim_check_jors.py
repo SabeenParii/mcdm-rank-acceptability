@@ -272,6 +272,18 @@ claim('results', 'seven criteria: weights share of the variance of the rank of t
       (h2(min(g('all', m, 'rank_of_point_winner', 'weights') for m in M)), h2(max(g('all', m, 'rank_of_point_winner', 'weights') for m in M))) == (0.55, 0.81))
 claim('status table', 'protocol: entropy-TOPSIS winner stays first, recomputed weights: performance C-MLP 62%, seven C-LR 100%', f"{S['perf|TOPSIS']['P3_point_rank1_stays_rank1']}, {S['all|TOPSIS']['P3_point_rank1_stays_rank1']}", 'rounds as stated',
       round(100 * S['perf|TOPSIS']['P3_point_rank1_stays_rank1']) == 62 and S['all|TOPSIS']['P3_point_rank1_stays_rank1'] == 1.0 and S['perf|TOPSIS']['point_rank1'] == 'C-MLP')
+
+R9 = json.load(open('results_review/review9_extra.json'))
+sb = R9['second_level_bootstrap']['perf']; vl = R9['value_loss_mavt_uniform']; cc = R9['clinical_criterion']
+lo = [sb[m]['sel_conf_p5'] for m in M]; hi = [sb[m]['sel_conf_p95'] for m in M]
+claim('abstract, results, conclusions', 'second-level bootstrap: 90% interval of the selection confidence from 3-5% to 89-98% (performance)', f'{lo} {hi}', 'rounds as stated',
+      (round(100*min(lo)), round(100*max(lo)), round(100*min(hi)), round(100*max(hi))) == (3, 5, 89, 98))
+mn = [vl['perf'][m]['mean'] for m in M]; p95 = [vl['perf'][m]['p95'] for m in M]; w1 = [vl['perf'][m]['near_first_001'] for m in M]
+claim('abstract, results, discussion, checklist', 'value loss: mean 0.002-0.004, 95th percentile 0.011-0.016, within 0.01 in 84-94% of draws', f'{mn} {p95} {w1}', 'rounds as stated',
+      (round(min(mn), 3), round(max(mn), 3), round(min(p95), 3), round(max(p95), 3), round(100*min(w1)), round(100*max(w1))) == (0.002, 0.004, 0.011, 0.016, 84, 94))
+scc = [cc[m]['selection_confidence'] for m in M]
+claim('results, status table', 'clinical criterion: winner C-MLP or Q-A3, selection confidence 52-69%', f'{scc}', 'rounds as stated',
+      (round(100*min(scc)), round(100*max(scc))) == (52, 69) and {cc[m]['point_winner'] for m in M} <= {'C-MLP', 'Q-A3'})
 T = pd.DataFrame(rows)
 T.to_csv('claim_table_jors.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 120)

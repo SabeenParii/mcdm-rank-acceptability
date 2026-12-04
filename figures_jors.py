@@ -48,7 +48,7 @@ for row, tag, ttl in ((0, 'all', '7 criteria'), (1, 'perf', '5 criteria')):
         Bm = d[[f'b_r{r}' for r in range(1, 9)]].values
         a.imshow(Bm, cmap='Greys', vmin=0, vmax=1, aspect='auto')
         for i in range(8):
-            a.add_patch(plt.Rectangle((d.point_rank.iloc[i] - 1.45, i - 0.45), 0.9, 0.9, fill=False, ec='#e67e22', lw=1.6))
+            a.add_patch(plt.Rectangle((d.point_rank.iloc[i] - 1.45, i - 0.45), 0.9, 0.9, fill=False, ec='black', ls='--', lw=1.6))
             for r in range(8):
                 if Bm[i, r] >= 0.15:
                     a.text(r, i, f'{100 * Bm[i, r]:.0f}', ha='center', va='center', fontsize=7.5,
@@ -80,7 +80,7 @@ for a, (tag, ttl) in zip(axs, sets):
                 ys.append(R[f'informed_{tag}'][k][meth]['P2'])
         off = {'TOPSIS': -0.15, 'VIKOR': 0.0, 'PROMETHEE II': 0.15}[meth]   # horizontal jitter so that markers do not hide each other
         a.plot([x + off for x in range(len(wm))], [100 * y for y in ys], marker=mk[meth], label=meth, lw=1, ms=4, mfc='none' if meth == 'VIKOR' else None)
-    a.set_xticks(range(len(wm))); a.set_xticklabels([('\n' if j % 2 else '') + l for j, (_, l) in enumerate(wm)], fontsize=7.5)
+    a.set_xticks(range(len(wm))); a.set_xticklabels([l for _, l in wm], fontsize=7.5, rotation=45, ha='right')
     a.set_title(ttl)
     a.set_ylim(-3, 75)
 axs[0].set_ylabel('$P_{QC}$ (%)')
@@ -132,7 +132,7 @@ for _k, _c in zip(('TOPSIS', 'VIKOR', 'PROMETHEE II'), ('C0', 'C1', 'C2')):   # 
     _axs[0].axhline(50 * _sf[f'P_QC_{_k}'].iloc[0], color=_c, lw=0.7, ls=':')
 for _a in _axs:
     _a.set_xlabel('total weight on the cost criteria')
-_axs[0].set_ylabel('$P_{QC}$ (%)'); _axs[0].set_title('0 to 0.15, steps of 0.01', fontsize=8.5); _axs[1].set_title('0.15 to 1, steps of 0.05', fontsize=8.5)
+_axs[0].set_ylabel('$P_{QC}$ (%)'); _axs[0].set_title('0 to 0.15, steps of 0.01', fontsize=8.5); _axs[1].set_title('0.15 to 1, steps of 0.05\n(y-axis 0 to 6%, enlarged)', fontsize=8.5)
 _axs[1].set_ylim(0, 6); _axs[0].legend(frameon=False, fontsize=7.5)
 _fig.tight_layout()
 _fig.savefig('jors/figures/fig6_cost_sweep.pdf')

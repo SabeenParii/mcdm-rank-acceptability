@@ -21,6 +21,8 @@
 \node[box=2.9cm, right=of data] (crit) {{\bfseries 7 criteria}\\Per run: AUC, balanced accuracy, Brier score, robustness\\Per split: instability (SD over seeds)\\Fixed: parameters, two-qubit gates};
 \node[box=1.55cm, right=of crit] (dm) {{\bfseries Decision matrix}\\means over the drawn runs};
 
+\node[box=5.8cm, below=0.45cm of crit] (pima) {{\bfseries Second application} (post hoc): Pima diabetes data, 8 classical models $\times$ 10 splits $\times$ 3 seeds = 240 runs, 5 criteria including two run times};
+
 % Step II
 \node[box, right=0.75cm of dm] (smaa) {{\bfseries SMAA} (protocol)\\crossed bootstrap over splits $\times$ seeds, 10{,}000 draws, uniform weights};
 \node[box, above=0.32cm of smaa] (point) {{\bfseries Point ranking} (protocol)\\entropy weights;\\TOPSIS, VIKOR, PROMETHEE II};
@@ -40,10 +42,11 @@
 \draw[arr] (smaa.east) -- (out.west);
 \draw[arr] (sens.east) -- ++(0.32,0) |- ([yshift=-4mm]out.west);
 \draw[arr] (pub) -- (reana);
+\draw[arr] (pima.east) -| (dm.south);
 \draw[arr] (reana.east) -- ++(0.5,0) -| (out.south);
 
 \begin{scope}[on background layer]
-  \node[stage, fit=(data)(crit)(dm), label={[hd]above:Step I: repeated training}] {};
+  \node[stage, fit=(data)(crit)(dm)(pima), label={[hd]above:Step I: repeated training}] {};
   \node[stage, fit=(point)(smaa)(sens)(reana)(out), label={[hd]above:Step II: ranking and sensitivity}] {};
 \end{scope}
 \end{tikzpicture}

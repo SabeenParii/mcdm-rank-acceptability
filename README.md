@@ -39,6 +39,7 @@ The git history records the order of the work. Commit times are set by the autho
 | `review7_nb.py`, `make_tables_r7.py` | Post hoc: between-split deviations inflated by the Nadeau-Bengio factor for a mean over ten splits, sqrt(1 + 10 x 171/398) = 2.30, which replaces the single-split factor 1.20 of `review6_extra.py`, item 4; Table 5 of the manuscript |
 | `posthoc_pima_plan.txt`, `pima_runs.py`, `pima_analysis.py`, `make_tab_pima.py`, `data_pima/`, `results_pima/` | Post hoc second application: eight scikit-learn classifiers on the Pima Indians Diabetes data (10 splits x 3 seeds, 240 runs), plan committed before the runs; Section 4.5, Table 7 and supplementary Section S4. The CSV is a public copy (jbrownlee/Datasets), SHA-256 in the plan |
 | `review8_extra.py`, `make_tables_r9.py` | Post hoc: standard entropy weights and ten replicates of the recipe factor (`results_review/review8_extra.json`, `recipe_factor_replicates*.csv`); Table 6 |
+| `review9_extra.py` | Post hoc (5 December 2026): second-level bootstrap of the acceptability indices, value loss of the point winner in MAVT units, sensitivity at 95% specificity as a criterion (`results_review/review9_extra.json`); Supplementary Table S11 |
 | `make_supp_jors.py` | Tables S1 to S5 and Section S2 of the supplementary material |
 | `results*/` | Outputs of the scripts above |
 | `figures_jors.py`, `figures_jors/` | Figures of the manuscript |
@@ -69,6 +70,7 @@ python pima_runs.py              # results_pima/pima_runs.csv (minutes on a CPU)
 python pima_analysis.py          # results_pima/pima_analysis.json
 python make_tab_pima.py          # jors/tab_pima.tex
 python review8_extra.py          # results_review/review8_extra.json and recipe_factor_replicates*.csv
+python review9_extra.py          # results_review/review9_extra.json
 python make_tables_r9.py         # Tables 5 and 6 of the final article
 python make_supp_jors.py         # base supplementary tables; jors/supp_body.tex holds the final, edited version
 python figures_jors.py
@@ -77,7 +79,7 @@ python claim_check_jors.py       # prints ALL CLAIMS HOLD
 
 The breast cancer data are public and are loaded from scikit-learn. The public Pima Indians Diabetes data are included in `data_pima/` for the second application.
 
-Version 1.4.0 matches the submitted article.
+Version 1.5.0 matches the submitted article.
 
 ## Licence
 

@@ -276,8 +276,10 @@ Weights & 0.38 & 0.77 & 0.09 & 4 of 20\\
 
 MAVT used linear value functions between fixed reference levels, clipped to $[0,1]$: AUC 0.90 (worst) to 1.00 (best), balanced accuracy 0.80 to 1.00, Brier score 0.15 to 0, parameters 60 to 0, two-qubit gates 30 to 0, robustness drop 0.03 to 0 and instability 0.03 to 0. The PROMETHEE II threshold, the range of a criterion over the alternatives, was recomputed from the resampled matrix in every draw; a criterion with zero range contributed no preference. In VIKOR, a criterion whose best and worst values coincided was given a range of one, so it contributed zero; when $S^-=S^*$ or $R^-=R^*$ the corresponding term of $Q_i$ was zero. Q-ZZ uses a ring of four qubits for both the $ZZ$ interactions and the CNOT gates of its two variational layers; each $ZZ$ interaction is a CNOT, a $z$ rotation and a CNOT, so the circuit has $2\times4\times2=16$ CNOT gates in the feature map and $2\times4=8$ in the variational layers.
 
+\paragraph{Variance shares.} We used the analysis-of-variance estimator of a crossed random-effects design, with negative variance estimates set to zero; the remainder of the variance is the interaction. Each design crossed 200 resampled matrices with 200 uniform weight vectors and was repeated 20 times. The training recipe entered as a third factor with the learning rates 0.01, 0.05 and 0.1, with 200 resampled matrices per rate and 200 weight vectors shared by the rates, in ten replicate designs with the plug-in estimator. The rates are fixed levels, so the recipe share describes this grid only.
+
 \clearpage\section*{S3. Checks of the resampling and of the accuracy comparisons (post hoc)}
-\paragraph{Seeds.} The seed main effect explained at most 0.8\% of the variance of test AUC for every alternative, against 51--98\% for the split (Table~S1). Resampling seeds within splits, which relaxes the assumption that a seed has a common effect across splits, moved the protocol indices by at most four percentage points (Table~5 of the main text). In a draw, the instability is computed from the drawn seeds, which may repeat; a sensitivity analysis with distinct seeds only is listed in Table~S5.
+\paragraph{Seeds.} The seed main effect explained at most 0.8\% of the variance of test AUC for every alternative, against 51--98\% for the split (Table~S1). Resampling seeds within splits, which relaxes the assumption that a seed has a common effect across splits, moved the protocol indices by at most four percentage points (Table~S10). In a draw, the instability is computed from the drawn seeds, which may repeat; a sensitivity analysis with distinct seeds only is listed in Table~S5.
 
 \paragraph{Overlapping splits.} With the between-split deviations inflated by $\sqrt{1+10\times171/398}\approx2.30$, the correction of Nadeau and Bengio (2003) for a mean over ten overlapping splits, the point winner of the performance criteria stayed first in 41--46\% of draws and $P_{QC}$ was 47--56\%, against 50--54\% and 42--52\% in the protocol. With seven criteria the values were 72--78\% and 5--8\%. No winner changed.
 
@@ -288,7 +290,7 @@ MAVT used linear value functions between fixed reference levels, clipped to $[0,
 \paragraph{Further results.} The confidence factors of the central weights were 0.87--1.00 for C-LR and C-MLP and at most 0.56 for every quantum design (Table~S4). With seven criteria, the interaction had the largest share of the variance of the $P_{QC}$ indicator, 0.63--0.70, so a quantum design ranked first only when the resampled matrix and the weights both favoured it. With the performance criteria, retraining had the largest share of the variance of the rank of the point winner under TOPSIS (0.55).
 
 \clearpage\section*{S4. Second application (post hoc)}
-The plan (\texttt{posthoc\_pima\_plan.txt}) was committed before any run. The data file is a public copy of the Pima Indians diabetes data (Smith et al., 1988; SHA-256 6bfe5d0f379d17a0\ldots, stored with the results). Zero values of glucose, blood pressure, skin thickness, insulin and body mass index were treated as missing and replaced by the training-set median, and all features were standardised with training-set statistics. The models used scikit-learn 1.9.1 with default settings except: LR $C=1$; KNN $k=15$; DT maximum depth 4; RF 300 trees; SVM RBF kernel with Platt probabilities; MLP one hidden layer of 16 units. Times were measured on one processor core. Random numbers for the analysis came from \texttt{SeedSequence}(20261204).
+The plan (\texttt{posthoc\_pima\_plan.txt}) was committed before any run. The eight models were logistic regression (LR), naive Bayes (NB), $k$-nearest neighbours (KNN), a decision tree (DT), a random forest (RF), gradient boosting (GB), a support vector machine (SVM) and a small neural network (MLP). The data file is a public copy of the Pima Indians diabetes data (Smith et al., 1988; SHA-256 6bfe5d0f379d17a0\ldots, stored with the results). Zero values of glucose, blood pressure, skin thickness, insulin and body mass index were treated as missing and replaced by the training-set median, and all features were standardised with training-set statistics. The models used scikit-learn 1.9.1 with default settings except: LR $C=1$; KNN $k=15$; DT maximum depth 4; RF 300 trees; SVM RBF kernel with Platt probabilities; MLP one hidden layer of 16 units. Times were measured on one processor core. Random numbers for the analysis came from \texttt{SeedSequence}(20261204).
 
 \begin{table}[h]\centering\footnotesize
 \caption{Decision matrix of the second application: means over 30 runs (ten splits $\times$ three seeds), standard deviations over runs in brackets. Prediction time in milliseconds per 1,000 cases; training time in seconds.}\label{stab:pima}
@@ -306,4 +308,48 @@ MLP & 0.822 (0.020) & 0.710 (0.022) & 0.169 (0.013) & 0.3564 (0.1090) & 1.11 (0.
 
 \clearpage\section*{S5. Re-analysis of the published ranking}
 
+\begin{center}
+\includegraphics[width=0.85\linewidth]{figures/fig5_reanalysis.pdf}
+\parbox{0.9\linewidth}{\small\textbf{Figure S1.} Rank-1 acceptability of the published winner, ResUNet, and the runner-up, U-Net, in the re-analysis of Saikia et al. (2023). The remaining share belongs to the other 11 networks, mainly RAUNet under uniform weights. Vector and sum refer to the normalisation of TOPSIS.}
+\end{center}
+
+
 The perturbations of the main text are independent between criteria and networks, because the published table gives no basis for their dependence. With Dirichlet weights centred on the standard entropy weights, ResUNet stayed first in 90\%, 99\%, 100\% and 100\% of draws for $\alpha=10$, 30, 100 and 1,000 (column sums). All networks were tested on the same 20 images, so their errors are likely to be positively correlated. With a common correlation $\rho$ between networks, criterion by criterion, ResUNet stayed first in 84.9\% (column sums) and 27.9\% (vector) for $\rho=0.0$; 94.8\% (column sums) and 25.3\% (vector) for $\rho=0.5$; 98.8\% (column sums) and 20.9\% (vector) for $\rho=0.8$; 99.8\% (column sums) and 13.3\% (vector) for $\rho=0.95$. Independent perturbations therefore understate its stability under the computation that reproduced the published order. F-measure and Dice were identical in every row of the published table, so uniform weights give their common value twice the expected weight; merging them left ResUNet first in at most 2\% of draws.
+
+
+\clearpage\section*{S6. Uncertainty of the indices, value loss and a clinical criterion (post hoc)}
+The analyses of this section followed a plan written on 5 December 2026, after all earlier results were known (\texttt{review9\_extra.py}; random numbers from \texttt{SeedSequence}(20261206)). The second-level bootstrap drew 200 outer resamples of the ten splits and three seeds; within each, 1,000 inner draws followed the protocol. Because the outer resample repeats splits, the inner draws see fewer distinct splits, so the intervals are a rough guide. The value loss uses the MAVT reference levels of Section S2 and the uniform weights of each draw (10,000 draws). The clinical criterion is the sensitivity at 95\% specificity, with the threshold set at the 95th percentile of the scores of the benign test cases of each run; it replaces the balanced accuracy in the performance set (4,000 draws).
+
+\begin{table}[h]\centering\footnotesize
+\caption{Rows moved from Table~5 of the main text (post hoc). Columns as there. Rows with standard entropy weights use the standard form of Eq.~(5) of the main text with $y_{ij}=x_{ij}$; their point winner is that of the standard-form point ranking (C-MLP with the performance criteria, C-LR with seven).}\label{stab:moved}
+\begin{tabular}{@{}p{3.6cm}p{6.2cm}ccc@{}}\toprule
+Block & Analysis & Point winner first (\%) & AUC near-first (\%) & $P_{QC}$ (\%)\\\midrule
+Performance only, mean of 30 runs & Both, seeds nested within splits$^\dagger$ & 48--56 & -- & 41--50\\
+Performance only, mean of 30 runs & Both, between-split deviations $\times2.30$$^\dagger$ & 41--46 & -- & 47--56\\
+Performance only, mean of 30 runs & Retraining only, standard entropy weights recomputed$^\dagger$ & 72--79 & -- & --\\
+Performance only, mean of 30 runs & Retraining only, standard entropy weights fixed$^\dagger$ & 73--79 & -- & 19--20\\
+Seven criteria, mean of 30 runs & Both, seeds nested within splits$^\dagger$ & 75--83 & -- & 1--2\\
+Seven criteria, mean of 30 runs & Both, between-split deviations $\times2.30$$^\dagger$ & 72--78 & -- & 5--8\\
+Seven criteria, mean of 30 runs & Retraining only, standard entropy weights recomputed$^\dagger$ & 91--100 & -- & --\\
+Seven criteria, mean of 30 runs & Retraining only, standard entropy weights fixed$^\dagger$ & 82--99 & -- & 0--4\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[h]\centering\footnotesize
+\caption{Uncertainty of the indices, value loss and a clinical criterion (post hoc). Selection confidence: entropy weights recomputed in each draw, as in the protocol. Interval: 5th to 95th percentile over 200 outer resamples. Value loss: MAVT value of the best alternative minus that of the point winner, scale 0 to 1.}\label{stab:r9}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}\toprule
+Analysis & Quantity & TOPSIS & VIKOR & PROMETHEE II\\\midrule
+\multicolumn{5}{@{}l}{\textit{Performance criteria; point winner C-MLP, Q-A3, C-MLP}}\\
+Second-level bootstrap & Selection confidence, median (interval) & 48 (3--89)\% & 60 (5--96)\% & 48 (4--98)\%\\
+ & $P_{QC}$, uniform weights, interval & 18--76\% & 20--91\% & 13--91\%\\
+Value loss & Mean; 95th percentile & 0.002; 0.011 & 0.004; 0.016 & 0.002; 0.011\\
+ & Share of draws with loss $\le0.005$; $\le0.01$ & 83\%; 94\% & 64\%; 84\% & 83\%; 94\%\\
+\multicolumn{5}{@{}l}{\textit{Seven criteria; point winner C-LR}}\\
+Second-level bootstrap & Selection confidence, interval & 99.9--100\% & 99.9--100\% & 100\%\\
+ & $P_{QC}$, uniform weights, interval & 1.5--20\% & 0.3--10\% & 0.3--11\%\\
+Value loss & Mean; 95th percentile & 0.002; 0.016 & 0.002; 0.016 & 0.002; 0.016\\
+\multicolumn{5}{@{}l}{\textit{Sensitivity at 95\% specificity in place of balanced accuracy}}\\
+Clinical criterion & Point winner & C-MLP & Q-A3 & Q-A3\\
+ & Selection confidence & 61\% & 69\% & 52\%\\
+ & $P_{QC}$, uniform weights & 43\% & 62\% & 57\%\\
+\bottomrule\end{tabular}\end{table}
