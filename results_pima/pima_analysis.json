@@ -1,0 +1,452 @@
+{
+ "decision_matrix": {
+  "LR": {
+   "auc": 0.828519,
+   "bacc": 0.706716,
+   "brier": 0.161883,
+   "train_s": 0.003894,
+   "pred_ms_per_1000": 0.802065
+  },
+  "NB": {
+   "auc": 0.809753,
+   "bacc": 0.708543,
+   "brier": 0.190429,
+   "train_s": 0.000879,
+   "pred_ms_per_1000": 1.23768
+  },
+  "KNN": {
+   "auc": 0.823658,
+   "bacc": 0.703519,
+   "brier": 0.162205,
+   "train_s": 0.000776,
+   "pred_ms_per_1000": 10.315842
+  },
+  "DT": {
+   "auc": 0.78544,
+   "bacc": 0.711074,
+   "brier": 0.179681,
+   "train_s": 0.001535,
+   "pred_ms_per_1000": 0.646138
+  },
+  "RF": {
+   "auc": 0.823918,
+   "bacc": 0.721498,
+   "brier": 0.161911,
+   "train_s": 0.358879,
+   "pred_ms_per_1000": 87.842178
+  },
+  "GB": {
+   "auc": 0.806807,
+   "bacc": 0.70358,
+   "brier": 0.191254,
+   "train_s": 0.071705,
+   "pred_ms_per_1000": 10.45329
+  },
+  "SVM": {
+   "auc": 0.823705,
+   "bacc": 0.703029,
+   "brier": 0.165277,
+   "train_s": 0.025518,
+   "pred_ms_per_1000": 11.225323
+  },
+  "MLP": {
+   "auc": 0.821811,
+   "bacc": 0.70958,
+   "brier": 0.169487,
+   "train_s": 0.356358,
+   "pred_ms_per_1000": 1.112949
+  }
+ },
+ "sd_over_runs": {
+  "LR": {
+   "auc": 0.019708,
+   "bacc": 0.013823,
+   "brier": 0.009654,
+   "train_s": 0.010802,
+   "pred_ms_per_1000": 0.140168
+  },
+  "NB": {
+   "auc": 0.021298,
+   "bacc": 0.012387,
+   "brier": 0.015184,
+   "train_s": 0.000771,
+   "pred_ms_per_1000": 0.348605
+  },
+  "KNN": {
+   "auc": 0.023639,
+   "bacc": 0.020702,
+   "brier": 0.00929,
+   "train_s": 0.000145,
+   "pred_ms_per_1000": 0.880544
+  },
+  "DT": {
+   "auc": 0.023093,
+   "bacc": 0.037784,
+   "brier": 0.016462,
+   "train_s": 0.000112,
+   "pred_ms_per_1000": 0.074234
+  },
+  "RF": {
+   "auc": 0.023602,
+   "bacc": 0.017162,
+   "brier": 0.010962,
+   "train_s": 0.02596,
+   "pred_ms_per_1000": 14.825649
+  },
+  "GB": {
+   "auc": 0.024733,
+   "bacc": 0.029982,
+   "brier": 0.018773,
+   "train_s": 0.007308,
+   "pred_ms_per_1000": 3.300074
+  },
+  "SVM": {
+   "auc": 0.017588,
+   "bacc": 0.015722,
+   "brier": 0.009157,
+   "train_s": 0.004845,
+   "pred_ms_per_1000": 3.163955
+  },
+  "MLP": {
+   "auc": 0.020388,
+   "bacc": 0.021956,
+   "brier": 0.012594,
+   "train_s": 0.108984,
+   "pred_ms_per_1000": 0.477539
+  }
+ },
+ "perf": {
+  "entropy_weights": {
+   "auc": 0.0545,
+   "bacc": 0.013,
+   "brier": 0.9325
+  },
+  "TOPSIS": {
+   "point_winner": "LR",
+   "point_ranks": {
+    "LR": 1,
+    "NB": 7,
+    "KNN": 3,
+    "DT": 6,
+    "RF": 2,
+    "GB": 8,
+    "SVM": 4,
+    "MLP": 5
+   },
+   "a_retraining_entropy": {
+    "LR": 0.3452,
+    "NB": 0.0,
+    "KNN": 0.3492,
+    "DT": 0.0,
+    "RF": 0.3055,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.0
+   },
+   "b_retraining_uniform": {
+    "LR": 0.206,
+    "NB": 0.0,
+    "KNN": 0.1265,
+    "DT": 0.0032,
+    "RF": 0.648,
+    "GB": 0.0,
+    "SVM": 0.0052,
+    "MLP": 0.011
+   },
+   "c_weights_only": {
+    "LR": 0.2218,
+    "NB": 0.0,
+    "KNN": 0.0,
+    "DT": 0.0,
+    "RF": 0.7782,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.0
+   },
+   "d_single_retraining": {
+    "LR": 0.2365,
+    "NB": 0.0,
+    "KNN": 0.2575,
+    "DT": 0.0412,
+    "RF": 0.2462,
+    "GB": 0.0005,
+    "SVM": 0.1238,
+    "MLP": 0.0942
+   }
+  },
+  "VIKOR": {
+   "point_winner": "RF",
+   "point_ranks": {
+    "LR": 2,
+    "NB": 7,
+    "KNN": 3,
+    "DT": 6,
+    "RF": 1,
+    "GB": 8,
+    "SVM": 4,
+    "MLP": 5
+   },
+   "a_retraining_entropy": {
+    "LR": 0.3378,
+    "NB": 0.0,
+    "KNN": 0.2818,
+    "DT": 0.0,
+    "RF": 0.3802,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.0002
+   },
+   "b_retraining_uniform": {
+    "LR": 0.127,
+    "NB": 0.0,
+    "KNN": 0.0492,
+    "DT": 0.0095,
+    "RF": 0.7772,
+    "GB": 0.0,
+    "SVM": 0.007,
+    "MLP": 0.03
+   },
+   "c_weights_only": {
+    "LR": 0.1172,
+    "NB": 0.0,
+    "KNN": 0.0,
+    "DT": 0.0,
+    "RF": 0.8828,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.0
+   },
+   "d_single_retraining": {
+    "LR": 0.2262,
+    "NB": 0.0,
+    "KNN": 0.246,
+    "DT": 0.0488,
+    "RF": 0.2618,
+    "GB": 0.0002,
+    "SVM": 0.1092,
+    "MLP": 0.1078
+   }
+  },
+  "PROMETHEE II": {
+   "point_winner": "RF",
+   "point_ranks": {
+    "LR": 2,
+    "NB": 7,
+    "KNN": 3,
+    "DT": 6,
+    "RF": 1,
+    "GB": 8,
+    "SVM": 4,
+    "MLP": 5
+   },
+   "a_retraining_entropy": {
+    "LR": 0.3602,
+    "NB": 0.0,
+    "KNN": 0.278,
+    "DT": 0.0,
+    "RF": 0.3612,
+    "GB": 0.0,
+    "SVM": 0.0002,
+    "MLP": 0.0002
+   },
+   "b_retraining_uniform": {
+    "LR": 0.141,
+    "NB": 0.0,
+    "KNN": 0.0545,
+    "DT": 0.0068,
+    "RF": 0.7785,
+    "GB": 0.0,
+    "SVM": 0.0035,
+    "MLP": 0.0158
+   },
+   "c_weights_only": {
+    "LR": 0.1225,
+    "NB": 0.0,
+    "KNN": 0.0,
+    "DT": 0.0,
+    "RF": 0.8775,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.0
+   },
+   "d_single_retraining": {
+    "LR": 0.2392,
+    "NB": 0.0,
+    "KNN": 0.2537,
+    "DT": 0.044,
+    "RF": 0.2462,
+    "GB": 0.0005,
+    "SVM": 0.1118,
+    "MLP": 0.1045
+   }
+  }
+ },
+ "all": {
+  "entropy_weights": {
+   "auc": 0.0001,
+   "bacc": 0.0,
+   "brier": 0.0011,
+   "train_s": 0.4821,
+   "pred_ms_per_1000": 0.5167
+  },
+  "TOPSIS": {
+   "point_winner": "DT",
+   "point_ranks": {
+    "LR": 2,
+    "NB": 3,
+    "KNN": 4,
+    "DT": 1,
+    "RF": 8,
+    "GB": 6,
+    "SVM": 5,
+    "MLP": 7
+   },
+   "a_retraining_entropy": {
+    "LR": 0.0,
+    "NB": 0.0,
+    "KNN": 0.0,
+    "DT": 1.0,
+    "RF": 0.0,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.0
+   },
+   "b_retraining_uniform": {
+    "LR": 0.8562,
+    "NB": 0.0285,
+    "KNN": 0.0475,
+    "DT": 0.0655,
+    "RF": 0.0,
+    "GB": 0.0,
+    "SVM": 0.0008,
+    "MLP": 0.0015
+   },
+   "c_weights_only": {
+    "LR": 0.8642,
+    "NB": 0.0225,
+    "KNN": 0.0318,
+    "DT": 0.0802,
+    "RF": 0.0005,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.0008
+   },
+   "d_single_retraining": {
+    "LR": 0.042,
+    "NB": 0.0042,
+    "KNN": 0.0,
+    "DT": 0.9538,
+    "RF": 0.0,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.0
+   }
+  },
+  "VIKOR": {
+   "point_winner": "DT",
+   "point_ranks": {
+    "LR": 3,
+    "NB": 2,
+    "KNN": 4,
+    "DT": 1,
+    "RF": 8,
+    "GB": 6,
+    "SVM": 5,
+    "MLP": 7
+   },
+   "a_retraining_entropy": {
+    "LR": 0.0,
+    "NB": 0.0,
+    "KNN": 0.0,
+    "DT": 1.0,
+    "RF": 0.0,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.0
+   },
+   "b_retraining_uniform": {
+    "LR": 0.5367,
+    "NB": 0.028,
+    "KNN": 0.1272,
+    "DT": 0.082,
+    "RF": 0.1215,
+    "GB": 0.0088,
+    "SVM": 0.0408,
+    "MLP": 0.055
+   },
+   "c_weights_only": {
+    "LR": 0.652,
+    "NB": 0.0008,
+    "KNN": 0.0,
+    "DT": 0.1045,
+    "RF": 0.217,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.0258
+   },
+   "d_single_retraining": {
+    "LR": 0.1265,
+    "NB": 0.007,
+    "KNN": 0.0,
+    "DT": 0.8665,
+    "RF": 0.0,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.0
+   }
+  },
+  "PROMETHEE II": {
+   "point_winner": "DT",
+   "point_ranks": {
+    "LR": 3,
+    "NB": 2,
+    "KNN": 4,
+    "DT": 1,
+    "RF": 8,
+    "GB": 6,
+    "SVM": 5,
+    "MLP": 7
+   },
+   "a_retraining_entropy": {
+    "LR": 0.0042,
+    "NB": 0.0,
+    "KNN": 0.0,
+    "DT": 0.9958,
+    "RF": 0.0,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.0
+   },
+   "b_retraining_uniform": {
+    "LR": 0.6405,
+    "NB": 0.014,
+    "KNN": 0.1398,
+    "DT": 0.0712,
+    "RF": 0.092,
+    "GB": 0.0042,
+    "SVM": 0.014,
+    "MLP": 0.0242
+   },
+   "c_weights_only": {
+    "LR": 0.8035,
+    "NB": 0.0,
+    "KNN": 0.0002,
+    "DT": 0.027,
+    "RF": 0.1672,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.002
+   },
+   "d_single_retraining": {
+    "LR": 0.2037,
+    "NB": 0.006,
+    "KNN": 0.0,
+    "DT": 0.7902,
+    "RF": 0.0,
+    "GB": 0.0,
+    "SVM": 0.0,
+    "MLP": 0.0
+   }
+  }
+ }
+}

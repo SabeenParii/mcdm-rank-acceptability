@@ -196,8 +196,9 @@ claim('results', 'pooled: weights share TOPSIS 0.55 (0.38-0.78), PROMETHEE 0.78,
       and h2(g('perf','TOPSIS','rank_of_point_winner','retraining')) == 0.55
       and all(g('all', m, 'rank_of_point_winner', 'weights') > max(g('all', m, 'rank_of_point_winner', 'retraining'), g('all', m, 'rank_of_point_winner', 'interaction')) for m in M))
 RCx = pd.read_csv('results_review/recipe_factor_shares.csv'); rr_ = lambda t: RCx[(RCx.criteria == t) & (RCx.outcome == 'rank_of_point_winner')].recipe
-claim('discussion', 'recipe share of rank of point winner: 0.17-0.30 (performance), 0.30-0.44 (seven)', f"{rr_('perf').min():.3f}-{rr_('perf').max():.3f}; {rr_('all').min():.3f}-{rr_('all').max():.3f}",
-      'rounded half up', (h2(rr_('perf').min()), h2(rr_('perf').max())) == (0.17, 0.30) and (h2(rr_('all').min()), h2(rr_('all').max())) == (0.30, 0.44))
+RPx = pd.read_csv('results_review/recipe_factor_replicates.csv').groupby(['criteria', 'method', 'outcome']).recipe.mean().reset_index(); rr_ = lambda t: RPx[(RPx.criteria == t) & (RPx.outcome == 'rank_of_point_winner')].recipe
+claim('discussion, table status', 'recipe share of rank of point winner, means over ten designs: 0.18-0.29 (performance), 0.32-0.49 (seven)', f"{rr_('perf').min():.3f}-{rr_('perf').max():.3f}; {rr_('all').min():.3f}-{rr_('all').max():.3f}",
+      'rounded half up', (h2(rr_('perf').min()), h2(rr_('perf').max())) == (0.18, 0.29) and (h2(rr_('all').min()), h2(rr_('all').max())) == (0.32, 0.49))
 nfs = X6['near_first_single']['perf']['entropy_fixed']
 claim('results', 'one retraining, performance criteria, fixed entropy weights: near-first 99-100%', str([v['near_first'] for v in nfs.values()]), 'rounds to 99-100', round(100 * min(v['near_first'] for v in nfs.values())) == 99)
 RA = json.load(open('results_reanalysis/reanalysis_summary.json'))['R1']; rs = RA['rank_std']
@@ -240,6 +241,35 @@ claim('methods', 'planning: corrected SE of Q-A3 - C-MLP 0.00096 with ten splits
 _sa = Sx
 claim('results', 'seven criteria P_QC 1.8-3.5%', str([Sx[f'all|{m}']['P2_best_quantum_above_best_classical'] for m in M]), 'rounds to 1.8 and 3.5',
       (round(100 * min(Sx[f'all|{m}']['P2_best_quantum_above_best_classical'] for m in M), 1), round(100 * max(Sx[f'all|{m}']['P2_best_quantum_above_best_classical'] for m in M), 1)) == (1.8, 3.5))
+# ---- additions of 4 December 2026 (r9)
+X8 = json.load(open('results_review/review8_extra.json'))['standard_entropy']
+se = lambda t, k: [X8[t][m][k] for m in M]
+claim('results, table 5, status', 'standard entropy: performance C-MLP selection confidence 72-79%, weight 0.85 on instability; seven C-LR 82-100%, 0.46 on gate count',
+      f"perf {se('perf','first_recomputed')} {se('perf','first_fixed')}; all {se('all','first_recomputed')} {se('all','first_fixed')}; w {X8['perf']['weights']['instab']}, {X8['all']['weights']['twoq']}", 'rounds as stated',
+      all(X8['perf'][m]['point_winner'] == 'C-MLP' and X8['all'][m]['point_winner'] == 'C-LR' for m in M)
+      and (round(100 * min(se('perf','first_recomputed') + se('perf','first_fixed'))), round(100 * max(se('perf','first_recomputed') + se('perf','first_fixed')))) == (72, 79)
+      and (round(100 * min(se('all','first_recomputed') + se('all','first_fixed'))), round(100 * max(se('all','first_recomputed') + se('all','first_fixed')))) == (82, 100)
+      and round(X8['perf']['weights']['instab'], 2) == 0.85 and round(X8['all']['weights']['twoq'], 2) == 0.46)
+FSx = pd.read_csv('results_review/cost_sweep_fine.csv')
+hv = {m: float(FSx.cost_weight[(FSx[f'P_QC_{m}'] < FSx[f'P_QC_{m}'].iloc[0] / 2).idxmax()]) for m in M}
+claim('results, checklist, status', 'P_QC below half its value without cost once cost weight is 3% (TOPSIS) and 4% (VIKOR, PROMETHEE II)', str(hv), 'first grid point below half',
+      hv == {'TOPSIS': 0.03, 'VIKOR': 0.04, 'PROMETHEE II': 0.04})
+PA = json.load(open('results_pima/pima_analysis.json'))
+pw = {m: PA['perf'][m]['point_winner'] for m in M}
+sc = [PA['perf'][m]['a_retraining_entropy'][pw[m]] for m in M]; sr = [PA['perf'][m]['d_single_retraining'][pw[m]] for m in M]
+aucs = {k: v['auc'] for k, v in PA['decision_matrix'].items()}
+uw = [max(PA['all'][m]['b_retraining_uniform'].values()) for m in M]
+claim('abstract, results, conclusions, statement, checklist, status', 'Pima: AUC 0.785 (DT) to 0.829 (LR); performance winner LR/RF/RF, selection confidence 35-38%, single retraining 24-26%; Brier weight 0.93; with times DT first in all draws, time weights > 0.99, LR most frequent under uniform 54-86%',
+      f"{aucs}; {pw}; {sc}; {sr}; {PA['perf']['entropy_weights']}; {PA['all']['entropy_weights']}; {uw}", 'rounds as stated',
+      min(aucs, key=aucs.get) == 'DT' and max(aucs, key=aucs.get) == 'LR' and (round(min(aucs.values()), 3), round(max(aucs.values()), 3)) == (0.785, 0.829)
+      and pw == {'TOPSIS': 'LR', 'VIKOR': 'RF', 'PROMETHEE II': 'RF'} and (round(100 * min(sc)), round(100 * max(sc))) == (35, 38) and (round(100 * min(sr)), round(100 * max(sr))) == (24, 26)
+      and round(PA['perf']['entropy_weights']['brier'], 2) == 0.93 and PA['all']['entropy_weights']['train_s'] + PA['all']['entropy_weights']['pred_ms_per_1000'] > 0.99
+      and all(PA['all'][m]['point_winner'] == 'DT' and PA['all'][m]['a_retraining_entropy']['DT'] >= 0.995 for m in M)
+      and all(max(PA['all'][m]['b_retraining_uniform'], key=PA['all'][m]['b_retraining_uniform'].get) == 'LR' for m in M) and (round(100 * min(uw)), round(100 * max(uw))) == (54, 86))
+claim('results', 'seven criteria: weights share of the variance of the rank of the point winner 0.55-0.81', str([round(g('all', m, 'rank_of_point_winner', 'weights'), 3) for m in M]), 'rounded half up',
+      (h2(min(g('all', m, 'rank_of_point_winner', 'weights') for m in M)), h2(max(g('all', m, 'rank_of_point_winner', 'weights') for m in M))) == (0.55, 0.81))
+claim('status table', 'protocol: entropy-TOPSIS winner stays first, recomputed weights: performance C-MLP 62%, seven C-LR 100%', f"{S['perf|TOPSIS']['P3_point_rank1_stays_rank1']}, {S['all|TOPSIS']['P3_point_rank1_stays_rank1']}", 'rounds as stated',
+      round(100 * S['perf|TOPSIS']['P3_point_rank1_stays_rank1']) == 62 and S['all|TOPSIS']['P3_point_rank1_stays_rank1'] == 1.0 and S['perf|TOPSIS']['point_rank1'] == 'C-MLP')
 T = pd.DataFrame(rows)
 T.to_csv('claim_table_jors.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 120)

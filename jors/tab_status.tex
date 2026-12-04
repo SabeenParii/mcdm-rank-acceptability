@@ -1,0 +1,18 @@
+\begin{table}[t]\centering\footnotesize
+\caption{Pre-specified outcomes and the main post hoc results. Ranges span TOPSIS, VIKOR and PROMETHEE II unless one method is named. Selection confidence: mean of 30 runs; single retraining: one run per alternative.}\label{tab:status}
+\begin{tabular}{@{}p{2.2cm}p{5.6cm}p{6.3cm}@{}}\toprule
+Status & Outcome & Result\\\midrule
+Protocol & Rank-1 acceptability, uniform weights & Performance criteria: C-MLP or Q-A3 first, 50--54\%; seven criteria: C-LR first, 74--79\%\\
+Protocol & $P_{QC}$, uniform weights & Performance criteria 42--52\%; seven criteria 1.8--3.5\%\\
+Protocol & Entropy-TOPSIS winner first, weights recomputed & Performance criteria: C-MLP, 62\%; seven criteria: C-LR, 100\%\\
+Protocol & Paired AUC contrasts, margin $\pm0.01$ & Best quantum and best classical equivalent; Q-R3 0.0018 below C-MLP\\
+Amendments & Re-analysis of a published ranking & Published winner first in 85\% (column sums) and 28\% (vector)\\\midrule
+Post hoc & Stability under a single retraining & Performance criteria 30--45\%\\
+Post hoc & Equivalence margin $\pm0.005$ & Best quantum and best classical equivalent\\
+Post hoc & 20 splits; subsets of ten splits & $P_{QC}$ 31--38\%; standard deviation over subsets 9--14 points\\
+Post hoc & Nadeau--Bengio inflation of the split deviations & Winner first 41--46\%; $P_{QC}$ 47--56\%\\
+Post hoc & Standard entropy weights & Performance criteria: C-MLP, 72--79\%; seven criteria: C-LR, 82--100\%\\
+Post hoc & Cost sweep & $P_{QC}$ below half its value without cost from a cost weight of 3--4\%\\
+Post hoc & Recipe factor, three learning rates & 0.18--0.29 of the variance of the winner's rank (performance criteria)\\
+Post hoc & Second application, Pima data & Performance winner: selection confidence 35--38\%, single retraining 24--26\%\\\bottomrule
+\end{tabular}\end{table}

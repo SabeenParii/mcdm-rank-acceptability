@@ -78,7 +78,8 @@ for a, (tag, ttl) in zip(axs, sets):
                           else R['params_only_smaa'][meth]['P2'])
             else:
                 ys.append(R[f'informed_{tag}'][k][meth]['P2'])
-        a.plot(range(len(wm)), [100 * y for y in ys], marker=mk[meth], label=meth, lw=1)
+        off = {'TOPSIS': -0.15, 'VIKOR': 0.0, 'PROMETHEE II': 0.15}[meth]   # horizontal jitter so that markers do not hide each other
+        a.plot([x + off for x in range(len(wm))], [100 * y for y in ys], marker=mk[meth], label=meth, lw=1, ms=4, mfc='none' if meth == 'VIKOR' else None)
     a.set_xticks(range(len(wm))); a.set_xticklabels([('\n' if j % 2 else '') + l for j, (_, l) in enumerate(wm)], fontsize=7.5)
     a.set_title(ttl)
     a.set_ylim(-3, 75)
@@ -127,8 +128,9 @@ for _k, _mk in (('TOPSIS', 'o'), ('VIKOR', 's'), ('PROMETHEE II', '^')):
     _axs[0].plot(_sf.cost_weight, 100 * _sf[f'P_QC_{_k}'], marker=_mk, ms=3.5, lw=1.1, label=_k)
     _hi = _sw[_sw.cost_weight >= 0.15]
     _axs[1].plot(_hi.cost_weight, 100 * _hi[f'P2_{_k}'], marker=_mk, ms=3.5, lw=1.1, label=_k)
+for _k, _c in zip(('TOPSIS', 'VIKOR', 'PROMETHEE II'), ('C0', 'C1', 'C2')):   # half of the value without cost
+    _axs[0].axhline(50 * _sf[f'P_QC_{_k}'].iloc[0], color=_c, lw=0.7, ls=':')
 for _a in _axs:
-    _a.axhline(12.1, color='grey', lw=0.7, ls=':')
     _a.set_xlabel('total weight on the cost criteria')
 _axs[0].set_ylabel('$P_{QC}$ (%)'); _axs[0].set_title('0 to 0.15, steps of 0.01', fontsize=8.5); _axs[1].set_title('0.15 to 1, steps of 0.05', fontsize=8.5)
 _axs[1].set_ylim(0, 6); _axs[0].legend(frameon=False, fontsize=7.5)

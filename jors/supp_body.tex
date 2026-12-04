@@ -28,6 +28,38 @@ C-TR & 56.5 & 0.0 & 43.5 & 0.0038 & 0.0000 & 0.0033\\
 
 \begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 
+\caption{Dependence on the number of splits (post hoc). From the 20 splits, 100 random sets of 5, 10 or 15 splits; in each set 1,000 crossed-bootstrap draws with uniform weights and the five performance criteria. Mean, standard deviation (SD) and 5th to 95th percentiles over the sets, in percent. The sets overlap, so the SDs are lower bounds; the Monte Carlo SD of one set is about 1.5 points. Last rows: all 20 splits, 10,000 draws.}\label{stab:splits}
+
+\begin{tabular}{rlrrrrrr}\toprule Splits & Method & $P_{QC}$ mean & SD & 5th--95th percentile & C-MLP first, mean & SD & 5th--95th percentile\\\midrule
+
+5 & PROMETHEE II & 45.1 & 20.0 & 18.0--79.7 & 51.9 & 19.8 & 19.5--80.6\\
+
+5 & TOPSIS & 42.6 & 14.2 & 22.3--68.5 & 51.7 & 13.9 & 28.7--74.1\\
+
+5 & VIKOR & 48.3 & 18.2 & 22.9--79.6 & 48.1 & 17.9 & 19.4--73.5\\
+
+10 & PROMETHEE II & 39.0 & 13.5 & 19.3--63.1 & 60.2 & 13.5 & 36.8--80.3\\
+
+10 & TOPSIS & 37.3 & 8.7 & 24.6--53.2 & 58.6 & 8.2 & 42.6--71.1\\
+
+10 & VIKOR & 44.1 & 12.2 & 26.2--66.2 & 54.9 & 12.1 & 33.0--73.1\\
+
+15 & PROMETHEE II & 34.6 & 9.3 & 21.0--51.1 & 65.2 & 9.3 & 48.9--78.8\\
+
+15 & TOPSIS & 33.7 & 5.4 & 24.8--42.3 & 63.1 & 5.4 & 55.1--71.7\\
+
+15 & VIKOR & 40.3 & 8.5 & 28.1--53.5 & 59.3 & 8.5 & 45.6--71.5\\
+
+20 & TOPSIS & 31.1 & -- & -- & 66.1 & -- & --\\
+
+20 & VIKOR & 38.2 & -- & -- & 61.6 & -- & --\\
+
+20 & PROMETHEE II & 31.3 & -- & -- & 68.5 & -- & --\\
+
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+
 \caption{Near-first acceptability (post hoc): the share of crossed-bootstrap draws (10,000, ten splits) in which the point winner ranks first, and in which it ranks first or its resampled mean test AUC is at most 0.005 below that of the first-ranked alternative. Largest AUC shortfall: the largest amount by which the point winner trailed the first-ranked alternative in AUC when it was not first; a negative value means that the first-ranked alternative had the lower AUC. These draws are independent of those of Table 5 of the main text, so values differ by Monte Carlo error.}\label{stab:near}
 
 \begin{tabular}{llllrrr}\toprule Criteria & Weights & Method & Point winner & First (\%) & Near-first (\%) & Largest AUC shortfall\\\midrule
@@ -55,38 +87,6 @@ Performance & Uniform & TOPSIS & C-MLP & 51.2 & 100.0 & 0.0014\\
 Performance & Uniform & VIKOR & Q-A3 & 49.3 & 100.0 & 0.0027\\
 
 Performance & Uniform & PROMETHEE II & C-MLP & 54.4 & 100.0 & 0.0014\\
-
-\bottomrule\end{tabular}\end{table}
-
-\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-
-\caption{Dependence on the number of splits (post hoc). From the 20 splits, 100 random sets of 5, 10 or 15 splits; in each set 1,000 crossed-bootstrap draws with uniform weights and the five performance criteria. Mean, standard deviation (SD) and 5th to 95th percentiles over the sets, in percent. The sets overlap, so the SDs are lower bounds; the Monte Carlo SD of one set is about 1.5 points. Last rows: all 20 splits, 10,000 draws.}\label{stab:splits}
-
-\begin{tabular}{rlrrrrr}\toprule Splits & Method & $P_{QC}$ mean & SD & 5th--95th percentile & C-MLP first, mean & SD\\\midrule
-
-5 & PROMETHEE II & 45.1 & 20.0 & 18.0--79.7 & 51.9 & 19.8\\
-
-5 & TOPSIS & 42.6 & 14.2 & 22.3--68.5 & 51.7 & 13.9\\
-
-5 & VIKOR & 48.3 & 18.2 & 22.9--79.6 & 48.1 & 17.9\\
-
-10 & PROMETHEE II & 39.0 & 13.5 & 19.3--63.1 & 60.2 & 13.5\\
-
-10 & TOPSIS & 37.3 & 8.7 & 24.6--53.2 & 58.6 & 8.2\\
-
-10 & VIKOR & 44.1 & 12.2 & 26.2--66.2 & 54.9 & 12.1\\
-
-15 & PROMETHEE II & 34.6 & 9.3 & 21.0--51.1 & 65.2 & 9.3\\
-
-15 & TOPSIS & 33.7 & 5.4 & 24.8--42.3 & 63.1 & 5.4\\
-
-15 & VIKOR & 40.3 & 8.5 & 28.1--53.5 & 59.3 & 8.5\\
-
-20 & TOPSIS & 31.1 & -- & -- & 66.1 & --\\
-
-20 & VIKOR & 38.2 & -- & -- & 61.6 & --\\
-
-20 & PROMETHEE II & 31.3 & -- & -- & 68.5 & --\\
 
 \bottomrule\end{tabular}\end{table}
 
@@ -132,14 +132,20 @@ PROMETHEE II & Q-R3n & 0.5 & 0.13 & 0.17 & 0.15 & 0.02 & 0.15 & 0.20 & 0.18 & 0.
 
 Seven criteria & Uniform (protocol) & 1.8--3.5 & C-LR, 73.5--78.8\\
  & Dirichlet, $\alpha=10$ & 0.0--1.3 & C-LR, 98.7--100.0\\
+ & Dirichlet, $\alpha=30$ & 0.0--1.1 & C-LR, 98.9--100.0\\
+ & Dirichlet, $\alpha=100$ & 0.0--0.9 & C-LR, 99.1--100.0\\
  & Dirichlet, $\alpha=1000$ & 0.0--1.1 & C-LR, 98.9--100.0\\
  & Ordinal & 0.0 & C-LR, 100.0\\
 Parameters as the only cost & Uniform & 7.7--11.0 & C-LR, 71.5--77.4\\
  & Dirichlet, $\alpha=10$ & 0.0--1.8 & C-LR, 98.2--100.0\\
+ & Dirichlet, $\alpha=30$ & 0.0--1.3 & C-LR, 98.7--100.0\\
+ & Dirichlet, $\alpha=100$ & 0.0--1.3 & C-LR, 98.7--100.0\\
  & Dirichlet, $\alpha=1000$ & 0.0--0.9 & C-LR, 99.1--100.0\\
  & Ordinal & 0.0--0.1 & C-LR, 99.9--100.0\\
 Performance only & Uniform (protocol) & 41.9--52.1 & C-MLP/Q-A3, 50.0--53.7\\
  & Dirichlet, $\alpha=10$ & 35.9--61.0 & C-MLP/Q-A3, 56.1--60.2\\
+ & Dirichlet, $\alpha=30$ & 34.6--64.1 & C-MLP/Q-A3, 56.2--62.1\\
+ & Dirichlet, $\alpha=100$ & 34.9--66.2 & C-MLP/Q-A3, 54.5--64.5\\
  & Dirichlet, $\alpha=1000$ & 34.1--66.9 & C-MLP/Q-A3, 54.3--65.2\\
  & Ordinal & 16.8--33.2 & C-MLP, 66.8--79.9\\
 Seven criteria, method settings & VIKOR $v=0.25$ or 0.75 & 2.1 & C-LR, 76.3--78.9\\
@@ -270,6 +276,34 @@ Weights & 0.38 & 0.77 & 0.09 & 4 of 20\\
 
 MAVT used linear value functions between fixed reference levels, clipped to $[0,1]$: AUC 0.90 (worst) to 1.00 (best), balanced accuracy 0.80 to 1.00, Brier score 0.15 to 0, parameters 60 to 0, two-qubit gates 30 to 0, robustness drop 0.03 to 0 and instability 0.03 to 0. The PROMETHEE II threshold, the range of a criterion over the alternatives, was recomputed from the resampled matrix in every draw; a criterion with zero range contributed no preference. In VIKOR, a criterion whose best and worst values coincided was given a range of one, so it contributed zero; when $S^-=S^*$ or $R^-=R^*$ the corresponding term of $Q_i$ was zero. Q-ZZ uses a ring of four qubits for both the $ZZ$ interactions and the CNOT gates of its two variational layers; each $ZZ$ interaction is a CNOT, a $z$ rotation and a CNOT, so the circuit has $2\times4\times2=16$ CNOT gates in the feature map and $2\times4=8$ in the variational layers.
 
-\clearpage\section*{S3. Re-analysis of the published ranking}
+\clearpage\section*{S3. Checks of the resampling and of the accuracy comparisons (post hoc)}
+\paragraph{Seeds.} The seed main effect explained at most 0.8\% of the variance of test AUC for every alternative, against 51--98\% for the split (Table~S1). Resampling seeds within splits, which relaxes the assumption that a seed has a common effect across splits, moved the protocol indices by at most four percentage points (Table~5 of the main text). In a draw, the instability is computed from the drawn seeds, which may repeat; a sensitivity analysis with distinct seeds only is listed in Table~S5.
+
+\paragraph{Overlapping splits.} With the between-split deviations inflated by $\sqrt{1+10\times171/398}\approx2.30$, the correction of Nadeau and Bengio (2003) for a mean over ten overlapping splits, the point winner of the performance criteria stayed first in 41--46\% of draws and $P_{QC}$ was 47--56\%, against 50--54\% and 42--52\% in the protocol. With seven criteria the values were 72--78\% and 5--8\%. No winner changed.
+
+\paragraph{Planning calculation.} Ten splits and three seeds fitted the computing budget of the protocol. Under the corrected variance of Nadeau and Bengio (2003), the standard error of the AUC difference between Q-A3 and C-MLP was 0.00096 with ten splits. With any number of splits of these 569 cases, it could not fall below 0.00086, while the difference itself was 0.00044. More seeds would add little, because the seed effect was negligible.
+
+\paragraph{Accuracy comparisons.} The corrected resampled $t$-test used the ratio $171/398$ of test to training cases, with $171/318$ as a check (Table~4 of the main text). Re-selecting the best quantum design and the best classical control within every draw, which removes a winner's-curse bias, gave a difference of $-0.0004$ (95\% interval $-0.0013$ to 0.0005). The sensitivity at 95\% specificity in Table~3 of the main text is descriptive and not a criterion.
+
+\paragraph{Further results.} The confidence factors of the central weights were 0.87--1.00 for C-LR and C-MLP and at most 0.56 for every quantum design (Table~S4). With seven criteria, the interaction had the largest share of the variance of the $P_{QC}$ indicator, 0.63--0.70, so a quantum design ranked first only when the resampled matrix and the weights both favoured it. With the performance criteria, retraining had the largest share of the variance of the rank of the point winner under TOPSIS (0.55).
+
+\clearpage\section*{S4. Second application (post hoc)}
+The plan (\texttt{posthoc\_pima\_plan.txt}) was committed before any run. The data file is a public copy of the Pima Indians diabetes data (Smith et al., 1988; SHA-256 6bfe5d0f379d17a0\ldots, stored with the results). Zero values of glucose, blood pressure, skin thickness, insulin and body mass index were treated as missing and replaced by the training-set median, and all features were standardised with training-set statistics. The models used scikit-learn 1.9.1 with default settings except: LR $C=1$; KNN $k=15$; DT maximum depth 4; RF 300 trees; SVM RBF kernel with Platt probabilities; MLP one hidden layer of 16 units. Times were measured on one processor core. Random numbers for the analysis came from \texttt{SeedSequence}(20261204).
+
+\begin{table}[h]\centering\footnotesize
+\caption{Decision matrix of the second application: means over 30 runs (ten splits $\times$ three seeds), standard deviations over runs in brackets. Prediction time in milliseconds per 1,000 cases; training time in seconds.}\label{stab:pima}
+\begin{tabular}{lccccc}\toprule
+Model & AUC & Balanced accuracy & Brier score & Training time & Prediction time\\\midrule
+LR & 0.829 (0.020) & 0.707 (0.014) & 0.162 (0.010) & 0.0039 (0.0108) & 0.80 (0.14)\\
+NB & 0.810 (0.021) & 0.709 (0.012) & 0.190 (0.015) & 0.0009 (0.0008) & 1.24 (0.35)\\
+KNN & 0.824 (0.024) & 0.704 (0.021) & 0.162 (0.009) & 0.0008 (0.0001) & 10.32 (0.88)\\
+DT & 0.785 (0.023) & 0.711 (0.038) & 0.180 (0.016) & 0.0015 (0.0001) & 0.65 (0.07)\\
+RF & 0.824 (0.024) & 0.721 (0.017) & 0.162 (0.011) & 0.3589 (0.0260) & 87.84 (14.83)\\
+GB & 0.807 (0.025) & 0.704 (0.030) & 0.191 (0.019) & 0.0717 (0.0073) & 10.45 (3.30)\\
+SVM & 0.824 (0.018) & 0.703 (0.016) & 0.165 (0.009) & 0.0255 (0.0048) & 11.23 (3.16)\\
+MLP & 0.822 (0.020) & 0.710 (0.022) & 0.169 (0.013) & 0.3564 (0.1090) & 1.11 (0.48)\\
+\bottomrule\end{tabular}\end{table}
+
+\clearpage\section*{S5. Re-analysis of the published ranking}
 
 The perturbations of the main text are independent between criteria and networks, because the published table gives no basis for their dependence. With Dirichlet weights centred on the standard entropy weights, ResUNet stayed first in 90\%, 99\%, 100\% and 100\% of draws for $\alpha=10$, 30, 100 and 1,000 (column sums). All networks were tested on the same 20 images, so their errors are likely to be positively correlated. With a common correlation $\rho$ between networks, criterion by criterion, ResUNet stayed first in 84.9\% (column sums) and 27.9\% (vector) for $\rho=0.0$; 94.8\% (column sums) and 25.3\% (vector) for $\rho=0.5$; 98.8\% (column sums) and 20.9\% (vector) for $\rho=0.8$; 99.8\% (column sums) and 13.3\% (vector) for $\rho=0.95$. Independent perturbations therefore understate its stability under the computation that reproduced the published order. F-measure and Dice were identical in every row of the published table, so uniform weights give their common value twice the expected weight; merging them left ResUNet first in at most 2\% of draws.

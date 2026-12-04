@@ -1,20 +1,20 @@
 \begin{table}[t]\centering\scriptsize
-\caption{First-order shares of the variance of two outcomes (post hoc$^\dagger$). Left: retraining and the weights, mean over 20 replicate designs of 200 resampled matrices crossed with 200 uniform weight vectors (analysis-of-variance estimator; minimum to maximum over the replicates in brackets); the interaction is the remainder. Right: the training recipe as a third factor, with learning rates 0.01, 0.05 and 0.1, 200 resampled matrices per rate and 200 weight vectors shared by the rates (plug-in estimator); the remaining share is interaction. The outcomes are a rank (1 to 8) and a binary indicator, so the shares describe their variances and not a continuous score.}\label{tab:vshares}
+\caption{First-order shares of the variance of two outcomes (post hoc$^\dagger$). Left: retraining and the weights, mean over 20 replicate designs of 200 resampled matrices crossed with 200 uniform weight vectors (analysis-of-variance estimator; minimum to maximum over the replicates in brackets); the interaction is the remainder. Right: the training recipe as a third factor, with learning rates 0.01, 0.05 and 0.1, 200 resampled matrices per rate and 200 weight vectors shared by the rates, mean over ten replicate designs (plug-in estimator; minimum to maximum of the recipe share in brackets); the remaining share is interaction. The right shares are fractions of a larger variance that includes the differences between learning rates, so they are smaller than the left ones; at the protocol rate alone the plug-in shares were close to the left panel (for example 0.15 and 0.57 for TOPSIS, seven criteria, rank of the point winner). The rates are fixed levels, so the recipe share describes this grid only. The outcomes are a rank (1 to 8) and a binary indicator, so the shares describe their variances and not a continuous score.}\label{tab:vshares}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lllcccccc@{}}\toprule
  & & & \multicolumn{3}{c}{Retraining and weights} & \multicolumn{3}{c}{With the recipe}\\\cmidrule(lr){4-6}\cmidrule(lr){7-9}
 Criteria & Method & Outcome & Retraining & Weights & Interaction & Recipe & Retraining & Weights\\\midrule
-Seven criteria & TOPSIS & Rank of point winner & 0.17 (0.03--0.28) & 0.55 (0.38--0.78) & 0.28 & 0.30 & 0.05 & 0.28\\
- &  & $P_{QC}$ indicator & 0.22 (0.12--0.31) & 0.09 (0.02--0.19) & 0.70 & 0.02 & 0.17 & 0.06\\
- & VIKOR & Rank of point winner & 0.02 (0.01--0.04) & 0.81 (0.75--0.85) & 0.17 & 0.40 & 0.01 & 0.28\\
- &  & $P_{QC}$ indicator & 0.04 (0.01--0.07) & 0.33 (0.20--0.57) & 0.63 & 0.03 & 0.07 & 0.10\\
- & PROMETHEE II & Rank of point winner & 0.04 (0.03--0.05) & 0.78 (0.72--0.81) & 0.19 & 0.44 & 0.01 & 0.26\\
- &  & $P_{QC}$ indicator & 0.07 (0.02--0.11) & 0.24 (0.11--0.41) & 0.70 & 0.00 & 0.08 & 0.09\\
+Seven criteria & TOPSIS & Rank of point winner & 0.17 (0.03--0.28) & 0.55 (0.38--0.78) & 0.28 & 0.32 (0.23--0.36) & 0.06 & 0.26\\
+ &  & $P_{QC}$ indicator & 0.22 (0.12--0.31) & 0.09 (0.02--0.19) & 0.70 & 0.03 (0.02--0.04) & 0.15 & 0.08\\
+ & VIKOR & Rank of point winner & 0.02 (0.01--0.04) & 0.81 (0.75--0.85) & 0.17 & 0.44 (0.38--0.48) & 0.01 & 0.25\\
+ &  & $P_{QC}$ indicator & 0.04 (0.01--0.07) & 0.33 (0.20--0.57) & 0.63 & 0.03 (0.02--0.04) & 0.06 & 0.12\\
+ & PROMETHEE II & Rank of point winner & 0.04 (0.03--0.05) & 0.78 (0.72--0.81) & 0.19 & 0.49 (0.44--0.52) & 0.02 & 0.23\\
+ &  & $P_{QC}$ indicator & 0.07 (0.02--0.11) & 0.24 (0.11--0.41) & 0.70 & 0.00 (0.00--0.01) & 0.06 & 0.12\\
 \midrule
-Performance only & TOPSIS & Rank of point winner & 0.55 (0.36--0.67) & 0.16 (0.08--0.27) & 0.29 & 0.17 & 0.53 & 0.05\\
- &  & $P_{QC}$ indicator & 0.24 (0.19--0.30) & 0.33 (0.26--0.40) & 0.43 & 0.12 & 0.27 & 0.14\\
- & VIKOR & Rank of point winner & 0.32 (0.28--0.36) & 0.31 (0.27--0.35) & 0.36 & 0.30 & 0.20 & 0.15\\
- &  & $P_{QC}$ indicator & 0.29 (0.25--0.34) & 0.29 (0.24--0.33) & 0.41 & 0.22 & 0.24 & 0.11\\
- & PROMETHEE II & Rank of point winner & 0.35 (0.30--0.40) & 0.26 (0.22--0.30) & 0.40 & 0.25 & 0.25 & 0.09\\
- &  & $P_{QC}$ indicator & 0.39 (0.35--0.43) & 0.22 (0.19--0.26) & 0.38 & 0.23 & 0.30 & 0.08\\
+Performance only & TOPSIS & Rank of point winner & 0.55 (0.36--0.67) & 0.16 (0.08--0.27) & 0.29 & 0.18 (0.13--0.25) & 0.51 & 0.07\\
+ &  & $P_{QC}$ indicator & 0.24 (0.19--0.30) & 0.33 (0.26--0.40) & 0.43 & 0.09 (0.07--0.12) & 0.26 & 0.15\\
+ & VIKOR & Rank of point winner & 0.32 (0.28--0.36) & 0.31 (0.27--0.35) & 0.36 & 0.29 (0.26--0.32) & 0.20 & 0.16\\
+ &  & $P_{QC}$ indicator & 0.29 (0.25--0.34) & 0.29 (0.24--0.33) & 0.41 & 0.19 (0.17--0.23) & 0.25 & 0.12\\
+ & PROMETHEE II & Rank of point winner & 0.35 (0.30--0.40) & 0.26 (0.22--0.30) & 0.40 & 0.23 (0.21--0.25) & 0.24 & 0.12\\
+ &  & $P_{QC}$ indicator & 0.39 (0.35--0.43) & 0.22 (0.19--0.26) & 0.38 & 0.21 (0.20--0.23) & 0.31 & 0.09\\
 \bottomrule\end{tabular}\end{table}

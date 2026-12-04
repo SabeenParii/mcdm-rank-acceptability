@@ -1,0 +1,39 @@
+Post hoc plan: second application on the Pima Indians diabetes data (written 4 December 2026, before any run)
+-------------------------------------------------------------------------------------------------------------
+Purpose. Apply the framework, unchanged, to a decision in which the alternatives differ more in accuracy and every
+criterion has an operational meaning. This application is post hoc: it was added after the results of the main study.
+
+Data. Pima Indians diabetes data (Smith et al., 1988), 768 women, 268 with diabetes, eight clinical measurements.
+File data_pima/pima-indians-diabetes.csv (copy from github.com/jbrownlee/Datasets); its SHA-256 is stored with
+the results. Zero values of glucose, blood pressure, skin thickness, insulin and body mass index are treated as
+missing and replaced by the median of the training set; all features are then standardised with training-set
+statistics.
+
+Alternatives (8, scikit-learn 1.9.1, default settings except where stated; no tuning):
+  LR   logistic regression (C = 1, max_iter = 2000)
+  NB   Gaussian naive Bayes
+  KNN  k-nearest neighbours, k = 15
+  DT   decision tree, max_depth = 4
+  RF   random forest, 300 trees
+  GB   histogram gradient boosting, default settings
+  SVM  support vector machine with RBF kernel, Platt probabilities
+  MLP  multilayer perceptron, one hidden layer of 16 units, max_iter = 2000
+Random states: the training seed for DT, RF, GB, SVM and MLP.
+
+Runs. 10 stratified 70/30 splits (seeds 0 to 9) x 3 training seeds (0 to 2) x 8 alternatives = 240 runs, one CPU
+thread each.
+
+Criteria (5). Test AUC (benefit), balanced accuracy at threshold 0.5 (benefit), Brier score (cost), training time in
+seconds (cost) and prediction time in milliseconds per 1,000 cases (cost). Both times are measured in every run, so
+all five criteria vary between runs. Two criteria sets: performance (first three) and all five.
+
+Analysis (same code paths as the main study; TOPSIS, VIKOR, PROMETHEE II with the protocol settings).
+  Weights: standard entropy weights (Section 3.3, Shannon entropy of the column-normalised raw values), and
+  uniform Dirichlet weights.
+  (a) Retraining only, entropy weights recomputed in every draw: crossed bootstrap of splits and seeds, 4,000 draws;
+      rank-1 acceptability of the point winner (theta_30).
+  (b) Retraining and uniform weights, 4,000 draws: rank-1 acceptability of every alternative.
+  (c) Weights only (matrix of means fixed), 4,000 uniform weight vectors.
+  (d) Single retraining (one split and one seed per alternative), fixed entropy weights, 4,000 draws (theta_1).
+Random numbers from SeedSequence(20261204).
+Outcome reported: point winner per method and criteria set, and the indices of (a) to (d).

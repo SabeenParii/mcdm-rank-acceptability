@@ -34,7 +34,7 @@ results,"training time: classical 0.02-0.04 s, circuits 9-91 s; P_QC 3.3-5.2% un
 "methods, results",nested seeds moved the protocol indices by at most four percentage points,max 0.0391,< 0.04 (rounds to at most 4),True
 methods,"seed main effect at most 0.8% of AUC variance, split 51-98%",seed max 0.0078; split 0.5066-0.9820,rounded,True
 results,"pooled: weights share TOPSIS 0.55 (0.38-0.78), PROMETHEE 0.78, VIKOR 0.81; interaction of P_QC 0.63-0.70; perf TOPSIS retraining 0.55 largest",0.550 (0.379-0.784); 0.777; 0.811,rounded half up,True
-discussion,"recipe share of rank of point winner: 0.17-0.30 (performance), 0.30-0.44 (seven)",0.171-0.299; 0.303-0.445,rounded half up,True
+"discussion, table status","recipe share of rank of point winner, means over ten designs: 0.18-0.29 (performance), 0.32-0.49 (seven)",0.182-0.290; 0.316-0.488,rounded half up,True
 results,"one retraining, performance criteria, fixed entropy weights: near-first 99-100%","[1.0, 0.9873, 1.0]",rounds to 99-100,True
 results,Kendall tau 0.95 from two swapped pairs: U-Net/ResUNet and Dense UNet/RAUNet,"tau 0.9487; discordant [('ResUNet', 'U-Net'), ('Dense UNet', 'RAUNet')]",two discordant pairs as named,True
 results,uniform weights: largest AUC shortfall 0.0027,0.00270,rounds to 0.0027,True
@@ -44,3 +44,8 @@ checklist,fine sweep at cost weight 0: 43-52%,0.4295-0.5210,rounds to 43 and 52,
 "results, abstract","sets of ten splits: 5th-95th percentiles of P_QC 19-66%, of C-MLP rank-1 33-80%; SDs up to 14 points (abstract)",0.193-0.662; 0.330-0.803; max SD 0.1355,rounds as stated,True
 methods,"planning: corrected SE of Q-A3 - C-MLP 0.00096 with ten splits, floor 0.00086, difference 0.00044",0.000957; 0.000862; 0.000443,rounds as stated,True
 results,seven criteria P_QC 1.8-3.5%,"[0.035, 0.0182, 0.0189]",rounds to 1.8 and 3.5,True
+"results, table 5, status","standard entropy: performance C-MLP selection confidence 72-79%, weight 0.85 on instability; seven C-LR 82-100%, 0.46 on gate count","perf [0.7225, 0.7886, 0.7918] [0.7259, 0.7886, 0.7899]; all [0.9081, 0.9993, 0.9985] [0.82, 0.9899, 0.9838]; w 0.852, 0.4592",rounds as stated,True
+"results, checklist, status","P_QC below half its value without cost once cost weight is 3% (TOPSIS) and 4% (VIKOR, PROMETHEE II)","{'TOPSIS': 0.03, 'VIKOR': 0.04, 'PROMETHEE II': 0.04}",first grid point below half,True
+"abstract, results, conclusions, statement, checklist, status","Pima: AUC 0.785 (DT) to 0.829 (LR); performance winner LR/RF/RF, selection confidence 35-38%, single retraining 24-26%; Brier weight 0.93; with times DT first in all draws, time weights > 0.99, LR most frequent under uniform 54-86%","{'LR': 0.828519, 'NB': 0.809753, 'KNN': 0.823658, 'DT': 0.78544, 'RF': 0.823918, 'GB': 0.806807, 'SVM': 0.823705, 'MLP': 0.821811}; {'TOPSIS': 'LR', 'VIKOR': 'RF', 'PROMETHEE II': 'RF'}; [0.3452, 0.3802, 0.3612]; [0.2365, 0.2618, 0.2462]; {'auc': 0.0545, 'bacc': 0.013, 'brier': 0.9325}; {'auc': 0.0001, 'bacc': 0.0, 'brier': 0.0011, 'train_s': 0.4821, 'pred_ms_per_1000': 0.5167}; [0.8562, 0.5367, 0.6405]",rounds as stated,True
+results,seven criteria: weights share of the variance of the rank of the point winner 0.55-0.81,"[np.float64(0.55), np.float64(0.811), np.float64(0.777)]",rounded half up,True
+status table,"protocol: entropy-TOPSIS winner stays first, recomputed weights: performance C-MLP 62%, seven C-LR 100%","0.6213, 1.0",rounds as stated,True
