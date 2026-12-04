@@ -1,0 +1,38 @@
+POST HOC SIMULATION WITH KNOWN TRUE PERFORMANCES (written on 5 December 2026, before the simulation was run)
+
+Purpose. Check, where the truth is known, whether the rank-1 acceptability behaves as Section 3.5 claims: it moves
+towards 0 or 1 when true performances differ and stays near the tie share for exact ties; how far the crossed bootstrap
+estimate of the selection confidence is from the true selection confidence for ten splits and three seeds; and whether
+the value loss separates near-ties from real differences. This simulation is post hoc and uses no new training runs.
+
+Data-generating model. For each criterion c in {AUC, balanced accuracy, Brier score} and each of the eight alternatives,
+the value of one run on split s and seed i is mu_{a,c} + u_{s,c} + v_{a,s,c} + e_{a,s,i,c}, with independent normal
+terms. The standard deviations of u (split effect shared by the alternatives), v (alternative-by-split) and e (seed
+residual) are estimated per criterion from the 240 runs of the main study by the method of moments on the
+alternatives x splits x seeds cube. The instability criterion is computed from the simulated runs as in the protocol.
+True means mu are the protocol decision-matrix means, modified in three scenarios for the alternatives ranked first and
+second by AUC in the main study (called A and B):
+  clear: A gets +0.010 AUC, +0.010 balanced accuracy and -0.005 Brier score relative to B.
+  tie: A and B get identical means (those of A).
+  near: A gets +0.002 AUC relative to B and the same other means.
+Criteria set: the four performance criteria AUC, balanced accuracy, Brier score and instability; benefit directions as in
+the protocol. Weights: uniform Dirichlet. Methods: TOPSIS, VIKOR and PROMETHEE II as in analysis.py.
+
+Truth. The true selection confidence theta_K(a) for a budget of K splits and three seeds is the share of 4,000
+independent simulated experiments (new u, v and e each time), each with its own weight draw, in which a ranks first.
+Budgets K = 10, 20 and 40 splits.
+
+Estimator. For 200 independent simulated experiments per scenario and budget, the protocol estimate b^1(A): 1,000
+draws, each resampling the K splits with replacement and the three seeds once per draw, with a new weight draw.
+Reported: true theta_K(A) and theta_K(B), the mean and the 5th and 95th percentiles of the estimates b^1(A), and the
+mean bias b^1(A) - theta_K(A).
+
+Value loss. In each estimator experiment, the value loss of the point winner (entropy weights, as in the protocol) is
+computed as in the paper (MAVT reference levels of review9_extra.py, uniform weights, 1,000 draws); its true counterpart
+uses the true means: E_w[max_a V(mu_a) - V(mu_winner)]. Reported: mean estimated and mean true value loss per scenario.
+
+Reference-level sensitivity (no simulation). The value loss of the main study is recomputed with the MAVT reference
+range of AUC narrowed from (0.90, 1.00) to (0.95, 1.00) and of balanced accuracy from (0.80, 1.00) to (0.90, 1.00).
+
+Random numbers: numpy SeedSequence(73401), an arbitrary number. Script: posthoc_simulation.py.
+Output: results_review/simulation.json and results_review/value_loss_reference.json.
