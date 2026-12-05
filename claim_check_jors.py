@@ -1,6 +1,8 @@
 """Claim table for the JORS manuscript: every claim of the abstract, contributions and conclusions, with its number and the
 criterion it must meet. Writes claim_table_jors.csv and fails loudly if any claim does not hold."""
 import json
+import os
+import numpy as np
 
 import pandas as pd
 
@@ -145,7 +147,7 @@ claim('abstract, results, checklist, statement', 'P_QC above 12.1% only when cos
 nf = X5['near_first']
 gaps = [v['auc_gap_when_not_first_max'] for t in nf for w in nf[t] for v in nf[t][w].values() if v['auc_gap_when_not_first_max'] is not None]
 nfall = [v['near_first'] for t in nf for w in nf[t] for v in nf[t][w].values()]
-claim('abstract, results, conclusions', 'when the point winner lost first place, its AUC trailed the new winner by at most 0.0032 (within 0.005)',
+claim('abstract, results, conclusions', 'under the weights examined (fixed entropy, uniform; recomputed below), the AUC shortfall of the point winner was at most 0.0032 (within 0.005)',
       f'max shortfall {max(gaps):.5f}; near-first min {min(nfall)}', 'max rounds to 0.0032 and near-first = 1 everywhere', round(max(gaps), 4) == 0.0032 and min(nfall) == 1.0)
 SS = pd.read_csv('results_posthoc/splits_subsampling_summary.csv')
 def rr(k, col): v = SS[SS.n_splits == k][col] * 100; return round(v.min()), round(v.max())
@@ -279,8 +281,22 @@ claim('status table', 'protocol: entropy-TOPSIS winner stays first, recomputed w
 R9 = json.load(open('results_posthoc/posthoc_09.json'))
 sb = R9['second_level_bootstrap']['perf']; vl = R9['value_loss_mavt_uniform']; cc = R9['clinical_criterion']
 lo = [sb[m]['sel_conf_p5'] for m in M]; hi = [sb[m]['sel_conf_p95'] for m in M]
-claim('abstract, results, conclusions', 'second-level bootstrap: 90% interval of the selection confidence from 3-5% to 89-98% (performance)', f'{lo} {hi}', 'rounds as stated',
+claim('results, conclusions', 'second-level bootstrap: 90% interval of the selection confidence from 3-5% to 89-98% (performance)', f'{lo} {hi}', 'rounds as stated',
       (round(100*min(lo)), round(100*max(lo)), round(100*min(hi)), round(100*max(hi))) == (3, 5, 89, 98))
+wid = [100 * (h - l) for l, h in zip(lo, hi)]
+claim('abstract', 'second-level 90% intervals at least 85 percentage points wide', str([round(w, 2) for w in wid]), 'min width >= 85',
+      min(wid) >= 85)
+SF = json.load(open('results_posthoc/shortfall_recomputed.json'))
+sfv = [SF[m]['largest_shortfall'] for m in M]; sff = [SF[m]['first'] for m in M]
+claim('results, table S3', 'entropy weights recomputed: shortfall at most 0.0025, near-first 100%, first 55-64%', f'{sfv} {sff}',
+      'max shortfall rounds to 0.0025; near-first 1; first rounds to 55-64',
+      round(max(sfv), 4) == 0.0025 and all(SF[m]['near_first'] == 1.0 for m in M) and (round(100 * min(sff)), round(100 * max(sff))) == (55, 64))
+import analysis as _A
+_df = _A.load('runs'); _R, _fx = _A.cube(_df); _auc = np.sort(_R['auc'].mean((1, 2)))[::-1]
+_pm = pd.read_csv('results_pima/pima_runs.csv') if os.path.exists('results_pima/pima_runs.csv') else None
+_sp = _pm.groupby('model')['auc'].mean() if _pm is not None else None
+claim('results', 'Pima AUC spread more than 20 times that of the six leading models of the main study',
+      f'Pima {(_sp.max() - _sp.min()):.4f}; main six {(_auc[0] - _auc[5]):.4f}', 'ratio > 20', (_sp.max() - _sp.min()) / (_auc[0] - _auc[5]) > 20)
 mn = [vl['perf'][m]['mean'] for m in M]; p95 = [vl['perf'][m]['p95'] for m in M]; w1 = [vl['perf'][m]['near_first_001'] for m in M]
 claim('abstract, results, discussion, checklist', 'value loss: mean 0.002-0.004, 95th percentile 0.011-0.016, within 0.01 in 84-94% of draws', f'{mn} {p95} {w1}', 'rounds as stated',
       (round(min(mn), 3), round(max(mn), 3), round(min(p95), 3), round(max(p95), 3), round(100*min(w1)), round(100*max(w1))) == (0.002, 0.004, 0.011, 0.016, 84, 94))
@@ -320,6 +336,17 @@ claim('abstract', 'simulation: average biases within 0.11 over all scenarios, bu
 ra = [D2['decomp_all']['retraining only (entropy weights)'][m]['point_winner_rank1'] for m in M]
 claim('abstract, statement, conclusions', 'seven criteria, recomputed entropy weights: C-LR first in every draw under all three methods', str(ra), 'all equal 1', all(v == 1.0 for v in ra))
 
+S2 = json.load(open('results_posthoc/simulation2.json')); S1 = json.load(open('results_posthoc/simulation.json'))['scenarios']
+dth = max(abs(S2['part_a'][sc][m][t] - S1[sc]['10'][m][t]) for sc in S2['part_a'] for m in M for t in ('theta_A', 'theta_B'))
+cov = [S2['part_b'][sc][md][m]['coverage'] for sc in S2['part_b'] for md in S2['part_b'][sc] for m in M]
+wd = [S2['part_b'][sc][md][m]['mean_width'] for sc in S2['part_b'] for md in S2['part_b'][sc] for m in M]
+bs = [S2['part_a'][sc][m]['bias'] for sc in S2['part_a'] for m in M]
+okord = all(S2['part_a']['clear'][m]['value_loss_est'] > S2['part_a']['near'][m]['value_loss_est'] > S2['part_a']['tie'][m]['value_loss_est'] for m in M)
+over = all(S2['part_a'][sc][m]['value_loss_est'] > S2['part_a'][sc][m]['value_loss_true'] for sc in ('tie', 'near') for m in M)
+claim('results, table S15', 'correlated criteria: true selection confidences changed by at most 0.04; 90% second-level intervals covered the truth in 90-98%, widths 0.50-0.67; bias -0.09 to -0.01; loss order kept within method, ties overstated',
+      f'{dth:.3f}; {min(cov)}-{max(cov)}; {min(wd):.3f}-{max(wd):.3f}; {min(bs):.3f}..{max(bs):.3f}', 'rounds as stated',
+      dth <= 0.04 and (round(min(cov), 2), round(max(cov), 2)) == (0.90, 0.98) and (round(min(wd), 2), round(max(wd), 2)) == (0.50, 0.67)
+      and (round(min(bs), 2), round(max(bs), 2)) == (-0.09, -0.01) and okord and over)
 T = pd.DataFrame(rows)
 T.to_csv('claim_table_jors.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 120)

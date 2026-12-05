@@ -1,0 +1,19 @@
+\begin{table}[h]\centering\scriptsize
+\caption{Simulation with correlated criteria and coverage of the second-level intervals (post hoc, ten splits). Correlated: $\theta_A$, $\theta_B$, estimate (mean, 5th to 95th percentile over 200 experiments) and value losses as in Table~S14, with the criteria correlated as in the main study. Coverage: share of 100 experiments whose 90\% second-level interval (100 outer resamples, 200 inner draws) contained the true $\theta_A$ of the same model; width: mean interval width.}\label{stab:sim2}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccccccccc@{}}\toprule
+ & & \multicolumn{5}{c}{Correlated criteria} & \multicolumn{2}{c}{Coverage, independent} & \multicolumn{2}{c}{Coverage, correlated}\\\cmidrule(lr){3-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Scenario & Method & $\theta_A$ & $\theta_B$ & Estimate of $\theta_A$ & Loss, true & Loss, est. & Coverage & Width & Coverage & Width\\\midrule
+Clear & TOPSIS & 0.50 & 0.16 & 0.40 (0.18--0.67) & 0.042 & 0.033 & 0.96 & 0.65 & 0.96 & 0.67\\
+ & VIKOR & 0.51 & 0.13 & 0.50 (0.26--0.76) & 0.050 & 0.042 & 0.90 & 0.55 & 0.96 & 0.66\\
+ & PROMETHEE II & 0.59 & 0.10 & 0.56 (0.31--0.82) & 0.038 & 0.030 & 0.95 & 0.53 & 0.98 & 0.66\\
+\midrule
+Tie & TOPSIS & 0.28 & 0.30 & 0.24 (0.04--0.51) & 0.010 & 0.023 & 0.96 & 0.54 & 0.97 & 0.55\\
+ & VIKOR & 0.25 & 0.26 & 0.23 (0.04--0.51) & 0.013 & 0.026 & 0.95 & 0.51 & 0.98 & 0.58\\
+ & PROMETHEE II & 0.27 & 0.28 & 0.25 (0.04--0.54) & 0.010 & 0.022 & 0.95 & 0.53 & 0.98 & 0.61\\
+\midrule
+Near & TOPSIS & 0.26 & 0.27 & 0.23 (0.06--0.50) & 0.013 & 0.027 & 0.94 & 0.52 & 0.94 & 0.51\\
+ & VIKOR & 0.26 & 0.23 & 0.25 (0.06--0.59) & 0.018 & 0.032 & 0.97 & 0.50 & 0.94 & 0.55\\
+ & PROMETHEE II & 0.27 & 0.24 & 0.26 (0.06--0.61) & 0.013 & 0.026 & 0.97 & 0.53 & 0.94 & 0.57\\
+\bottomrule
+\end{tabular}\end{table}

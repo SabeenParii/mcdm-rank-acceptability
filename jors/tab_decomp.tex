@@ -1,9 +1,9 @@
 \begin{table}[t]\centering\footnotesize
-\caption{Stability of the point winner under the two estimands, the mean of 30 runs and one retraining. Point winner first: share of resampled rankings (\%) in which the winner of the point ranking with entropy weights (performance criteria: C-MLP under TOPSIS and PROMETHEE II, Q-A3 under VIKOR; seven criteria: C-LR) ranks first. AUC near-first: share in which it ranks first or its AUC is at most 0.005 below that of the first-ranked alternative. $P_{QC}$: share in which the best quantum design ranks above the best classical control. Ranges span the three methods. 10,000 draws per cell, 4,000 for the rows with recomputed shifted entropy weights; near-first values come from separate sets of 10,000 draws. Within each block, protocol rows come first. Supplementary Table S10 gives the rows with fixed means, nested seeds, inflated split deviations and fixed standard entropy weights. $^{a}$Protocol outcome for TOPSIS. $^{b}$Standard form of Eq.~(\ref{eq:entropy}) with $y_{ij}=x_{ij}$; the point winner is that of the standard-form point ranking (C-MLP with the performance criteria, C-LR with seven). $^\dagger$Post hoc.}\label{tab:decomp}
+\caption{Stability of the point winner under the two estimands, the mean of 30 runs and one retraining.}\label{tab:decomp}
 \begin{tabular}{@{}p{7.4cm}ccc@{}}\toprule
 Analysis & Point winner first (\%) & AUC near-first (\%) & $P_{QC}$ (\%)\\\midrule
 \multicolumn{4}{@{}l}{\textit{Performance only; mean of 30 runs}}\\
-Retraining only, entropy weights recomputed$^{a}$ & 56--63 & -- & 39--65\\
+Retraining only, entropy weights recomputed$^{a}$ & 56--63 & 100$^\dagger$ & 39--65\\
 Both, uniform weights (protocol) & 50--54 & 100 & 42--52\\
 Retraining only, entropy weights fixed$^\dagger$ & 56--64 & 100 & 34--66\\
 Retraining only, standard entropy weights recomputed$^{\dagger b}$ & 72--79 & -- & --\\
@@ -19,4 +19,5 @@ Retraining only, standard entropy weights recomputed$^{\dagger b}$ & 91--100 & -
 \multicolumn{4}{@{}l}{\textit{Seven criteria; one retraining}}\\
 Retraining only, entropy weights fixed$^\dagger$ & 100 & 100 & 0\\
 Both, uniform weights$^\dagger$ & 67--73 & 100 & 10--12\\
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\scriptsize\textit{Note.} Point winner first: share of resampled rankings (\%) in which the winner of the point ranking with entropy weights (performance criteria: C-MLP under TOPSIS and PROMETHEE II, Q-A3 under VIKOR; seven criteria: C-LR) ranks first. AUC near-first: share in which it ranks first or its AUC is at most 0.005 below that of the first-ranked alternative. $P_{QC}$: share in which the best quantum design ranks above the best classical control. Ranges span the three methods. 10,000 draws per cell, 4,000 for the rows with recomputed shifted entropy weights; near-first values come from separate sets of 10,000 draws, except the post hoc value with recomputed weights (4,000 draws; Supplementary Table S3). Within each block, protocol rows come first. Supplementary Table S10 gives the rows with fixed means, nested seeds, inflated split deviations and fixed standard entropy weights. $^{a}$Protocol outcome for TOPSIS. $^{b}$Standard form of Eq.~(\ref{eq:entropy}) with $y_{ij}=x_{ij}$; the point winner is that of the standard-form point ranking (C-MLP with the performance criteria, C-LR with seven). $^\dagger$Post hoc.\end{minipage}\end{table}

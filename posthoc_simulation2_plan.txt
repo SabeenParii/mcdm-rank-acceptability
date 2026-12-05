@@ -1,0 +1,29 @@
+POST HOC SIMULATION, PART 2: CORRELATED CRITERIA AND COVERAGE OF THE SECOND-LEVEL INTERVALS
+(written on 5 December 2026, before this simulation was run; it uses no new training runs)
+
+Purpose. Part 1 (posthoc_simulation_plan.txt) drew the criteria independently. In the main study AUC, balanced
+accuracy and the Brier score of a run are correlated. Part 2 asks (a) whether the results of part 1 for ten splits
+change when the criteria are correlated as in the main study, and (b) how often the 90% second-level interval of
+Supplementary Section S8 contains the true selection confidence.
+
+Correlated model. As part 1, but for each of the three components (split effect u, alternative-by-split effect v and
+seed residual e) the three criteria are drawn jointly normal. Their correlation matrix is the Pearson correlation,
+across criteria, of the method-of-moments residuals of that component in the 240 runs of the main study (u: 10
+values per criterion; v: 80; e: 240). If a matrix is not positive definite, its negative eigenvalues are set to 1e-6
+and it is rescaled to unit diagonal. Standard deviations, scenarios (clear, tie, near), criteria, uniform Dirichlet
+weights and the three methods are as in part 1. Budget: K = 10 splits and three seeds.
+
+(a) Truth and estimator under correlation. True theta_10(A) and theta_10(B) from 4,000 simulated experiments; 200
+estimator experiments with 1,000 draws each; value loss as in part 1. Reported as in part 1.
+
+(b) Coverage. For each scenario, under both the independent model of part 1 and the correlated model, 100 simulated
+experiments. In each, the second-level interval for the selection confidence of A: 100 outer resamples of the ten
+splits and three seeds; within each, 200 inner draws as in the protocol estimator; the interval is the 5th to 95th
+percentile of the 100 inner estimates. These numbers are smaller than the 200 outer and 1,000 inner draws of
+Section S8 to keep the computation feasible; the inner Monte Carlo error (standard deviation at most 0.035) widens the
+intervals slightly. The true value is theta_10(A) of the same model, from (a) for the correlated model and from a new
+4,000-experiment truth for the independent model. Reported per scenario, model and method: coverage (share of the
+100 intervals that contain the truth) and the mean interval width.
+
+Random numbers: numpy SeedSequence(73402), an arbitrary number. Script: posthoc_simulation2.py.
+Output: results_posthoc/simulation2.json.

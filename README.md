@@ -80,12 +80,15 @@ python posthoc_simulation.py      # results_posthoc/simulation.json, value_loss_
 python posthoc_dominance.py       # results_posthoc/dominance.json
 python make_supp_r14.py           # jors/supp_r14.tex
 python figures_jors.py
+python posthoc_simulation2.py     # results_posthoc/simulation2.json (correlated criteria, coverage)
+python make_supp_sim2.py          # jors/supp_sim2.tex (Table S15)
+python posthoc_10_shortfall.py    # results_posthoc/shortfall_recomputed.json
 python claim_check_jors.py       # prints ALL CLAIMS HOLD
 ```
 
 The breast cancer data are public and are loaded from scikit-learn. The public Pima Indians Diabetes data are included in `data_pima/` for the second application.
 
-Version 1.6.0 matches the submitted article.
+Version 1.7.0 matches the submitted article. It adds part 2 of the post hoc simulation (correlated criteria and coverage of the second-level intervals; `posthoc_simulation2_plan.txt`, `posthoc_simulation2.py`, Table S15), the AUC shortfall with entropy weights recomputed in every draw (`posthoc_10_shortfall.py`) and the final supplementary tables. The plan of part 2 was written on 5 December 2026 at 18:18 (UTC+8), before the simulation started, but it was committed together with its results, so no commit precedes the run. Its reference to "Supplementary Section S8" for the second-level interval denotes what is now Supplementary Section S6. The paragraph on part 2 and the line that inputs `supp_sim2.tex` were added to `jors/supp_r14.tex` by hand after `make_supp_r14.py` had written it. Part 2 and the dominance analysis both use `SeedSequence(73402)`; they draw from separate generators.
 
 In version 1.6.0 the post hoc scripts and their outputs were renamed neutrally: `review_extra.py` became `posthoc_01.py`, `reviewN_extra.py` became `posthoc_0N.py` (N = 2 to 9), `review4_extra_lib.py` became `posthoc_04_lib.py`, `review7_nb.py` became `posthoc_07.py`, `review_reanalysis_sum.py` became `posthoc_reanalysis_sum.py`, and the folder `results_review/` became `results_posthoc/`. The dated plan files keep the names in use when they were written. The seeds `SeedSequence(20261201)` to `SeedSequence(20261206)` are arbitrary numbers in a date-like format, and `73401` and `73402` are arbitrary numbers.
 

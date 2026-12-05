@@ -1,0 +1,20 @@
+{
+ "TOPSIS": {
+  "point_winner": "C-MLP",
+  "first": 0.61175,
+  "near_first": 1.0,
+  "largest_shortfall": 0.001255841121495127
+ },
+ "VIKOR": {
+  "point_winner": "Q-A3",
+  "first": 0.643,
+  "near_first": 1.0,
+  "largest_shortfall": 0.0025116822429909202
+ },
+ "PROMETHEE II": {
+  "point_winner": "C-MLP",
+  "first": 0.54675,
+  "near_first": 1.0,
+  "largest_shortfall": 0.001255841121495127
+ }
+}

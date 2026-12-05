@@ -1,5 +1,5 @@
 \begin{table}[t]\centering\footnotesize
-\caption{Second application (exploratory): eight classical models on the Pima Indians diabetes data, 240 runs. Point winner: standard entropy weights on the means over 30 runs. Selection confidence: share of 4,000 crossed-bootstrap draws, entropy weights recomputed in each, in which the point winner ranks first. Single retraining: share of 4,000 draws of one split and one seed per model, entropy weights fixed. Uniform weights: most frequent winner and its rank-1 acceptability, retraining and weights varying; weights only: the same with the means fixed. All values in percent. Standard entropy weights were 0.05, 0.01 and 0.93 on AUC, balanced accuracy and Brier score with the performance criteria, and 0.48 and 0.52 on training and prediction time, with less than 0.002 on each performance criterion, with all five.}\label{tab:pima}
+\caption{Second application (exploratory): eight classical models on the Pima Indians diabetes data, 240 runs.}\label{tab:pima}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llccccc@{}}\toprule
 Criteria & Method & Point winner & Selection confidence & Single retraining & Uniform weights & Weights only\\\midrule
@@ -10,4 +10,5 @@ Performance & TOPSIS & LR & 35 & 24 & RF, 65 & RF, 78\\
 With times & TOPSIS & DT & 100 & 95 & LR, 86 & LR, 86\\
  & VIKOR & DT & 100 & 87 & LR, 54 & LR, 65\\
  & PROMETHEE II & DT & 100 & 79 & LR, 64 & LR, 80\\
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\scriptsize\textit{Note.} Point winner: standard entropy weights on the means over 30 runs. Selection confidence: share of 4,000 crossed-bootstrap draws, entropy weights recomputed in each, in which the point winner ranks first. Single retraining: share of 4,000 draws of one split and one seed per model, entropy weights fixed. Uniform weights: most frequent winner and its rank-1 acceptability, retraining and weights varying; weights only: the same with the means fixed. All values in percent. Standard entropy weights were 0.05, 0.01 and 0.93 on AUC, balanced accuracy and Brier score with the performance criteria, and 0.48 and 0.52 on training and prediction time, with less than 0.002 on each performance criterion, with all five.\end{minipage}\end{table}
