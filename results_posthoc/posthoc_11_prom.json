@@ -1,0 +1,90 @@
+{
+ "perf": {
+  "PROMETHEE II (linear)": {
+   "point_winner": "C-MLP",
+   "selection_confidence": 0.559,
+   "rank1": {
+    "Q-A1": 0.0,
+    "Q-A3": 0.4272,
+    "Q-R3": 0.0032,
+    "Q-R3n": 0.008,
+    "Q-ZZ": 0.0,
+    "C-LR": 0.0052,
+    "C-MLP": 0.5564,
+    "C-TR": 0.0
+   }
+  },
+  "PROMETHEE II (V-shape, q=0.1, p=0.5)": {
+   "point_winner": "Q-A3",
+   "selection_confidence": 0.6602,
+   "rank1": {
+    "Q-A1": 0.0,
+    "Q-A3": 0.5518,
+    "Q-R3": 0.0104,
+    "Q-R3n": 0.0088,
+    "Q-ZZ": 0.0,
+    "C-LR": 0.0114,
+    "C-MLP": 0.4176,
+    "C-TR": 0.0
+   }
+  },
+  "PROMETHEE II (V-shape, q=0.05, p=0.3)": {
+   "point_winner": "Q-A3",
+   "selection_confidence": 0.6318,
+   "rank1": {
+    "Q-A1": 0.0,
+    "Q-A3": 0.5482,
+    "Q-R3": 0.007,
+    "Q-R3n": 0.008,
+    "Q-ZZ": 0.0,
+    "C-LR": 0.0138,
+    "C-MLP": 0.423,
+    "C-TR": 0.0
+   }
+  }
+ },
+ "all": {
+  "PROMETHEE II (linear)": {
+   "point_winner": "C-LR",
+   "selection_confidence": 1.0,
+   "rank1": {
+    "Q-A1": 0.0,
+    "Q-A3": 0.0158,
+    "Q-R3": 0.0002,
+    "Q-R3n": 0.0044,
+    "Q-ZZ": 0.0,
+    "C-LR": 0.7432,
+    "C-MLP": 0.2364,
+    "C-TR": 0.0
+   }
+  },
+  "PROMETHEE II (V-shape, q=0.1, p=0.5)": {
+   "point_winner": "C-LR",
+   "selection_confidence": 1.0,
+   "rank1": {
+    "Q-A1": 0.0,
+    "Q-A3": 0.0054,
+    "Q-R3": 0.0,
+    "Q-R3n": 0.002,
+    "Q-ZZ": 0.0,
+    "C-LR": 0.9104,
+    "C-MLP": 0.0822,
+    "C-TR": 0.0
+   }
+  },
+  "PROMETHEE II (V-shape, q=0.05, p=0.3)": {
+   "point_winner": "C-LR",
+   "selection_confidence": 1.0,
+   "rank1": {
+    "Q-A1": 0.0,
+    "Q-A3": 0.0196,
+    "Q-R3": 0.0002,
+    "Q-R3n": 0.0052,
+    "Q-ZZ": 0.0,
+    "C-LR": 0.7804,
+    "C-MLP": 0.1946,
+    "C-TR": 0.0
+   }
+  }
+ }
+}
