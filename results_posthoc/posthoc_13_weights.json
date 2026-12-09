@@ -1,0 +1,50 @@
+{
+ "ratio_entropy": {
+  "weights": {
+   "auc": 0.0002,
+   "bacc": 0.0006,
+   "brier": 0.0425,
+   "params": 0.3611,
+   "twoq": 0.42,
+   "robust_drop": 0.0232,
+   "instab": 0.1525
+  },
+  "cost_weight": 0.7810369756474607,
+  "TOPSIS": {
+   "point_winner": "C-LR",
+   "stays_first": 1.0
+  },
+  "VIKOR": {
+   "point_winner": "C-LR",
+   "stays_first": 1.0
+  },
+  "PROMETHEE II": {
+   "point_winner": "C-LR",
+   "stays_first": 1.0
+  }
+ },
+ "critic": {
+  "weights": {
+   "auc": 0.0925,
+   "bacc": 0.1036,
+   "brier": 0.1033,
+   "params": 0.3961,
+   "twoq": 0.1368,
+   "robust_drop": 0.0838,
+   "instab": 0.0839
+  },
+  "cost_weight": 0.5329066782351863,
+  "TOPSIS": {
+   "point_winner": "C-LR",
+   "stays_first": 0.959
+  },
+  "VIKOR": {
+   "point_winner": "C-LR",
+   "stays_first": 1.0
+  },
+  "PROMETHEE II": {
+   "point_winner": "C-LR",
+   "stays_first": 1.0
+  }
+ }
+}

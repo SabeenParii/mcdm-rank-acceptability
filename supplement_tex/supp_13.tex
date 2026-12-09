@@ -1,0 +1,86 @@
+\clearpage\section*{S9. Proof of Proposition 1, and further post hoc checks}
+The checks of this section were written on 9 December 2026, after all earlier results were known, and used the existing runs only (\texttt{posthoc\_13.py}, random numbers from \texttt{SeedSequence}(73430) and, for the simulation, 73431).
+
+\paragraph{Setting.} All runs are drawn from the same 569 cases. Let $\mu$ be the matrix of expected criteria of the recipes over random splits and seeds of this data set, so that $M_K$, the matrix of means over $K$ runs per alternative, converges to $\mu$ almost surely by the strong law of large numbers. The instability criterion is a mean of within-split standard deviations and converges to its expectation in the same way. Let $s_i(M,w)$ be the score of alternative $a_i$ under method $f$, with a higher score better, and let $F_i=\{(M,w): s_i(M,w)>s_k(M,w)\ \forall k\neq i\}$.
+
+\paragraph{Continuity of the methods.} The TOPSIS closeness $C_i=d_i^-/(d_i^++d_i^-)$ is continuous wherever $d_i^++d_i^->0$, that is, unless $a_i$ coincides with both the ideal and the anti-ideal point, which requires all alternatives to be equal on every weighted criterion. The VIKOR index $Q_i$ is continuous wherever $S^*\neq S^-$ and $R^*\neq R^-$, and Section S2 fixes the degenerate terms when these coincide. PROMETHEE II with a linear preference function whose threshold equals the range $R_j$ is continuous wherever every $R_j>0$, and a criterion with $R_j=0$ contributes nothing. The shifted entropy weights are continuous in $M$, because minima and maxima are continuous and $\varepsilon>0$ keeps every logarithm finite. MAVT values are continuous. On $\mu$ of this study all these conditions hold.
+
+\paragraph{Proof of (i).} Fix $w$ with a strict first place $a^*(w)$ on $\mu$. By continuity there is a neighbourhood $U$ of $\mu$ on which $a^*(w)$ stays strictly first. Since $M_K\to\mu$ almost surely, $M_K\in U$ for all large $K$, so $\mathbf{1}[a_i\text{ first under }(M_K,w)]\to\mathbf{1}[a_i=a^*(w)]$ almost surely. The weights without a strict first place have $\nu$-measure zero, and $w$ is independent of $M_K$, so the convergence holds almost surely in $(M_K,w)$. The indicator is bounded, and dominated convergence gives $\theta_K(a_i)\to\nu\{w: a^*(w)=a_i\}$.
+
+\paragraph{Proof of (ii).} With $w=g(M_K)$ and $g$ continuous at $\mu$, the pair $(M_K,g(M_K))$ converges almost surely to $(\mu,g(\mu))$. If $a^*$ is strictly first at $(\mu,g(\mu))$, continuity of $s$ in both arguments gives a neighbourhood on which $a^*$ stays first, so the indicator converges to $\mathbf{1}[a_i=a^*]$ and, by dominated convergence, $\theta_K\to1$ for $a^*$ and 0 for the others. If two alternatives tie at $(\mu,g(\mu))$, the limit is not determined by this argument, which is why near-ties keep imprecise values at any budget.
+
+\paragraph{Further checks.} Table~S22 gives the weight-conditional probability of correct selection in the simulation with known truth, $P[\arg\max f(M_K,w)=\arg\max f(\mu,w)]$ with the same uniform $w$ on both sides and ten splits; the contrast C-LR $-$ C-MLP; the seven-criteria stability under other objective weights recomputed in each draw; the compromise-set conditions of VIKOR; and the Hanley--McNeil standard error of a single test AUC.
+
+\begin{table}[h]\centering\small
+\caption{Further post hoc checks. 4,000 draws per share (Monte Carlo standard error at most 0.8 percentage points).}
+\setlength{\tabcolsep}{4pt}\resizebox{\linewidth}{!}{\begin{tabular}{llccc}\toprule
+Check & Setting & TOPSIS & VIKOR & PROMETHEE II\\\midrule
+Weight-conditional correct selection, ten splits & Clear difference & 0.51 & 0.52 & 0.60\\
+ & Near-tie & 0.27 & 0.29 & 0.31\\
+ & Tie & 0.29 & 0.27 & 0.29\\
+\midrule
+Seven criteria, point winner first (\%) & Entropy, ratio transform (cost weight 0.78) & C-LR 100.0 & C-LR 100.0 & C-LR 100.0\\
+ & CRITIC (cost weight 0.53) & C-LR 95.9 & C-LR 100.0 & C-LR 100.0\\
+\midrule
+VIKOR compromise conditions & Performance criteria & \multicolumn{3}{l}{winner Q-A3; advantage not met; stability met; set: Q-A3, C-MLP, Q-R3n, C-LR, Q-R3, C-TR}\\
+ & Seven criteria & \multicolumn{3}{l}{winner C-LR; advantage met; stability met; set: C-LR}\\
+\midrule
+C-LR $-$ C-MLP, test AUC & Corrected resampled $t$ & \multicolumn{3}{l}{-0.0009; 95\% -0.0037 to +0.0020; 90\% -0.0032 to +0.0014; equivalent within $\pm0.005$}\\
+Standard error of one AUC & 64 malignant, 107 benign & \multicolumn{3}{l}{AUC 0.989: 0.0093; AUC 0.99: 0.0089; AUC 0.991: 0.0084}\\
+\bottomrule\end{tabular}}
+\par\smallskip\begin{minipage}{0.95\linewidth}\footnotesize Correct selection: share of simulated experiments in which the winner of the resampled matrix under weights $w$ equals the winner of the true matrix under the same $w$. Ratio transform: $x/\max x$ for benefit and $(\min x+d)/(x+d)$ for cost criteria, $d=1$ for counts and $10^{-3}$ otherwise. CRITIC: standard deviation of the min--max normalised criterion times the sum of one minus its correlations with the other criteria. VIKOR conditions with $v=0.5$ and the entropy weights of the point ranking; acceptable advantage requires $Q(a_2)-Q(a_1)\ge1/(m-1)$.\end{minipage}\end{table}
+
+\begin{center}
+\includegraphics[width=0.85\linewidth]{figures/fig3_rank_acceptability_all.pdf}
+\parbox{0.9\linewidth}{\small\textbf{Figure S4.} Rank acceptability under uniform weights with all seven criteria, as Figure 3 of the main text shows for the five performance criteria (protocol analysis, 10,000 draws). Dashed frames mark the conventional point rank with entropy weights.}
+\end{center}
+
+\paragraph{Second application.} Table~S23 gives the indices of the second application summarised in the Results of the main text.
+
+\begin{table}[h]\centering\footnotesize
+\caption{Second application (exploratory): eight classical models on the Pima Indians diabetes data, 240 runs (ten splits with three seeds each).}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}\toprule
+Criteria & Method & Point winner & Selection confidence & Single retraining & Uniform weights & Weights only\\\midrule
+Performance & TOPSIS & LR & 35 & 24 & RF, 65 & RF, 78\\
+ & VIKOR & RF & 38 & 26 & RF, 78 & RF, 88\\
+ & PROMETHEE II & RF & 36 & 25 & RF, 78 & RF, 88\\
+\midrule
+With times & TOPSIS & DT & 100 & 95 & LR, 86 & LR, 86\\
+ & VIKOR & DT & 100 & 87 & LR, 54 & LR, 65\\
+ & PROMETHEE II & DT & 100 & 79 & LR, 64 & LR, 80\\
+\bottomrule\end{tabular}
+\par\smallskip\begin{minipage}{\linewidth}\scriptsize\textit{Note.} Point winner: standard entropy weights on the means over 30 runs. Selection confidence: share of 4,000 crossed-bootstrap draws, entropy weights recomputed in each, in which the point winner ranks first. Single retraining: share of 4,000 draws of one split and one seed per model, entropy weights fixed. Uniform weights: most frequent winner and its rank-1 acceptability, retraining and weights varying; weights only: the same with the means fixed. All values in percent. Standard entropy weights were 0.05, 0.01 and 0.93 on AUC, balanced accuracy and Brier score with the performance criteria, and 0.48 and 0.52 on training and prediction time, with less than 0.002 on each performance criterion, with all five.\end{minipage}\end{table}
+
+\paragraph{Decision matrix with standard deviations.} Table~S24 repeats Table 4 of the main text with the standard deviations over runs.
+
+\begin{table}[h]\centering\footnotesize
+\caption{Decision matrix of the main study (Table 4 of the main text) with means over 30 runs and standard deviations over runs in brackets below each mean. Parameters and two-qubit gates are fixed. The standard deviation of the instability is taken over splits. $^a$Sensitivity at 95\% specificity is descriptive and not a criterion. The reference logistic regressions (Ref.\ LR), tuned by inner cross-validation, are not alternatives (standard deviation over the ten splits).}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccccc}\toprule
+Model & AUC & Balanced & Brier & Robustness & Instability & Sens.\ at 95\% & Params & Two-qubit\\
+ &  & accuracy &  & drop &  & specificity$^a$ &  & gates\\\midrule
+Q-A1 & 0.9715 & 0.9028 & 0.0615 & 0.0075 & 0.0041 & 0.871 & 17 & 4\\
+\scriptsize & \scriptsize (0.0094) & \scriptsize (0.0200) & \scriptsize (0.0097) & \scriptsize (0.0028) & \scriptsize (0.0043) & \scriptsize (0.043) &  & \\[1pt]
+Q-A3 & 0.9905 & 0.9451 & 0.0342 & 0.0063 & 0.0009 & 0.958 & 41 & 12\\
+\scriptsize & \scriptsize (0.0036) & \scriptsize (0.0122) & \scriptsize (0.0056) & \scriptsize (0.0020) & \scriptsize (0.0005) & \scriptsize (0.017) &  & \\[1pt]
+Q-R3 & 0.9892 & 0.9432 & 0.0372 & 0.0081 & 0.0013 & 0.953 & 41 & 12\\
+\scriptsize & \scriptsize (0.0035) & \scriptsize (0.0166) & \scriptsize (0.0064) & \scriptsize (0.0028) & \scriptsize (0.0010) & \scriptsize (0.017) &  & \\[1pt]
+Q-R3n & 0.9901 & 0.9413 & 0.0366 & 0.0076 & 0.0007 & 0.968 & 41 & 0\\
+\scriptsize & \scriptsize (0.0042) & \scriptsize (0.0166) & \scriptsize (0.0072) & \scriptsize (0.0027) & \scriptsize (0.0008) & \scriptsize (0.020) &  & \\[1pt]
+Q-ZZ & 0.9328 & 0.8515 & 0.0964 & 0.0160 & 0.0167 & 0.730 & 29 & 24\\
+\scriptsize & \scriptsize (0.0268) & \scriptsize (0.0486) & \scriptsize (0.0226) & \scriptsize (0.0089) & \scriptsize (0.0091) & \scriptsize (0.114) &  & \\[1pt]
+C-LR & 0.9901 & 0.9379 & 0.0413 & 0.0067 & 0.0008 & 0.956 & 5 & 0\\
+\scriptsize & \scriptsize (0.0041) & \scriptsize (0.0135) & \scriptsize (0.0055) & \scriptsize (0.0023) & \scriptsize (0.0006) & \scriptsize (0.026) &  & \\[1pt]
+C-MLP & 0.9910 & 0.9467 & 0.0332 & 0.0069 & 0.0004 & 0.958 & 37 & 0\\
+\scriptsize & \scriptsize (0.0040) & \scriptsize (0.0145) & \scriptsize (0.0069) & \scriptsize (0.0023) & \scriptsize (0.0003) & \scriptsize (0.013) &  & \\[1pt]
+C-TR & 0.9890 & 0.9393 & 0.0375 & 0.0079 & 0.0026 & 0.952 & 49 & 0\\
+\scriptsize & \scriptsize (0.0049) & \scriptsize (0.0149) & \scriptsize (0.0081) & \scriptsize (0.0026) & \scriptsize (0.0020) & \scriptsize (0.019) &  & \\[1pt]
+\midrule
+Ref.\ LR, 30 feat. & 0.9928 & -- & -- & -- & -- & -- & -- & --\\
+\scriptsize & \scriptsize (0.0044) &  &  &  &  &  &  & \\[1pt]
+Ref.\ LR, 4 comp. & 0.9905 & -- & -- & -- & -- & -- & -- & --\\
+\scriptsize & \scriptsize (0.0042) &  &  &  &  &  &  & \\
+\bottomrule
+\end{tabular}
+\end{table}

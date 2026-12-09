@@ -1,0 +1,23 @@
+{
+ "perf": {
+  "winner": "Q-A3",
+  "acceptable_advantage": false,
+  "acceptable_stability": true,
+  "compromise_set": [
+   "Q-A3",
+   "C-MLP",
+   "Q-R3n",
+   "C-LR",
+   "Q-R3",
+   "C-TR"
+  ]
+ },
+ "all": {
+  "winner": "C-LR",
+  "acceptable_advantage": true,
+  "acceptable_stability": true,
+  "compromise_set": [
+   "C-LR"
+  ]
+ }
+}

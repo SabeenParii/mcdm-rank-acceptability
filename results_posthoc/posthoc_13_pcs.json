@@ -1,0 +1,17 @@
+{
+ "clear": {
+  "TOPSIS": 0.50525,
+  "VIKOR": 0.523,
+  "PROMETHEE II": 0.6
+ },
+ "near": {
+  "TOPSIS": 0.271,
+  "VIKOR": 0.28525,
+  "PROMETHEE II": 0.3115
+ },
+ "tie": {
+  "TOPSIS": 0.286,
+  "VIKOR": 0.2715,
+  "PROMETHEE II": 0.29075
+ }
+}
