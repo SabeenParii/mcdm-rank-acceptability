@@ -1,0 +1,138 @@
+{
+ "performance_dominant": {
+  "TOPSIS": {
+   "point_winner": "C-MLP",
+   "point_winner_rank1": 0.588,
+   "rank1": {
+    "Q-A1": 0.0005,
+    "Q-A3": 0.3292,
+    "Q-R3": 0.002,
+    "Q-R3n": 0.0432,
+    "Q-ZZ": 0.0,
+    "C-LR": 0.0158,
+    "C-MLP": 0.588,
+    "C-TR": 0.0213
+   },
+   "value_loss_mean": 0.0014083483359135607,
+   "value_loss_within_001": 0.965
+  },
+  "VIKOR": {
+   "point_winner": "Q-A3",
+   "point_winner_rank1": 0.37925,
+   "rank1": {
+    "Q-A1": 0.0,
+    "Q-A3": 0.3792,
+    "Q-R3": 0.013,
+    "Q-R3n": 0.0075,
+    "Q-ZZ": 0.0,
+    "C-LR": 0.0005,
+    "C-MLP": 0.5998,
+    "C-TR": 0.0
+   },
+   "value_loss_mean": 0.005696027285224612,
+   "value_loss_within_001": 0.79075
+  },
+  "PROMETHEE II": {
+   "point_winner": "C-MLP",
+   "point_winner_rank1": 0.65625,
+   "rank1": {
+    "Q-A1": 0.0,
+    "Q-A3": 0.3285,
+    "Q-R3": 0.0095,
+    "Q-R3n": 0.0055,
+    "Q-ZZ": 0.0,
+    "C-LR": 0.0002,
+    "C-MLP": 0.6562,
+    "C-TR": 0.0
+   },
+   "value_loss_mean": 0.0014083483359135607,
+   "value_loss_within_001": 0.965
+  }
+ },
+ "instability_dropped": {
+  "four_criteria": {
+   "entropy_weights": {
+    "auc": 0.246,
+    "bacc": 0.2594,
+    "brier": 0.2576,
+    "robust_drop": 0.237
+   },
+   "TOPSIS": {
+    "point_winner": "Q-A3",
+    "selection_confidence": 0.8945,
+    "single_retraining": 0.33175,
+    "value_loss_mean": 0.0035234324619100757
+   },
+   "VIKOR": {
+    "point_winner": "Q-A3",
+    "selection_confidence": 0.74025,
+    "single_retraining": 0.2855,
+    "value_loss_mean": 0.0035234324619100757
+   },
+   "PROMETHEE II": {
+    "point_winner": "Q-A3",
+    "selection_confidence": 0.59625,
+    "single_retraining": 0.2865,
+    "value_loss_mean": 0.0035234324619100757
+   }
+  },
+  "five_criteria": {
+   "entropy_weights": {
+    "auc": 0.1986,
+    "bacc": 0.2095,
+    "brier": 0.208,
+    "robust_drop": 0.1914,
+    "instab": 0.1925
+   },
+   "TOPSIS": {
+    "point_winner": "C-MLP",
+    "selection_confidence": 0.62025,
+    "single_retraining": 0.3295,
+    "value_loss_mean": 0.0022673906720987935
+   },
+   "VIKOR": {
+    "point_winner": "Q-A3",
+    "selection_confidence": 0.6405,
+    "single_retraining": 0.2945,
+    "value_loss_mean": 0.004347355605031428
+   },
+   "PROMETHEE II": {
+    "point_winner": "C-MLP",
+    "selection_confidence": 0.54975,
+    "single_retraining": 0.44975,
+    "value_loss_mean": 0.0022673906720987935
+   }
+  }
+ },
+ "own_scale": {
+  "TOPSIS": {
+   "point_winner": "C-MLP",
+   "raw_mean": 0.02879928460144555,
+   "share_of_range_mean": 0.03561327960708331,
+   "share_of_range_p95": 0.14188224778115938,
+   "value_loss_mean": 0.0021890150119010265,
+   "auc_equivalent": 0.0010823070293047496,
+   "pairs_equivalent": 7.411638536678925
+  },
+  "VIKOR": {
+   "point_winner": "Q-A3",
+   "raw_mean": 0.00954217233434229,
+   "share_of_range_mean": 0.009543986853085183,
+   "share_of_range_p95": 0.0418670596767883,
+   "value_loss_mean": 0.004406815472447081,
+   "auc_equivalent": 0.0021788463472145686,
+   "pairs_equivalent": 14.920739785725367
+  },
+  "PROMETHEE II": {
+   "point_winner": "C-MLP",
+   "raw_mean": 0.00921223117151791,
+   "share_of_range_mean": 0.008466761672681683,
+   "share_of_range_p95": 0.03738744348368414,
+   "value_loss_mean": 0.0021890150119010265,
+   "auc_equivalent": 0.0010823070293047496,
+   "pairs_equivalent": 7.411638536678925
+  },
+  "scale_ranges": "TOPSIS closeness 0 to 1; VIKOR Q 0 to 1 (lower better); PROMETHEE II net flow -1 to 1"
+ },
+ "mean_auc_weight": 0.2022545315359544
+}

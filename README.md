@@ -98,3 +98,5 @@ In version 1.6.0 the post hoc scripts and their outputs were renamed neutrally: 
 ## Licence
 
 Code under the MIT licence; results and figures under CC BY 4.0.
+
+Version 1.9.0 adds a second set of post hoc analyses of 9 December 2026 on the existing runs (`posthoc_12.py`, seed 73420, output `results_posthoc/posthoc_12.json`; `make_supp_12.py` writes Supplementary Table S20). They cover performance-dominant weights (0.8 on AUC, balanced accuracy and Brier score), the performance criteria without the instability criterion, and the loss of the point winner on the scale of each ranking method and in AUC units. `figures_rev.py` redraws Figures 3 and 4 (values printed inside every framed cell, larger axis labels), and `figures_rev/fig1_framework.tex` is the simplified framework figure.
